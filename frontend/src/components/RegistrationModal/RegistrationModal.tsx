@@ -24,6 +24,15 @@ import {
   Mic,
   Puzzle,
   Flame,
+  Coins,
+  Layers,
+  Ticket,
+  Dumbbell,
+  Wind,
+  Dice5,
+  MessageCircle,
+  Wallet,
+  Trash2,
 } from "lucide-react";
 
 import {
@@ -49,7 +58,7 @@ interface EventCategoryGroup {
 
 // Placeholder fee labels per event name (replace with exact fees anytime)
 const eventFeePlaceholders: Record<string, string> = {
-  // Add exact overrides like: "24-Hour Hackathon": "₹300 / TEAM",
+  // Add exact overrides like: "Time Loop Hackathon": "₹300 / TEAM",
 };
 
 const DEFAULT_FEE_PLACEHOLDER = "FEE TBA";
@@ -58,8 +67,7 @@ const DEFAULT_FEE_PLACEHOLDER = "FEE TBA";
 const categoryIcons: Record<TimelineEventCategory, IconComponent> = {
   Technical: Code2,
   "Non-Technical": Sparkles,
-  Gaming: Gamepad2,
-  Carnival: Trophy,
+  "Gaming & Sports": Gamepad2,
 };
 
 // Distinct icon mapping by event keyword/name
@@ -69,21 +77,35 @@ function getEventIcon(
 ): IconComponent {
   const name = eventName.toLowerCase();
 
+  if (name.includes("coin drop")) return Coins;
+  if (name.includes("stack attack")) return Layers;
+  if (name.includes("ticket toss")) return Ticket;
+  if (name.includes("brick balance")) return Dumbbell;
+  if (name.includes("blow the ball") || name.includes("straw suction"))
+    return Wind;
+  if (name.includes("7 up 7 down")) return Dice5;
+  if (name.includes("confusing words")) return MessageCircle;
+  if (name.includes("penny stack")) return Wallet;
+  if (name.includes("paper ball")) return Trash2;
+
   if (name.includes("hackathon") || name.includes("build")) return Trophy;
 
-  if (name.includes("treasure") || name.includes("hunt")) return Compass;
+  if (name.includes("treasure") || name.includes("hunt") || name.includes("reality"))
+    return Compass;
 
   if (
     name.includes("type") ||
     name.includes("sprint") ||
-    name.includes("speed")
+    name.includes("speed") ||
+    name.includes("techverse")
   )
     return Zap;
 
   if (
     name.includes("reel") ||
     name.includes("photo") ||
-    name.includes("shoot")
+    name.includes("shoot") ||
+    name.includes("rewind")
   )
     return Camera;
 
@@ -119,7 +141,8 @@ function getEventIcon(
     name.includes("bgmi") ||
     name.includes("pubg") ||
     name.includes("valorant") ||
-    name.includes("battle")
+    name.includes("battle") ||
+    name.includes("cricket")
   )
     return Swords;
 
@@ -149,7 +172,9 @@ function getEventIcon(
     name.includes("ui") ||
     name.includes("ux") ||
     name.includes("design") ||
-    name.includes("art")
+    name.includes("art") ||
+    name.includes("lens") ||
+    name.includes("color")
   )
     return Palette;
 
@@ -157,23 +182,27 @@ function getEventIcon(
     name.includes("ai") ||
     name.includes("ml") ||
     name.includes("bot") ||
-    name.includes("hardware")
+    name.includes("hardware") ||
+    name.includes("prompt")
   )
     return Cpu;
 
-  if (name.includes("quiz") || name.includes("brain")) return Brain;
+  if (name.includes("quiz") || name.includes("brain") || name.includes("memory"))
+    return Brain;
 
   if (
     name.includes("pitch") ||
     name.includes("debate") ||
-    name.includes("mic")
+    name.includes("mic") ||
+    name.includes("latent")
   )
     return Mic;
 
   if (
     name.includes("escape") ||
     name.includes("puzzle") ||
-    name.includes("logic")
+    name.includes("logic") ||
+    name.includes("emoji")
   )
     return Puzzle;
 
@@ -193,26 +222,27 @@ function getEventIcon(
 const categoryOrder: TimelineEventCategory[] = [
   "Technical",
   "Non-Technical",
-  "Gaming",
-  "Carnival",
+  "Gaming & Sports",
 ];
 
 // Category labels
 const categoryLabels: Record<TimelineEventCategory, string> = {
   Technical: "TECHNICAL EVENTS",
   "Non-Technical": "NON-TECHNICAL EVENTS",
-  Gaming: "GAMING EVENTS",
-  Carnival: "CARNIVAL EVENTS",
+  "Gaming & Sports": "GAMING & SPORTS EVENTS",
 };
 
-// Automatically get all events from the timeline data with individual icons & fee placeholders
+// Automatically get all registerable events from the timeline data with individual icons & fee placeholders
 const eventCategories: EventCategoryGroup[] = categoryOrder.map(
   (category) => ({
     category,
     label: categoryLabels[category],
 
     events: timelineEvents
-      .filter((event) => event.category === category)
+      .filter(
+        (event): event is TimelineEvent & { category: TimelineEventCategory } =>
+          event.kind === "event" && event.category === category
+      )
       .map((event) => ({
         ...event,
         icon: getEventIcon(event.name, category),
@@ -259,7 +289,8 @@ export default function RegistrationModal({
     e: MouseEvent<HTMLAnchorElement>,
     event: RegistrationEvent
   ) {
-    if (!event.registrationUrl) {
+    const url = event.registerUrl;
+    if (!url || url.startsWith("#register-")) {
       e.preventDefault();
 
       alert(
@@ -348,24 +379,18 @@ export default function RegistrationModal({
               <div className="reg-events-grid">
                 {category.events.map((event) => {
                   const Icon = event.icon;
+                  const registerHref = event.registerUrl || "#";
+                  const hasExternalUrl =
+                    Boolean(event.registerUrl) &&
+                    !event.registerUrl!.startsWith("#register-");
 
                   return (
                     <a
-                      key={event.name}
-                      href={event.registrationUrl || "#"}
-                      target={
-                        event.registrationUrl
-                          ? "_blank"
-                          : undefined
-                      }
-                      rel={
-                        event.registrationUrl
-                          ? "noopener noreferrer"
-                          : undefined
-                      }
-                      onClick={(e) =>
-                        handleEventClick(e, event)
-                      }
+                      key={event.id}
+                      href={registerHref}
+                      target={hasExternalUrl ? "_blank" : undefined}
+                      rel={hasExternalUrl ? "noopener noreferrer" : undefined}
+                      onClick={(e) => handleEventClick(e, event)}
                       className="reg-event-card"
                     >
                       <div className="reg-event-left">
