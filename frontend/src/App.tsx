@@ -9,6 +9,7 @@ import {
 import Intro from "./components/Intro/Intro.tsx";
 
 // Global components
+import AnnouncementBar from "./components/AnnouncementBar/AnnouncementBar.tsx";
 import CustomCursor from "./components/CustomCursor/CustomCursor.tsx";
 import Navbar from "./components/Navbar/Navbar.tsx";
 import ScrollToTop from "./components/ScrollToTop/ScrollToTop.tsx";
@@ -88,6 +89,7 @@ export default function App() {
           path="/home"
           element={
             <>
+              <AnnouncementBar />
               <Navbar />
               <Home />
               <Footer />
@@ -118,7 +120,6 @@ export default function App() {
           element={
             <>
               <CodeParadox />
-              
             </>
           }
         />
@@ -132,9 +133,6 @@ export default function App() {
             </>
           }
         />
-
-
-
       </Routes>
     </BrowserRouter>
   );
