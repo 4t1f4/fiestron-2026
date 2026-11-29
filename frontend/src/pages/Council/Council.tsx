@@ -785,7 +785,7 @@ function DepartmentMemberCard({
       <PhotoPlaceholder
         name={person.name}
         photo={person.photo}
-        sizeClassName="team-photo--dept-lg h-28 w-24 sm:h-32 sm:w-28"
+        sizeClassName="team-photo--dept-lg"
       >
         {hasDescription && (
           <>
@@ -826,7 +826,7 @@ function DepartmentCard({
   const Icon = department.icon;
 
   return (
-    <article className="team-department-card team-department-card--lg p-6 sm:p-7">
+    <article className="team-department-card team-department-card--lg">
       <div className="team-department-heading mb-5">
         <div className="team-department-icon h-11 w-11">
           <Icon aria-hidden="true" />
@@ -835,7 +835,7 @@ function DepartmentCard({
         <h3 className="text-lg sm:text-xl">{department.name}</h3>
       </div>
 
-      <div className="team-department-people space-y-4">
+      <div className="team-department-people">
         {department.people.map((person) => {
           const id = `dept-${department.name}-${person.role}-${person.name}`;
 
@@ -907,6 +907,16 @@ export default function Council() {
     };
   }, [openCard]);
 
+  const peopleCount =
+    leadership.reduce((total, group) => total + group.people.length, 0) +
+    departments.reduce((total, dept) => total + dept.people.length, 0);
+
+  const headerStats = [
+    { value: String(peopleCount), label: "PEOPLE" },
+    { value: String(departments.length), label: "DEPARTMENTS" },
+    { value: "2026", label: "EDITION" },
+  ];
+
   return (
     <section
       id="council"
@@ -932,14 +942,37 @@ export default function Council() {
             <span />
           </p>
 
-          <h2 className="team-main-title">
-            MINDS BEHIND FIESTRON
+          <h2 className="council-title" aria-label="Minds behind Fiestron">
+            <span className="council-title-line" aria-hidden="true">
+              MINDS BEHIND
+            </span>
+
+            <span
+              className="council-title-accent"
+              data-text="FIESTRON"
+              aria-hidden="true"
+            >
+              FIESTRON
+            </span>
           </h2>
 
-          <p className="team-intro">
+          <div className="council-title-rule" aria-hidden="true">
+            <i />
+          </div>
+
+          <p className="team-intro council-rise" style={{ "--d": "0.45s" } as React.CSSProperties}>
             Meet the educators and student leaders shaping the vision,
             coordinating the teams, and bringing Fiestron to life.
           </p>
+
+          <ul className="council-stats council-rise" style={{ "--d": "0.6s" } as React.CSSProperties}>
+            {headerStats.map((stat) => (
+              <li key={stat.label}>
+                <span className="council-stat-value">{stat.value}</span>
+                <span className="council-stat-label">{stat.label}</span>
+              </li>
+            ))}
+          </ul>
         </header>
 
         <div className="team-leadership">
@@ -969,7 +1002,7 @@ export default function Council() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-7 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-7 lg:grid-cols-2">
             {departments.map((department) => (
               <DepartmentCard
                 key={department.name}
