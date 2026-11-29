@@ -80,14 +80,16 @@ export default function Footer() {
             </Link>
 
             <p className="footer-tagline">
-              The Past Isn't Forgotten, <span>It's Rebooted.</span>
+              DEJA VU: <span>"You've Been Here Before"</span>
             </p>
             <p className="footer-subtext">
-              KC College's premier technical festival where code, design, and future immersion collide.
+              Born in 2016–2017 under K.C. College’s CS Department, Tech Club hosts
+              Fiestron—reimagining familiar ideas through time loops and alternate
+              possibilities where fresh twists shape what comes next.
             </p>
 
             <div className="footer-pill-tags">
-              <span>CODE · CREATE · CONQUER</span>
+              <span>RELIVE · REWIND · REBUILD</span>
             </div>
 
             <div className="footer-social-row">
@@ -129,18 +131,18 @@ export default function Footer() {
                   <span className="lead-name">Humaira Shiakh</span>
                   <span className="lead-badge">CORE</span>
                 </div>
-                <a href="tel:+919876543210" className="lead-phone">
-                  <Phone size={12} /> +91 98765 43210
+                <a href="tel:+91 93726 63980" className="lead-phone">
+                  <Phone size={12} /> +91 93726 63980
                 </a>
               </div>
 
               <div className="footer-lead-card">
                 <div className="lead-top">
-                  <span className="lead-name">Gurveen Arora</span>
+                  <span className="lead-name">Khushal Boricha</span>
                   <span className="lead-badge">CORE</span>
                 </div>
-                <a href="tel:+919123456789" className="lead-phone">
-                  <Phone size={12} /> +91 91234 56789
+                <a href="tel:+91 75061 24121" className="lead-phone">
+                  <Phone size={12} /> +91 75061 24121
                 </a>
               </div>
             </div>

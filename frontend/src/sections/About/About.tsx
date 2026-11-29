@@ -113,40 +113,33 @@ export default function About() {
       <div className="relative z-[1] flex w-full max-w-[900px] flex-col items-center text-center">
 
         {/* Small section label */}
-        <div className="mb-4 flex items-center gap-4">
-          <span className="h-px w-[35px] bg-[#AF69FF] opacity-70" />
-
-          <span className="about-eyebrow">
-            ABOUT US
-          </span>
-
-          <span className="h-px w-[35px] bg-[#AF69FF] opacity-70" />
-        </div>
+        <p className="mb-5 flex items-center justify-center gap-4 font-mono text-[10px] font-bold tracking-[0.35em] text-[#AF69FF]">
+          <span className="h-[2px] w-9 bg-[#AF69FF]" />
+          ABOUT US · SINCE 2016–17
+          <span className="h-[2px] w-9 bg-[#AF69FF]" />
+        </p>
 
         {/* Main heading */}
-        <h2
-          className="
-            about-title
-            mb-4
-            text-[clamp(1.9rem,4.6vw,3.4rem)]
-            max-[768px]:text-[clamp(1.5rem,6vw,2.2rem)]
-          "
-        >
-          WHERE CODE MEETS CHAOS
+        <h2 className="mb-5 font-['Orbitron'] text-3xl font-black tracking-[0.08em] text-white sm:text-5xl lg:text-6xl">
+          THE LOOP{" "}
+          <span className="text-[#AF69FF] drop-shadow-[0_0_20px_rgba(175,105,255,0.35)]">
+            BEGINS HERE
+          </span>
         </h2>
 
         {/* Short introduction */}
         <p
           className="
             about-lede
-            mb-12 max-w-[580px]
+            mb-12 max-w-[650px]
             text-[0.95rem] font-light leading-[1.8]
             max-[768px]:mb-8 max-[768px]:text-[0.85rem]
           "
         >
-          The flagship tech symposium of K.C. College's Department of
-          Computer Science. Three days of innovation, 25 years of
-          legacy, and endless digital horizons.
+          Born from the Department of Computer Science at K.C. College,
+          Tech Club has been a platform for student identity, creativity
+          and innovation since 2016–17. Home to the annual FIESTRON,
+          it brings technology and imagination together.
         </p>
 
         {/* Code editor */}
@@ -234,7 +227,27 @@ export default function About() {
               </div>
 
               <div className="code-line">
-                {typed("  host: ")}
+                {typed("  institution: ")}
+
+                <span className="text-[#00F0FF]">
+                  {typed('"K.C. College, Mumbai"')}
+                </span>
+
+                {typed(",")}
+              </div>
+
+              <div className="code-line">
+                {typed("  origin: ")}
+
+                <span className="text-[#00F0FF]">
+                  {typed('"Academic Year 2016–17"')}
+                </span>
+
+                {typed(",")}
+              </div>
+
+              <div className="code-line">
+                {typed("  foundedBy: ")}
 
                 <span className="text-[#00F0FF]">
                   {typed('"Department of Computer Science"')}
@@ -244,75 +257,95 @@ export default function About() {
               </div>
 
               <div className="code-line">
-                {typed("  institution: ")}
+                {typed("  platform: ")}
 
                 <span className="text-[#00F0FF]">
-                  {typed('"Kishinchand Chellaram College"')}
+                  {typed('"Student Identity & Innovation"')}
                 </span>
 
                 {typed(",")}
               </div>
 
               <div className="code-line">
-                {typed("  tagline: ")}
+                {typed("  flagshipEvent: ")}
 
                 <span className="text-[#00F0FF]">
-                  {typed('"Where code meets chaos"')}
+                  {typed('"FIESTRON"')}
                 </span>
 
                 {typed(",")}
               </div>
 
               <div className="code-line">
-                {typed("  legacyYears: ")}
-
-                <span className="text-[#FF8BC2]">
-                  {typed("25")}
-                </span>
-
-                {typed(", ")}
-
-                <span className="text-[#6E5B6E] italic">
-                  {typed("// established excellence")}
-                </span>
-              </div>
-
-              <div className="code-line">
-                {typed("  events: ")}
+                {typed("  focus: [")}
 
                 <span className="text-[#00F0FF]">
-                  {typed('"30+ technical & tactical battles"')}
-                </span>
-
-                {typed(",")}
-              </div>
-
-              <div className="code-line">
-                {typed("  tracks: [")}
-
-                <span className="text-[#00F0FF]">
-                  {typed('"Coding"')}
+                  {typed('"Technology"')}
                 </span>
 
                 {typed(", ")}
 
                 <span className="text-[#00F0FF]">
-                  {typed('"AI"')}
+                  {typed('"Innovation"')}
                 </span>
 
                 {typed(", ")}
 
                 <span className="text-[#00F0FF]">
-                  {typed('"Gaming"')}
-                </span>
-
-                {typed(", ")}
-
-                <span className="text-[#00F0FF]">
-                  {typed('"Design"')}
+                  {typed('"Creativity"')}
                 </span>
 
                 {typed("],")}
+              </div>
+
+              <div className="code-line">
+                {typed("  theme: {")}
+              </div>
+
+              <div className="code-line">
+                {typed("    name: ")}
+
+                <span className="text-[#00F0FF]">
+                  {typed('"DEJA VU"')}
+                </span>
+
+                {typed(",")}
+              </div>
+
+              <div className="code-line">
+                {typed("    concept: ")}
+
+                <span className="text-[#00F0FF]">
+                  {typed('"You’ve Been Here Before"')}
+                </span>
+
+                {typed(",")}
+              </div>
+
+              <div className="code-line">
+                {typed("    explores: [")}
+
+                <span className="text-[#00F0FF]">
+                  {typed('"Time Loops"')}
+                </span>
+
+                {typed(", ")}
+
+                <span className="text-[#00F0FF]">
+                  {typed('"Alternate Realities"')}
+                </span>
+
+                {typed(", ")}
+
+                <span className="text-[#00F0FF]">
+                  {typed('"Parallel Possibilities"')}
+                </span>
+
+                {typed("]")}
+              </div>
+
+              <div className="code-line">
+                {typed("  },")}
               </div>
 
               <div className="code-line">
@@ -326,7 +359,6 @@ export default function About() {
 
                 {typed("(fiestron); ")}
 
-                {/* Violet terminal cursor */}
                 <span className="token-cursor">_</span>
               </div>
 
