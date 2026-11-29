@@ -1,270 +1,323 @@
 export type EventCategory =
   | "Technical"
   | "Non-Technical"
-  | "Gaming"
-  | "Carnival";
+  | "Gaming & Sports";
 
-export type EventDate =
-  | "16 DEC"
-  | "17 DEC"
-  | "BOTH DAYS";
+export type EventCategoryFilter = "All" | EventCategory;
+
+export type EventDate = "15 DEC" | "16 DEC";
+
+export type EventDayFilter = "BOTH DAYS" | EventDate;
+
+export type TimelineItemKind =
+  | "event"
+  | "milestone"
+  | "day-marker";
 
 export interface TimelineEvent {
+  id: string;
   name: string;
-  category: EventCategory;
+  kind: TimelineItemKind;
+  category?: EventCategory;
   date: EventDate;
-  time: string;
-  venue: string;
+  time?: string;
+  venue?: string;
+  cardDesign?: string;
   description?: string;
-  registrationUrl?: string;
   rulesUrl?: string;
+  registerUrl?: string;
 }
 
+export const timelineDays: EventDayFilter[] = [
+  "BOTH DAYS",
+  "15 DEC",
+  "16 DEC",
+];
+
+export const timelineCategories: EventCategoryFilter[] = [
+  "All",
+  "Technical",
+  "Non-Technical",
+  "Gaming & Sports",
+];
+
+// Listed in schedule order. "BOTH DAYS" shows this list exactly as written.
 export const timelineEvents: TimelineEvent[] = [
-  // 16 DECEMBER 2026
-
+  
+  // DAY 1 — 15 DECEMBER
+  
   {
-    name: "Code Quest",
-    category: "Technical",
-    date: "16 DEC",
-    time: "11:30 AM – 1:30 PM",
-    venue: "CS Lab",
+    id: "day-1-inauguration",
+    name: "Inauguration",
+    kind: "milestone",
+    date: "15 DEC",
+    description:
+      "The loop begins. FIESTRON 2026 opens with the official inauguration, setting the stage for two days of tech, play and performance.",
   },
   {
-    name: "BGMI",
-    category: "Gaming",
-    date: "16 DEC",
-    time: "11:30 AM onwards",
-    venue: "Online / Classroom",
-  },
-  {
-    name: "Chess",
-    category: "Gaming",
-    date: "16 DEC",
-    time: "11:30 AM – 4:00 PM",
-    venue: "Sports Room",
-  },
-  {
-    name: "Carrom",
-    category: "Gaming",
-    date: "16 DEC",
-    time: "11:30 AM – 4:00 PM",
-    venue: "Sports Room",
-  },
-  {
+    id: "15-dec-box-cricket",
     name: "Box Cricket",
-    category: "Gaming",
+    kind: "event",
+    category: "Gaming & Sports",
+    date: "15 DEC",
+    time: "11:00 AM onwards",
+    venue: "Quadrangle",
+    description:
+      "Fast, loud and fiercely competitive. Pick your squad and settle the score in a compact box-cricket showdown.",
+    cardDesign: "default",
+    rulesUrl: "#rules-box-cricket",
+    registerUrl: "#register-box-cricket",
+  },
+  {
+    id: "15-dec-rewind-the-scene",
+    name: "Rewind the Scene",
+    kind: "event",
+    category: "Non-Technical",
+    date: "15 DEC",
+    time: "11:00 AM – 1:00 PM",
+    venue: "Sports Room",
+    description:
+      "Some scenes are worth watching twice. Recreate them, relive them and see who plays the moment best.",
+    cardDesign: "default",
+    rulesUrl: "#rules-rewind-the-scene",
+    registerUrl: "#register-rewind-the-scene",
+  },
+  {
+    id: "15-dec-chess-carrom",
+    name: "Chess & Carrom",
+    kind: "event",
+    category: "Gaming & Sports",
+    date: "15 DEC",
+    time: "11:00 AM – 3:00 PM",
+    venue: "Sports Room",
+    description:
+      "Two classic boards, one battle of patience and precision. Outthink your opponent at chess or strike clean on the carrom board.",
+    cardDesign: "default",
+    rulesUrl: "#rules-chess-carrom",
+    registerUrl: "#register-chess-carrom",
+  },
+  {
+    id: "15-dec-table-tennis",
+    name: "Table Tennis",
+    kind: "event",
+    category: "Gaming & Sports",
+    date: "15 DEC",
+    time: "11:00 AM – 3:00 PM",
+    venue: "Sports Room",
+    description:
+      "Quick reflexes, sharper spin. Step up to the table and rally your way past every challenger.",
+    cardDesign: "default",
+    rulesUrl: "#rules-table-tennis",
+    registerUrl: "#register-table-tennis",
+  },
+  {
+    id: "15-dec-real-cricket",
+    name: "Real Cricket",
+    kind: "event",
+    category: "Gaming & Sports",
+    date: "15 DEC",
+    time: "11:30 AM onwards",
+    venue: "Classroom 1 & 2",
+    description:
+      "Take cricket to the screen. Step into Real Cricket and chase the highest score in a digital showdown.",
+    cardDesign: "default",
+    rulesUrl: "#rules-real-cricket",
+    registerUrl: "#register-real-cricket",
+  },
+  {
+    id: "15-dec-memory-reboot",
+    name: "Memory Reboot",
+    kind: "event",
+    category: "Non-Technical",
+    date: "15 DEC",
+    time: "11:30 AM – 1:30 PM",
+    venue: "CS Lab (Outer)",
+    description:
+      "Your memory, on the clock. Observe, recall and reboot under pressure in a test of focus and sharp recall.",
+    cardDesign: "default",
+    rulesUrl: "#rules-memory-reboot",
+    registerUrl: "#register-memory-reboot",
+  },
+  {
+    id: "15-dec-escape-logic-timeline",
+    name: "Escape the Logic Timeline",
+    kind: "event",
+    category: "Technical",
+    date: "15 DEC",
+    time: "12:30 PM – 2:30 PM",
+    venue: "CS Lab (Hardware)",
+    description:
+      "Every lock is a logic puzzle and every second counts. Decode the clues, break the sequence and escape the timeline.",
+    cardDesign: "default",
+    rulesUrl: "#rules-escape-logic-timeline",
+    registerUrl: "#register-escape-logic-timeline",
+  },
+  {
+    id: "15-dec-reality-exe",
+    name: "Reality.exe",
+    kind: "event",
+    category: "Non-Technical",
+    date: "15 DEC",
+    time: "1:00 PM – 4:00 PM",
+    venue: "College & Nearby Places",
+    description:
+      "A treasure hunt that runs outside the screen. Follow the clues across the college and its surroundings to find what's hidden.",
+    cardDesign: "default",
+    rulesUrl: "#rules-reality-exe",
+    registerUrl: "#register-reality-exe",
+  },
+  {
+    id: "15-dec-design-disaster",
+    name: "Design Disaster",
+    kind: "event",
+    category: "Non-Technical",
+    date: "15 DEC",
+    time: "4:30 PM – 6:30 PM",
+    venue: "CS Lab (Inner)",
+    description:
+      "When design goes wrong, creativity has to fix it. Turn a chaotic brief into something striking before time runs out.",
+    cardDesign: "default",
+    rulesUrl: "#rules-design-disaster",
+    registerUrl: "#register-design-disaster",
+  },
+  {
+    id: "day-1-wrap",
+    name: "Curtains Down on Day 1",
+    kind: "milestone",
+    date: "15 DEC",
+    description:
+      "Day 1 wraps up. Reset, recharge and meet us back here on 16th Dec for Day 2.",
+  },
+
+  
+  // DAY 2 — 16 DECEMBER
+  
+  {
+    id: "day-2-marker",
+    name: "Day 2 — 16th Dec",
+    kind: "day-marker",
+    date: "16 DEC",
+    description:
+      "The loop restarts. Day 2 brings the hackathon, the AI challenges and the closing stage.",
+  },
+  {
+    id: "16-dec-lensverse",
+    name: "LensVerse",
+    kind: "event",
+    category: "Technical",
+    date: "16 DEC",
+    time: "10:00 AM – 1:00 PM",
+    venue: "CS Lab (Outer)",
+    description:
+      "See the world through a different lens. A technical challenge that rewards sharp vision, creativity and quick problem-solving.",
+    cardDesign: "default",
+    rulesUrl: "#rules-lensverse",
+    registerUrl: "#register-lensverse",
+  },
+  {
+    id: "16-dec-ai-or-human",
+    name: "Ai or Human ?",
+    kind: "event",
+    category: "Technical",
+    date: "16 DEC",
+    time: "11:00 AM – 1:00 PM",
+    venue: "CS Lab (Inner)",
+    description:
+      "Can you tell who made it? Separate machine-made work from human-made work and see if your instincts beat the algorithm.",
+    cardDesign: "default",
+    rulesUrl: "#rules-ai-or-human",
+    registerUrl: "#register-ai-or-human",
+  },
+  {
+    id: "16-dec-prompt-heist",
+    name: "Prompt Heist",
+    kind: "event",
+    category: "Technical",
+    date: "16 DEC",
+    time: "11:00 AM – 1:00 PM",
+    venue: "CS Lab (Outer)",
+    description:
+      "The right prompt is the master key. Craft precise instructions for AI and pull off the perfect heist.",
+    cardDesign: "default",
+    rulesUrl: "#rules-prompt-heist",
+    registerUrl: "#register-prompt-heist",
+  },
+  {
+    id: "16-dec-techverse",
+    name: "TechVerse",
+    kind: "event",
+    category: "Technical",
+    date: "16 DEC",
+    time: "11:00 AM – 1:00 PM",
+    venue: "Sports Room",
+    description:
+      "A tour through the universe of technology. Test what you know about the tools, trends and ideas shaping the digital world.",
+    cardDesign: "default",
+    rulesUrl: "#rules-techverse",
+    registerUrl: "#register-techverse",
+  },
+  {
+    id: "16-dec-time-loop-hackathon",
+    name: "Time Loop Hackathon",
+    kind: "event",
+    category: "Technical",
+    date: "16 DEC",
+    time: "11:00 AM – 1:00 PM",
+    venue: "CS Lab (Outer)",
+    description:
+      "Build against a clock that keeps resetting. Turn an idea into a working solution before the loop closes.",
+    cardDesign: "default",
+    rulesUrl: "#rules-time-loop-hackathon",
+    registerUrl: "#register-time-loop-hackathon",
+  },
+  {
+    id: "16-dec-fifa",
+    name: "FIFA",
+    kind: "event",
+    category: "Gaming & Sports",
+    date: "16 DEC",
+    time: "11:00 AM – 1:00 PM",
+    venue: "CS Lab (Hardware)",
+    description:
+      "Controllers ready. Face your rivals on the virtual pitch and play for the title.",
+    cardDesign: "default",
+    rulesUrl: "#rules-fifa",
+    registerUrl: "#register-fifa",
+  },
+  {
+    id: "16-dec-bgmi",
+    name: "BGMI",
+    kind: "event",
+    category: "Gaming & Sports",
     date: "16 DEC",
     time: "11:30 AM onwards",
-    venue: "Quadrangle",
+    venue: "Classroom 1 & 2",
+    description:
+      "Drop in, squad up and survive. Fight for the final circle and the chicken dinner.",
+    cardDesign: "default",
+    rulesUrl: "#rules-bgmi",
+    registerUrl: "#register-bgmi",
   },
   {
-    name: "Logo Lore",
+    id: "16-dec-fiestrons-got-latent",
+    name: "Fiestron’s Got Latent",
+    kind: "event",
     category: "Non-Technical",
     date: "16 DEC",
-    time: "1:00 PM onwards",
-    venue: "Any Classroom",
-  },
-  {
-    name: "Geocities.AI",
-    category: "Technical",
-    date: "16 DEC",
-    time: "2:00 PM onwards",
-    venue: "CS Lab (Hardware)",
-  },
-  {
-    name: "Retro Rendered",
-    category: "Technical",
-    date: "16 DEC",
-    time: "2:00 PM onwards",
-    venue: "CS Lab (Software)",
-  },
-  {
-    name: "One Mic Stand",
-    category: "Non-Technical",
-    date: "16 DEC",
-    time: "3:00 PM onwards",
-    venue: "Any Classroom",
-  },
-  {
-    name: "Brain Buster",
-    category: "Non-Technical",
-    date: "16 DEC",
-    time: "4:30 PM onwards",
-    venue: "Any Classroom / CS Lab",
-  },
-
-  // 17 DECEMBER 2026
-
-  {
-    name: "Hackathon",
-    category: "Technical",
-    date: "17 DEC",
-    time: "9:30 AM – 11:30 AM",
-    venue: "CS Lab",
-  },
-  {
-    name: "Table Tennis",
-    category: "Gaming",
-    date: "17 DEC",
-    time: "9:00 AM – 1:00 PM",
+    time: "1:30 PM – 3:30 PM",
     venue: "Sports Room",
+    description:
+      "The stage is open. Bring your talent, your humour or your wildest act and take the spotlight.",
+    cardDesign: "default",
+    rulesUrl: "#rules-fiestrons-got-latent",
+    registerUrl: "#register-fiestrons-got-latent",
   },
   {
-    name: "Vintage Ventures",
-    category: "Technical",
-    date: "17 DEC",
-    time: "11:00 AM onwards",
-    venue: "Any Classroom",
-  },
-  {
-    name: "Syntax Sprint",
-    category: "Technical",
-    date: "17 DEC",
-    time: "12:00 PM – 2:00 PM",
-    venue: "CS Lab",
-  },
-  {
-    name: "Design.exe",
-    category: "Technical",
-    date: "17 DEC",
-    time: "2:30 PM onwards",
-    venue: "CS Lab (Outer)",
-  },
-  {
-    name: "FIFA Tournament",
-    category: "Gaming",
-    date: "17 DEC",
-    time: "2:30 PM onwards",
-    venue: "CS Lab (Inner)",
-  },
-  {
-    name: "Escape Protocol",
-    category: "Non-Technical",
-    date: "17 DEC",
-    time: "2:00 PM – 5:00 PM",
-    venue: "Sports Room",
-  },
-  {
-    name: "Meme Mania",
-    category: "Non-Technical",
-    date: "17 DEC",
-    time: "2:00 PM onwards",
-    venue: "Any Classroom",
-  },
-  {
-    name: "Netflix Trivia",
-    category: "Gaming",
-    date: "17 DEC",
-    time: "3:30 PM onwards",
-    venue: "Any Classroom",
-  },
-  {
-    name: "Ad-A-Bit",
-    category: "Non-Technical",
-    date: "17 DEC",
-    time: "4:30 PM onwards",
-    venue: "Any Classroom",
-  },
-
-  // CARNIVAL — BOTH DAYS
-
-  {
-    name: "Coin Drop Challenge",
-    category: "Carnival",
-    date: "BOTH DAYS",
-    time: "All Day",
-    venue: "Quadrangle",
-  },
-  {
-    name: "Stack Attack",
-    category: "Carnival",
-    date: "BOTH DAYS",
-    time: "All Day",
-    venue: "Quadrangle",
-  },
-  {
-    name: "Ticket Toss",
-    category: "Carnival",
-    date: "BOTH DAYS",
-    time: "All Day",
-    venue: "Quadrangle",
-  },
-  {
-    name: "Brick Balance",
-    category: "Carnival",
-    date: "BOTH DAYS",
-    time: "All Day",
-    venue: "Quadrangle",
-  },
-  {
-    name: "Elbow Flip",
-    category: "Carnival",
-    date: "BOTH DAYS",
-    time: "All Day",
-    venue: "Quadrangle",
-  },
-  {
-    name: "Blow the Ball",
-    category: "Carnival",
-    date: "BOTH DAYS",
-    time: "All Day",
-    venue: "Quadrangle",
-  },
-  {
-    name: "Rubber Band Shot",
-    category: "Carnival",
-    date: "BOTH DAYS",
-    time: "All Day",
-    venue: "Quadrangle",
-  },
-  {
-    name: "Straw Suction",
-    category: "Carnival",
-    date: "BOTH DAYS",
-    time: "All Day",
-    venue: "Quadrangle",
-  },
-  {
-    name: "Emoji Riddle",
-    category: "Carnival",
-    date: "BOTH DAYS",
-    time: "All Day",
-    venue: "Quadrangle",
-  },
-  {
-    name: "Color Trick",
-    category: "Carnival",
-    date: "BOTH DAYS",
-    time: "All Day",
-    venue: "Quadrangle",
-  },
-  {
-    name: "7 Up 7 Down",
-    category: "Carnival",
-    date: "BOTH DAYS",
-    time: "All Day",
-    venue: "Quadrangle",
-  },
-  {
-    name: "Confusing Words",
-    category: "Carnival",
-    date: "BOTH DAYS",
-    time: "All Day",
-    venue: "Quadrangle",
-  },
-  {
-    name: "Penny Stack",
-    category: "Carnival",
-    date: "BOTH DAYS",
-    time: "All Day",
-    venue: "Quadrangle",
-  },
-  {
-    name: "Paper Ball Basket",
-    category: "Carnival",
-    date: "BOTH DAYS",
-    time: "All Day",
-    venue: "Quadrangle",
+    id: "day-2-wrap",
+    name: "The Loop Closes",
+    kind: "milestone",
+    date: "16 DEC",
+    description:
+      "FIESTRON 2026 comes to a close. You've been here before, and we hope you'll be back again.",
   },
 ];
