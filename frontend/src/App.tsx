@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import {
   BrowserRouter,
   Routes,
@@ -56,6 +57,25 @@ function Home() {
   );
 }
 
+// Marks when the user enters through the intro tunnel (/) so the announcement
+// triggers once upon reaching /home, and never again until re-entering /.
+function IntroEntryTracker() {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.pathname === "/") {
+      try {
+        sessionStorage.setItem("fiestron-came-from-intro", "1");
+        sessionStorage.removeItem("fiestron-announcement-seen");
+      } catch {
+        // Ignore storage errors in private mode
+      }
+    }
+  }, [location.pathname]);
+
+  return null;
+}
+
 // Keep the chatbot away from the intro tunnel and standalone message page.
 function GlobalChatbot() {
   const location = useLocation();
@@ -73,6 +93,7 @@ function GlobalChatbot() {
 export default function App() {
   return (
     <BrowserRouter>
+      <IntroEntryTracker />
       <ScrollToTop />
       <CustomCursor />
       <GlobalChatbot />
