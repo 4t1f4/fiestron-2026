@@ -1,3 +1,11 @@
+
+// Max pixels the shader renders per frame. The canvas is stretched to the
+// full section by CSS, so a tall section is rendered at lower resolution.
+const MAX_PIXELS = 800_000;
+
+// The background moves very slowly, so 30fps looks identical to 60fps.
+const FRAME_INTERVAL = 1000 / 30;
+
 const vertexShader = `
 attribute vec2 position;
 varying vec2 vUv;
@@ -154,6 +162,8 @@ export function initAbout(
   let startTime = performance.now();
   let disposed = false;
   let paused = document.hidden;
+  let inView = true;
+  let lastFrame = 0;
 
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
@@ -263,13 +273,12 @@ export function initAbout(
 
     const rect = section.getBoundingClientRect();
 
-    const pixelRatio = Math.min(
-      window.devicePixelRatio || 1,
-      1.5
-    );
+    // Never render more than MAX_PIXELS, however tall the section is.
+    const cssPixels = Math.max(1, rect.width * rect.height);
+    const scale = Math.min(1, Math.sqrt(MAX_PIXELS / cssPixels));
 
-    const width = Math.max(1, Math.floor(rect.width * pixelRatio));
-    const height = Math.max(1, Math.floor(rect.height * pixelRatio));
+    const width = Math.max(1, Math.floor(rect.width * scale));
+    const height = Math.max(1, Math.floor(rect.height * scale));
 
     if (canvas.width !== width || canvas.height !== height) {
       canvas.width = width;
@@ -301,18 +310,22 @@ export function initAbout(
   }
 
   // Keep the liquid shapes moving smoothly.
-  function animate(now: number) {
-    if (disposed || paused || reducedMotion.matches) return;
+    function animate(now: number) {
+      if (disposed || paused || !inView || reducedMotion.matches) return;
 
-    render(now);
+      animationFrame = requestAnimationFrame(animate);
 
-    animationFrame = requestAnimationFrame(animate);
-  }
+      // Skip frames to hold the background at ~30fps.
+      if (now - lastFrame < FRAME_INTERVAL) return;
+      lastFrame = now;
+
+      render(now);
+    }
 
   function startAnimation() {
     cancelAnimationFrame(animationFrame);
 
-    if (disposed || paused) return;
+        if (disposed || paused || !inView) return;
 
     if (reducedMotion.matches) {
       render(0);
@@ -343,6 +356,21 @@ export function initAbout(
 
   observer.observe(section);
 
+    const intersectionObserver = new IntersectionObserver(
+    (entries) => {
+      inView = entries.some((entry) => entry.isIntersecting);
+
+      if (inView) {
+        startAnimation();
+      } else {
+        cancelAnimationFrame(animationFrame);
+      }
+    },
+    { rootMargin: "100px 0px" }
+  );
+
+  intersectionObserver.observe(section);
+
   window.addEventListener("resize", resize);
   document.addEventListener("visibilitychange", handleVisibility);
   reducedMotion.addEventListener("change", handleMotionChange);
@@ -356,6 +384,9 @@ export function initAbout(
 
     cancelAnimationFrame(animationFrame);
     observer.disconnect();
+
+    observer.disconnect();
+    intersectionObserver.disconnect();
 
     window.removeEventListener("resize", resize);
     document.removeEventListener("visibilitychange", handleVisibility);
