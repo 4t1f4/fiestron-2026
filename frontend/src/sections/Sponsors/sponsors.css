@@ -17,46 +17,60 @@
 /* Section heading */
 .sponsors-heading {
   text-align: center;
-  margin-bottom: 55px;
+  margin-bottom: 4rem;
 }
 
 .sponsors-eyebrow {
-  display: inline-block;
-  margin-bottom: 18px;
-  color: #d9b8ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 20px;
+
+  color: #AF69FF;
   font-family: "IBM Plex Mono", monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.3em;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+}
+
+.sponsors-eyebrow span {
+  width: 36px;
+  height: 2px;
+  background: #AF69FF;
 }
 
 .sponsors-heading h2 {
   margin: 0;
-  color: #ffffff;
+  color: #FFFFFF;
   font-family: "Orbitron", sans-serif;
-  font-size: clamp(2.2rem, 5vw, 4rem);
-  font-weight: 800;
+  font-size: clamp(1.8rem, 5vw, 3.75rem);
+  font-weight: 900;
   letter-spacing: 0.08em;
+  line-height: 1.2;
 }
 
 .sponsors-heading h2 span {
-  color: #af69ff;
-  text-shadow: 0 0 25px rgba(175, 105, 255, 0.4);
+  color: #AF69FF;
+  text-shadow: 0 0 20px rgba(175, 105, 255, 0.35);
 }
 
-.sponsors-heading > p {
-  margin-top: 16px;
-  color: #aaa1b8;
+.sponsors-description {
+  max-width: 36rem;
+  margin: 20px auto 0;
+  color: #C5C1CF;
   font-family: "Sora", sans-serif;
-  font-size: 0.9rem;
-  letter-spacing: 0.04em;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.9;
 }
 
 /* Sponsor cards layout */
 .sponsors-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-  max-width: 1050px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  max-width: 700px;
   margin: 0 auto;
 }
 
@@ -209,6 +223,27 @@
   transition-delay: 0.1s;
 }
 
+/* Sponsor role */
+.sponsor-role {
+  display: block;
+  margin: 0 0 10px;
+
+  color: #AF69FF;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+
+  opacity: 0;
+  transform: translateY(18px);
+
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s cubic-bezier(0.38, 0.26, 0.05, 1.07);
+
+  transition-delay: 0.14s;
+}
+
 .sponsor-info p {
   margin: 0;
 
@@ -304,9 +339,11 @@
 
 .sponsor-card:hover .sponsor-info .sponsor-number,
 .sponsor-card:hover .sponsor-info h3,
+.sponsor-card:hover .sponsor-info .sponsor-role,
 .sponsor-card:hover .sponsor-info p,
 .sponsor-card:focus-visible .sponsor-info .sponsor-number,
 .sponsor-card:focus-visible .sponsor-info h3,
+.sponsor-card:focus-visible .sponsor-info .sponsor-role,
 .sponsor-card:focus-visible .sponsor-info p {
   opacity: 1;
   transform: translateY(0);
@@ -323,47 +360,53 @@
   outline-offset: 5px;
 }
 
-/* Text below the sponsor grid */
+
+/* Closing line */
 .sponsors-footer {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 22px;
+  gap: 16px;
 
-  margin-top: 45px;
+  margin-top: 55px;
 }
 
 .sponsors-footer span {
-  width: 55px;
-  height: 1px;
-
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(175, 105, 255, 0.65)
-  );
-}
-
-.sponsors-footer span:last-child {
-  transform: rotate(180deg);
+  width: 36px;
+  height: 2px;
+  background: #AF69FF;
 }
 
 .sponsors-footer p {
   margin: 0;
 
-  color: #93869f;
+  color: #AF69FF;
   font-family: "IBM Plex Mono", monospace;
-  font-size: 0.62rem;
-  letter-spacing: 0.22em;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.35em;
   text-align: center;
 }
 
+@media (max-width: 480px) {
+  .sponsors-footer {
+    gap: 10px;
+  }
+
+  .sponsors-footer span {
+    width: 22px;
+  }
+
+  .sponsors-footer p {
+    font-size: 8px;
+    letter-spacing: 0.2em;
+  }
+}
 /* Tablet layout */
 @media (max-width: 1000px) {
   .sponsors-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-    max-width: 850px;
+    gap: 20px;
+    max-width: 700px;
   }
 
   .sponsor-info {
@@ -408,6 +451,11 @@
     font-size: 0.8rem;
   }
 
+  .sponsor-role {
+    font-size: 0.53rem;
+    letter-spacing: 0.08em;
+  }
+
   .sponsor-info p {
     font-size: 0.6rem;
     line-height: 1.5;
@@ -424,6 +472,23 @@
   }
 }
 
+/* Small heading screens */
+@media (max-width: 480px) {
+  .sponsors-eyebrow {
+    gap: 10px;
+    font-size: 8px;
+    letter-spacing: 0.2em;
+  }
+
+  .sponsors-eyebrow span {
+    width: 22px;
+  }
+
+  .sponsors-description {
+    font-size: 12px;
+  }
+}
+
 /* Very small screens */
 @media (max-width: 360px) {
   .sponsors-grid {
@@ -432,6 +497,14 @@
 
   .sponsor-info {
     padding: 10px;
+  }
+
+  .sponsor-info h3 {
+    font-size: 0.7rem;
+  }
+
+  .sponsor-role {
+    font-size: 0.48rem;
   }
 
   .sponsor-info p {
