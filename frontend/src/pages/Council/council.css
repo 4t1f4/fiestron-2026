@@ -1,10 +1,12 @@
-/* COUNCIL SECTION */
+/* ========================================================== */
+/* COUNCIL SECTION                                            */
+/* ========================================================== */
 
 .team-section {
   background:
     radial-gradient(
       circle at 80% 15%,
-      rgba(145, 71, 255, 0.20),
+      rgba(145, 71, 255, 0.2),
       transparent 43%
     ),
     radial-gradient(
@@ -12,21 +14,23 @@
       rgba(175, 105, 255, 0.13),
       transparent 48%
     ),
-    #06040A;
+    #06040a;
 }
+
+/* Tint only. A blur here (and a CSS blur on the canvas) forced the browser
+   to re-filter this very tall layer every frame. */
 
 .team-background-overlay {
   background: rgba(6, 4, 10, 0.22);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
 }
 
 .team-particles {
-  filter: blur(1.2px);
   opacity: 0.8;
 }
 
-/* HEADER */
+/* ========================================================== */
+/* PAGE HEADER                                                */
+/* ========================================================== */
 
 .team-header {
   max-width: 850px;
@@ -39,21 +43,23 @@
   justify-content: center;
   gap: 1rem;
   margin-bottom: 1.2rem;
-  color: #D9B8FF;
+
+  color: #d9b8ff;
+  font-family: "IBM Plex Mono", monospace;
   font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.3em;
 }
 
 .team-eyebrow span {
   width: 34px;
   height: 1px;
-  background: #AF69FF;
+  background: #af69ff;
   box-shadow: 0 0 10px rgba(175, 105, 255, 0.65);
 }
 
 .team-main-title {
-  color: #FFFFFF;
+  color: #fff;
   font-family: "Orbitron", sans-serif;
   font-size: clamp(1.8rem, 4vw, 3rem);
   font-weight: 900;
@@ -65,114 +71,260 @@
 .team-intro {
   max-width: 580px;
   margin: 1.3rem auto 0;
-  color: #C5C1CF;
+  color: #c5c1cf;
   font-size: 0.95rem;
-  font-weight: 400;
   line-height: 1.9;
 }
 
-/* LEADERSHIP GROUPS */
+/* ========================================================== */
+/* LEADERSHIP GROUPS                                          */
+/* ========================================================== */
 
 .team-leadership-group {
-  margin-bottom: 4.5rem;
+  --gap: 1.5rem;
+  --card-w: 290px;
+
+  margin-bottom: 5.5rem;
 }
+
+.team-leadership-group:last-child {
+  margin-bottom: 0;
+}
+
+/* Portrait size hierarchy:
+   large  = Visionaries, Vice Principals, Department Head
+   medium = Faculty Advisors, Non-Faculty
+   small  = Student Core Team */
+
+.team-group--visionary,
+.team-group--senior,
+.team-group--coordinator {
+  --card-w: 290px;
+}
+
+.team-group--faculty,
+.team-group--non-faculty {
+  --card-w: 236px;
+}
+
+.team-group--student {
+  --card-w: 215px;
+}
+
+/* ---------- Group heading ---------- */
 
 .team-group-heading {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 1.4rem;
-  margin-bottom: 2rem;
+
+  margin-bottom: 2.4rem;
+  text-align: center;
 }
 
-.team-group-line {
-  width: clamp(30px, 8vw, 100px);
+.team-group-index {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+
+  margin-bottom: 0.9rem;
+
+  color: #af69ff;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+}
+
+.team-group-index i {
+  display: block;
+  width: 22px;
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(175, 105, 255, 0.8)
-  );
+  background: rgba(217, 184, 255, 0.4);
+}
+
+.team-group-index {
+  color: #af69ff;
 }
 
 .team-group-title {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
+  justify-content: center;
+  gap: 1.1rem;
+
+  width: 100%;
+  max-width: 620px;
 }
 
-.team-group-title svg {
-  width: 17px;
-  height: 17px;
-  color: #AF69FF;
+.team-group-line {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 14px;
+  height: 1px;
+}
+
+.team-group-line--left {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(175, 105, 255, 0.75)
+  );
+}
+
+.team-group-line--right {
+  background: linear-gradient(
+    270deg,
+    transparent,
+    rgba(175, 105, 255, 0.75)
+  );
+}
+
+.team-group-line::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  background: #af69ff;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.team-group-line--left::after {
+  right: -2px;
+}
+
+.team-group-line--right::after {
+  left: -2px;
+}
+
+.team-group-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+
+  width: 34px;
+  height: 34px;
+
+  border: 1px solid rgba(175, 105, 255, 0.32);
+  border-radius: 8px;
+  background: rgba(145, 71, 255, 0.12);
+}
+
+.team-group-icon svg {
+  width: 16px;
+  height: 16px;
+  color: #d9b8ff;
   stroke-width: 1.8;
 }
 
 .team-group-title h3 {
-  color: #D9B8FF;
+  margin: 0;
+
+  color: #fff;
   font-family: "Orbitron", sans-serif;
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
+  font-size: clamp(1rem, 2.2vw, 1.4rem);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  line-height: 1.25;
   text-align: center;
   text-transform: uppercase;
+  text-wrap: balance;
 }
 
-/* PERSON CARDS */
+.team-group-intro {
+  max-width: 34rem;
+  margin: 1rem 0 0;
+
+  color: #b9b4c7;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  text-wrap: balance;
+}
+
+/* ---------- Card grid (centred rows) ---------- */
+
+.team-group-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+
+  margin-inline: auto;
+}
+
+/* Six faculty advisors sit as 3 + 3 */
+
+.team-group--faculty .team-group-grid {
+  max-width: calc(var(--card-w) * 3 + var(--gap) * 2);
+}
+
+/* ========================================================== */
+/* PERSON CARDS                                               */
+/* ========================================================== */
 
 .team-person-card {
+  position: relative;
+
   display: flex;
-  align-items: center;
-  gap: 1.15rem;
+  flex-direction: column;
+
+  width: var(--card-w);
   min-width: 0;
-  padding: 1rem;
+  padding: 0.65rem;
 
-  border: 1px solid rgba(175, 105, 255, 0.17);
-  border-radius: 10px;
+  border: 1px solid rgba(175, 105, 255, 0.2);
+  border-radius: 14px;
 
+  /* Glass look without backdrop-filter (cheap over the animated canvas) */
   background: linear-gradient(
-    135deg,
-    rgba(41, 20, 67, 0.58),
-    rgba(18, 9, 31, 0.72)
+    160deg,
+    rgba(41, 20, 67, 0.55),
+    rgba(14, 8, 24, 0.82)
   );
 
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 
   transition:
-    border-color 300ms ease,
-    background 300ms ease,
     transform 300ms ease,
+    border-color 300ms ease,
     box-shadow 300ms ease;
 }
 
-.team-person-card:hover {
-  transform: translateY(-4px);
-
-  border-color: rgba(175, 105, 255, 0.58);
-
-  background: linear-gradient(
-    135deg,
-    rgba(65, 34, 103, 0.62),
-    rgba(28, 16, 48, 0.82)
-  );
-
-  box-shadow: 0 10px 35px rgba(91, 40, 155, 0.16);
+.team-person-card.has-description {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
-/* PORTRAIT PLACEHOLDERS */
+.team-person-card:focus-visible {
+  outline: 2px solid #d9b8ff;
+  outline-offset: 3px;
+}
+
+.team-person-card.is-open,
+.team-person-card:focus-visible {
+  border-color: rgba(175, 105, 255, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 10px 30px rgba(122, 47, 214, 0.18);
+}
+
+/* ---------- Portraits ---------- */
 
 .team-photo {
   position: relative;
+
   display: flex;
-  flex-shrink: 0;
   align-items: center;
   justify-content: center;
 
+  width: 100%;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
 
-  border: 1px solid rgba(175, 105, 255, 0.38);
-  border-radius: 7px;
+  border: 1px solid rgba(175, 105, 255, 0.3);
+  border-radius: 10px;
 
   background:
     linear-gradient(
@@ -183,12 +335,23 @@
     rgba(12, 7, 20, 0.95);
 }
 
-.team-photo::before {
+.team-photo--empty::before {
   content: "";
   position: absolute;
-  inset: 6px;
+  inset: 8px;
   border: 1px dashed rgba(217, 184, 255, 0.25);
-  border-radius: 4px;
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.team-photo-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+
+  transition: transform 500ms ease;
 }
 
 .team-photo-inner {
@@ -196,84 +359,191 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
+  gap: 0.6rem;
 
   color: rgba(217, 184, 255, 0.65);
 }
 
 .team-photo-inner svg {
-  width: 30px;
-  height: 30px;
+  width: clamp(34px, 24%, 64px);
+  height: auto;
+  aspect-ratio: 1;
   stroke-width: 1.2;
 }
 
 .team-photo-inner span {
   font-family: "IBM Plex Mono", monospace;
-  font-size: 0.52rem;
+  font-size: 0.55rem;
   font-weight: 500;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.16em;
 }
 
-/* Position-based portrait sizes */
+/* ---------- Description reveal (overlay, so the layout never shifts) ---------- */
 
-/* Vice Chancellor and Principal */
-.team-person-card--visionary .team-photo {
-  width: 132px;
-  height: 154px;
+.team-person-overlay {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+
+  padding: 2.8rem 0.9rem 0.9rem;
+
+  background: linear-gradient(
+    to top,
+    rgba(6, 4, 10, 0.97) 0%,
+    rgba(6, 4, 10, 0.9) 55%,
+    transparent 100%
+  );
+
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+
+  transition:
+    opacity 280ms ease,
+    transform 280ms ease;
 }
 
-.team-person-card--visionary .team-photo-inner svg {
-  width: 43px;
-  height: 43px;
+.team-person-overlay p {
+  margin: 0;
+
+  color: #e3ccff;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.76rem;
+  line-height: 1.6;
 }
 
-.team-person-card--visionary .team-person-name {
-  font-size: 1rem;
+.team-person-hint {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  z-index: 3;
+
+  display: grid;
+  place-items: center;
+
+  width: 26px;
+  height: 26px;
+
+  border: 1px solid rgba(217, 184, 255, 0.45);
+  border-radius: 50%;
+
+  background: rgba(6, 4, 10, 0.72);
+  color: #d9b8ff;
+
+  pointer-events: none;
+
+  transition:
+    transform 280ms ease,
+    background-color 280ms ease;
 }
 
-/* Vice Principals */
-.team-person-card--senior .team-photo {
-  width: 112px;
-  height: 132px;
+.team-person-hint svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2;
 }
 
-.team-person-card--senior .team-photo-inner svg {
-  width: 37px;
-  height: 37px;
+/* Open (tap / click / keyboard) */
+
+.team-person-card.is-open .team-person-overlay,
+.team-person-card.has-description:focus-visible .team-person-overlay {
+  opacity: 1;
+  transform: none;
 }
 
-/* Department Coordinator */
-.team-person-card--coordinator .team-photo {
-  width: 104px;
-  height: 122px;
+.team-person-card.is-open .team-person-hint,
+.team-person-card.has-description:focus-visible .team-person-hint {
+  background: rgba(122, 47, 214, 0.9);
+  transform: rotate(45deg);
 }
 
-/* Faculty Advisors and Core Team */
-.team-person-card--standard .team-photo {
-  width: 92px;
-  height: 108px;
+/* Hover (mouse devices only) */
+
+@media (hover: hover) {
+  .team-person-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(175, 105, 255, 0.6);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 12px 32px rgba(122, 47, 214, 0.2);
+  }
+
+  .team-person-card:hover .team-photo-image {
+    transform: scale(1.03);
+  }
+
+  .team-person-card.has-description:hover .team-person-overlay {
+    opacity: 1;
+    transform: none;
+  }
+
+  .team-person-card.has-description:hover .team-person-hint {
+    background: rgba(122, 47, 214, 0.9);
+    transform: rotate(45deg);
+  }
 }
 
-/* PERSON DETAILS */
+/* ---------- Name and role ---------- */
+
+.team-person-content {
+  flex: 1;
+  min-width: 0;
+  padding: 0.9rem 0.35rem 0.35rem;
+
+  text-align: center;
+}
 
 .team-person-name {
+  margin: 0;
+
   overflow-wrap: anywhere;
-  color: #FFFFFF;
+  color: #fff;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 0.9rem;
   font-weight: 600;
-  line-height: 1.55;
+  line-height: 1.45;
 }
 
 .team-person-role {
-  margin-top: 0.4rem;
-  color: #D9B8FF;
+  margin: 0.4rem 0 0;
+
+  color: #d9b8ff;
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.035em;
   line-height: 1.6;
 }
 
-/* DEPARTMENT SECTION */
+.team-person-card .team-person-role {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Name size by tier */
+
+.team-person-card--visionary .team-person-name,
+.team-person-card--senior .team-person-name,
+.team-person-card--coordinator .team-person-name {
+  font-size: 1.08rem;
+}
+
+.team-person-card--faculty .team-person-name,
+.team-person-card--non-faculty .team-person-name {
+  font-size: 0.96rem;
+}
+
+.team-person-card--student .team-person-name {
+  font-size: 0.9rem;
+}
+
+/* ========================================================== */
+/* DEPARTMENT SECTION                                         */
+/* ========================================================== */
 
 .team-departments {
   margin-top: 6rem;
@@ -285,11 +555,11 @@
 }
 
 .team-departments-header .team-eyebrow {
-  color: #AF69FF;
+  color: #af69ff;
 }
 
 .team-departments-header h2 {
-  color: #FFFFFF;
+  color: #fff;
   font-family: "Orbitron", sans-serif;
   font-size: clamp(1.5rem, 3vw, 2.3rem);
   font-weight: 800;
@@ -299,12 +569,12 @@
 .team-departments-header > p:last-child {
   max-width: 600px;
   margin: 1rem auto 0;
-  color: #C5C1CF;
+  color: #c5c1cf;
   font-size: 0.9rem;
   line-height: 1.8;
 }
 
-/* DEPARTMENT CARDS */
+/* ---------- Department cards ---------- */
 
 .team-department-card {
   min-width: 0;
@@ -315,12 +585,9 @@
 
   background: linear-gradient(
     145deg,
-    rgba(41, 20, 67, 0.55),
-    rgba(12, 7, 20, 0.82)
+    rgba(41, 20, 67, 0.58),
+    rgba(12, 7, 20, 0.86)
   );
-
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
 
   transition:
     border-color 300ms ease,
@@ -329,20 +596,20 @@
     box-shadow 300ms ease;
 }
 
-.team-department-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(175, 105, 255, 0.55);
+@media (hover: hover) {
+  .team-department-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(175, 105, 255, 0.55);
 
-  background: linear-gradient(
-    145deg,
-    rgba(65, 34, 103, 0.62),
-    rgba(18, 9, 31, 0.9)
-  );
+    background: linear-gradient(
+      145deg,
+      rgba(65, 34, 103, 0.62),
+      rgba(18, 9, 31, 0.9)
+    );
 
-  box-shadow: 0 12px 35px rgba(91, 40, 155, 0.15);
+    box-shadow: 0 12px 35px rgba(91, 40, 155, 0.15);
+  }
 }
-
-/* Department heading */
 
 .team-department-heading {
   display: flex;
@@ -369,19 +636,17 @@
 .team-department-icon svg {
   width: 20px;
   height: 20px;
-  color: #D9B8FF;
+  color: #d9b8ff;
   stroke-width: 1.7;
 }
 
 .team-department-heading h3 {
-  color: #FFFFFF;
+  color: #fff;
   font-family: "Orbitron", sans-serif;
   font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: 0.06em;
 }
-
-/* Department members */
 
 .team-department-people {
   display: grid;
@@ -407,11 +672,11 @@
 .team-department-member .team-photo {
   width: 100%;
   height: 145px;
+  aspect-ratio: auto;
 }
 
 .team-department-member .team-photo-inner svg {
   width: 35px;
-  height: 35px;
 }
 
 .team-department-member .team-person-name {
@@ -422,46 +687,60 @@
   font-size: 0.7rem;
 }
 
-/* Department description */
-
 .team-department-description {
   margin-top: 1.2rem;
   padding-top: 1rem;
 
   border-top: 1px solid rgba(217, 184, 255, 0.1);
 
-  color: #C5C1CF;
+  color: #c5c1cf;
   font-size: 0.78rem;
   line-height: 1.8;
 }
 
-/*   TABLET  */
+.team-department-card--lg .team-photo--dept-lg {
+  width: 6rem;
+  height: 7rem;
+}
 
-@media (max-width: 768px) {
-  .team-person-card--visionary .team-photo {
-    width: 115px;
-    height: 138px;
+@media (min-width: 640px) {
+  .team-department-card--lg .team-photo--dept-lg {
+    width: 7rem;
+    height: 8rem;
+  }
+}
+/* ========================================================== */
+/* TABLET                                                     */
+/* ========================================================== */
+
+@media (max-width: 1023px) {
+  .team-leadership-group {
+    --gap: 1.25rem;
+
+    margin-bottom: 4.5rem;
   }
 
-  .team-person-card--senior .team-photo {
-    width: 100px;
-    height: 120px;
+  .team-group--visionary,
+  .team-group--senior,
+  .team-group--coordinator {
+    --card-w: 264px;
   }
 
-  .team-person-card--coordinator .team-photo {
-    width: 96px;
-    height: 114px;
+  .team-group--faculty,
+  .team-group--non-faculty {
+    --card-w: 224px;
   }
 
-  .team-person-card--standard .team-photo {
-    width: 84px;
-    height: 100px;
+  .team-group--student {
+    --card-w: 215px;
   }
 }
 
-/* MOBILE  */
+/* ========================================================== */
+/* MOBILE                                                     */
+/* ========================================================== */
 
-@media (max-width: 480px) {
+@media (max-width: 639px) {
   .team-section {
     padding-inline: 1rem;
   }
@@ -474,50 +753,88 @@
     font-size: 0.85rem;
   }
 
+  .team-leadership-group {
+    --gap: 0.85rem;
+
+    margin-bottom: 4rem;
+  }
+
+  /* Leadership: one large card per row */
+
+  .team-group--visionary,
+  .team-group--senior,
+  .team-group--coordinator {
+    --card-w: min(100%, 290px);
+  }
+
+  /* Faculty, Non-Faculty, Students: two per row */
+
+  .team-group--faculty,
+  .team-group--non-faculty,
+  .team-group--student {
+    --card-w: calc((100% - var(--gap)) / 2);
+  }
+
+  .team-group--faculty .team-group-grid {
+    max-width: none;
+  }
+
   .team-group-heading {
-    gap: 0.7rem;
+    margin-bottom: 1.9rem;
   }
 
   .team-group-title {
-    gap: 0.45rem;
+    gap: 0.7rem;
+  }
+
+  .team-group-icon {
+    width: 30px;
+    height: 30px;
   }
 
   .team-group-title h3 {
-    font-size: 0.72rem;
-    letter-spacing: 0.1em;
+    font-size: 0.92rem;
+    letter-spacing: 0.14em;
+  }
+
+  .team-group-intro {
+    font-size: 0.84rem;
   }
 
   .team-person-card {
-    gap: 0.9rem;
-    padding: 0.8rem;
+    padding: 0.5rem;
+    border-radius: 12px;
   }
 
-  .team-person-card--visionary .team-photo {
-    width: 100px;
-    height: 120px;
+  .team-person-content {
+    padding: 0.7rem 0.2rem 0.25rem;
   }
 
-  .team-person-card--senior .team-photo {
-    width: 92px;
-    height: 110px;
-  }
-
-  .team-person-card--coordinator .team-photo {
-    width: 88px;
-    height: 104px;
-  }
-
-  .team-person-card--standard .team-photo {
-    width: 78px;
-    height: 94px;
-  }
-
-  .team-person-name {
+  .team-person-card--faculty .team-person-name,
+  .team-person-card--non-faculty .team-person-name,
+  .team-person-card--student .team-person-name {
     font-size: 0.82rem;
   }
 
-  .team-person-role {
+  .team-person-card .team-person-role {
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+  }
+
+  .team-person-overlay {
+    padding: 2.4rem 0.65rem 0.65rem;
+  }
+
+  .team-person-overlay p {
     font-size: 0.68rem;
+    line-height: 1.5;
+  }
+
+  .team-person-hint {
+    top: 0.4rem;
+    right: 0.4rem;
+    width: 24px;
+    height: 24px;
   }
 
   .team-department-card {
@@ -537,11 +854,20 @@
   }
 }
 
-/* ACCESSIBILITY  */
+/* ========================================================== */
+/* ACCESSIBILITY                                              */
+/* ========================================================== */
 
 @media (prefers-reduced-motion: reduce) {
   .team-person-card,
-  .team-department-card {
+  .team-department-card,
+  .team-person-overlay,
+  .team-person-hint,
+  .team-photo-image {
     transition: none;
+  }
+
+  .team-person-card:hover .team-photo-image {
+    transform: none;
   }
 }
