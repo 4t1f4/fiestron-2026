@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import {
@@ -19,11 +19,40 @@ interface AnnouncementAction {
   download?: boolean;
 }
 
+// Seconds before the bar leaves on its own (5 to 8 works well).
 const AUTO_DISMISS_SECONDS = 7;
 
-
+// How far / how fast a rightward swipe must be to dismiss.
 const SWIPE_DISTANCE = 90;
 const SWIPE_VELOCITY = 500;
+
+// sessionStorage keys. Session storage survives navigation and refreshes
+// inside the same tab, and is cleared when the tab or browser is closed.
+const SEEN_KEY = "fiestron-announcement-seen";
+const FROM_INTRO_KEY = "fiestron-came-from-intro";
+
+function readFlag(key: string) {
+  try {
+    return sessionStorage.getItem(key) === "1";
+  } catch {
+    // Storage blocked (private mode, etc.)
+    return false;
+  }
+}
+
+function writeFlag(key: string) {
+  try {
+    sessionStorage.setItem(key, "1");
+  } catch {
+    // Ignore: worst case the bar shows again later.
+  }
+}
+
+// Show only when the visitor came through the intro tunnel
+// and has not already seen the bar in this visit.
+function shouldShowAnnouncement() {
+  return readFlag(FROM_INTRO_KEY) && !readFlag(SEEN_KEY);
+}
 
 const ANNOUNCEMENT_CONFIG = {
   badge: "LIVE UPDATE",
@@ -47,11 +76,36 @@ const ANNOUNCEMENT_CONFIG = {
 };
 
 export default function AnnouncementBar() {
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(shouldShowAnnouncement);
+
+  const dismiss = () => {
+    writeFlag(SEEN_KEY);
+    try {
+      sessionStorage.removeItem(FROM_INTRO_KEY);
+    } catch {
+      // Ignore
+    }
+    setVisible(false);
+  };
+
+  // Mark as seen if they navigate away (e.g., clicking Council in Navbar)
+  // without manually closing the bar first.
+  useEffect(() => {
+    return () => {
+      if (visible) {
+        writeFlag(SEEN_KEY);
+        try {
+          sessionStorage.removeItem(FROM_INTRO_KEY);
+        } catch {
+          // Ignore
+        }
+      }
+    };
+  }, [visible]);
 
   const handleDragEnd = (_: unknown, info: PanInfo) => {
     if (info.offset.x > SWIPE_DISTANCE || info.velocity.x > SWIPE_VELOCITY) {
-      setVisible(false);
+      dismiss();
     }
   };
 
