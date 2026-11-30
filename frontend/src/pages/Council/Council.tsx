@@ -81,7 +81,7 @@ const leadership: LeadershipGroup[] = [
     size: "visionary",
     people: [
       {
-        name: "Prof. (Dr.) Hemlata K. Bagla",
+        name: "Col. Prof. (Dr.) Hemlata K. Bagla",
         role: "Hon. Vice Chancellor, HSNC University, Mumbai",
         photo: asset("Dr.-Hemlata-Bagla.png"),
         description:
@@ -126,7 +126,7 @@ const leadership: LeadershipGroup[] = [
           "A Ph.D. scholar with M.Com., PGCAM and NET qualifications. Her academic interests include General Management and Human Resources, with a special focus on Talent Management.",
       },
       {
-        name: "Dilip R. Ramrakhiyani",
+        name: "Mr. Dilip R. Ramrakhiyani",
         role: "Vice-Principal, Junior College",
         photo: asset("Dilip-R.-Ramrakhiyani.png"),
         description:
@@ -159,7 +159,7 @@ const leadership: LeadershipGroup[] = [
     size: "faculty",
     people: [
       {
-        name: "Dr. Mrs. Geeta Brijwani",
+        name: "Dr. Geeta Brijwani",
         role: "Asst. Professor, Department of Computer Science",
         photo: asset("geeta-faculty.png"),
         description:
@@ -188,7 +188,7 @@ const leadership: LeadershipGroup[] = [
       },
       {
         name: "Ms. Dhanashree Ingle",
-        role: "Assistant Professor, Department of Computer Science",
+        role: "Asst. Professor, Department of Computer Science",
         photo: asset("dhanashree-faculty.png"),
         description:
           "A qualified academic with MH-SET and UGC-NET credentials, contributing to teaching, academic guidance and the development of Computer Science students.",
