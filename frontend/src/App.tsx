@@ -34,7 +34,24 @@ import Message from "./pages/Message/Message.tsx";
 import CLRegistration from "./pages/CLRegistration/CLRegistration.tsx";
 
 // Event Details
-import CodeParadox from "./pages/EventDetails/CodeParadox";
+import AIOrHuman from "./pages/EventDetails/AIOrHuman.tsx";
+import Bgmi from "./pages/EventDetails/Bgmi.tsx";
+import BoxCricket from "./pages/EventDetails/BoxCricket.tsx";
+import Carrom from "./pages/EventDetails/Carrom.tsx";
+import Chess from "./pages/EventDetails/Chess.tsx";
+import DesignDisaster from "./pages/EventDetails/DesignDisaster.tsx";
+import EscapeTheLogicTimeline from "./pages/EventDetails/EscapeTheLogicTimeline.tsx";
+import FiestronsGotLatent from "./pages/EventDetails/FiestronsGotLatent.tsx";
+import Fifa from "./pages/EventDetails/Fifa.tsx";
+import LensVerse from "./pages/EventDetails/LensVerse.tsx";
+import MemoryReboot from "./pages/EventDetails/MemoryReboot.tsx";
+import PromptHeist from "./pages/EventDetails/PromptHeist.tsx";
+import RealCricket from "./pages/EventDetails/RealCricket.tsx";
+import RealityExe from "./pages/EventDetails/RealityExe.tsx";
+import RewindTheScene from "./pages/EventDetails/RewindTheScene.tsx";
+import TableTennis from "./pages/EventDetails/TableTennis.tsx";
+import TechVerse from "./pages/EventDetails/TechVerse.tsx";
+import TimeLoopHackathon from "./pages/EventDetails/TimeLoopHackathon.tsx";
 
 function Home() {
   return (
@@ -136,13 +153,78 @@ export default function App() {
           element={<Message />}
         />
 
+        {/* Event Details */}
         <Route
-          path="/events/code-paradox"
-          element={
-            <>
-              <CodeParadox />
-            </>
-          }
+          path="/events/ai-or-human"
+          element={<AIOrHuman />}
+        />
+        <Route
+          path="/events/bgmi"
+          element={<Bgmi />}
+        />
+        <Route
+          path="/events/box-cricket"
+          element={<BoxCricket />}
+        />
+        <Route
+          path="/events/carrom"
+          element={<Carrom />}
+        />
+        <Route
+          path="/events/chess"
+          element={<Chess />}
+        />
+        <Route
+          path="/events/design-disaster"
+          element={<DesignDisaster />}
+        />
+        <Route
+          path="/events/escape-the-logic-timeline"
+          element={<EscapeTheLogicTimeline />}
+        />
+        <Route
+          path="/events/fiestrons-got-latent"
+          element={<FiestronsGotLatent />}
+        />
+        <Route
+          path="/events/fifa"
+          element={<Fifa />}
+        />
+        <Route
+          path="/events/lensverse"
+          element={<LensVerse />}
+        />
+        <Route
+          path="/events/memory-reboot"
+          element={<MemoryReboot />}
+        />
+        <Route
+          path="/events/prompt-heist"
+          element={<PromptHeist />}
+        />
+        <Route
+          path="/events/real-cricket"
+          element={<RealCricket />}
+        />
+        <Route
+          path="/events/reality-exe"
+          element={<RealityExe />}
+        />
+        <Route
+          path="/events/rewind-the-scene"
+          element={<RewindTheScene />}
+        />
+        <Route
+          path="/events/table-tennis"
+          element={<TableTennis />}
+        />
+        <Route
+          path="/events/techverse"
+          element={<TechVerse />}
+        />
+        <Route
+          path="/events/time-loop-hackathon"
+          element={<TimeLoopHackathon />}
         />
 
         {/* CL Registration */}

@@ -176,28 +176,21 @@ export default function Events() {
           transition={{ duration: 0.7, ease: EASE }}
         >
 
-          <p className="events-eyebrow">
-            <span
-              className="events-eyebrow-line"
-              aria-hidden="true"
-            />
-
-            The Line-up
-
-            <span
-              className="events-eyebrow-line"
-              aria-hidden="true"
-            />
+                    <p className="mb-5 flex items-center justify-center gap-4 font-mono text-[10px] font-bold tracking-[0.35em] text-[#AF69FF]">
+            <span className="h-[2px] w-9 bg-[#AF69FF]" />
+            FIESTRON 2026 · THE LINE-UP
+            <span className="h-[2px] w-9 bg-[#AF69FF]" />
           </p>
 
           <h2 className="events-hero-title">
-            PICK YOUR <span>LOOP</span>
+            PICK YOUR <span>REPLAY</span>
           </h2>
 
           <p className="events-head-copy">
-            Every event across the fest, stacked in one place.
-            Scroll through the cards, then open any one for
-            details and registration.
+            Hackathons, puzzles, gaming and stage acts, each one a moment
+            worth replaying. Open any card for details and registration,
+            then check the timeline below to see when and where it runs.
+            Powered by the sponsors who keep the loop going.
           </p>
 
           <div
