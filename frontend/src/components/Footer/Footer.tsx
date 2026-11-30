@@ -145,7 +145,19 @@ export default function Footer() {
                   <Phone size={12} /> +91 75061 24121
                 </a>
               </div>
+
+              <div className="footer-lead-card">
+                <div className="lead-top">
+                  <span className="lead-name">Saad Ansari</span>
+                  <span className="lead-badge">CORE</span>
+                </div>
+                <a href="tel:+91 88280 90762" className="lead-phone">
+                  <Phone size={12} /> +91 88280 90762
+                </a>
+              </div>
             </div>
+
+            
 
             <a href="mailto:kccs.techclub@gmail.com" className="footer-email-row">
               <Mail size={13} /> kccs.techclub@gmail.com
