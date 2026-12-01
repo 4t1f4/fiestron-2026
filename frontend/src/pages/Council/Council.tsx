@@ -159,19 +159,20 @@ const leadership: LeadershipGroup[] = [
     size: "faculty",
     people: [
       {
+        name: "Ms. Beenarani Karutharan",
+        role: "Convener - Fiestron, Asst. Professor, Department of Computer Science",
+        photo: asset("Mrs.-Beena-S.-Karutharan.jpg"),
+        description:
+          "Convener of FIESTRON and Assistant Professor in the Department of Computer Science. With M.E. and B.E. qualifications in Electronics, her interests include Artificial Intelligence and Robotics.",
+      },
+      {
         name: "Dr. Geeta Brijwani",
         role: "Asst. Professor, Department of Computer Science",
         photo: asset("geeta-faculty.png"),
         description:
           "A Ph.D. holder with qualifications in Computer Science and Information Systems. Her research interests include Linux Operating Systems, Blockchain Networking, Cryptography and Security.",
       },
-      {
-        name: "Mrs. Beenarani Karutharan",
-        role: "Convener, Fiestron Asst. Professor, Department of Computer Science",
-        photo: asset("Mrs.-Beena-S.-Karutharan.jpg"),
-        description:
-          "Convener of FIESTRON and Assistant Professor in the Department of Computer Science. With M.E. and B.E. qualifications in Electronics, her interests include Artificial Intelligence and Robotics.",
-      },
+      
       {
         name: "Ms. Jovairia Ansari",
         role: "Asst. Professor, Department of Computer Science",
@@ -289,6 +290,28 @@ const departments: Department[] = [
         photo: asset("sara-acc-cohead.png"),
         description:
           "Supporting Accounts records, reimbursements, and financial coordination across teams.",
+      },
+    ],
+  },
+  {
+    name: "Website Team",
+    icon: Globe,
+    description:
+      "Building, designing, and maintaining the official Fiestron website.",
+    people: [
+      {
+        name: "Atifa Sajida",
+        role: "Head",
+        photo: asset("atifa-web-head.png"),
+        description:
+          "Leading web architecture, frontend engineering, and smooth deployment of the Fiestron platform.",
+      },
+      {
+        name: "Astha Pandey",
+        role: "Co-Head",
+        photo: asset("astha-web-cohead.jpeg"),
+        description:
+          "Collaborating on UI polish, interactive features, and live updates for the website.",
       },
     ],
   },
@@ -484,8 +507,9 @@ const departments: Department[] = [
       "Crowd management, access control, safety, and emergency response.",
     people: [
       {
-        name: "Rehan Shaikh",
+        name: "Krishna Mishra",
         role: "Head",
+        photo: asset("krishna-secur-head.png"),
         description:
           "Overseeing crowd flow, access control, safety protocols, and emergency readiness.",
       },
@@ -522,28 +546,7 @@ const departments: Department[] = [
     ],
   },
 
-  {
-    name: "Website Team",
-    icon: Globe,
-    description:
-      "Building, designing, and maintaining the official Fiestron website.",
-    people: [
-      {
-        name: "Atifa Sajida",
-        role: "Head",
-        photo: asset("atifa-web-head.png"),
-        description:
-          "Leading web architecture, frontend engineering, and smooth deployment of the Fiestron platform.",
-      },
-      {
-        name: "Astha Pandey",
-        role: "Co-Head",
-        photo: asset("astha-web-cohead.jpeg"),
-        description:
-          "Collaborating on UI polish, interactive features, and live updates for the website.",
-      },
-    ],
-  },
+  
 ];
 
 
@@ -599,11 +602,13 @@ function PhotoPlaceholder({
 function PersonCard({
   person,
   size,
+  isLead = false,
   isOpen,
   onToggle,
 }: {
   person: Person;
   size: GroupSize;
+  isLead?: boolean;
   isOpen: boolean;
   onToggle: () => void;
 }) {
@@ -627,6 +632,7 @@ function PersonCard({
   const classes = [
     "team-person-card",
     `team-person-card--${size}`,
+    isLead ? "team-person-card--convener" : "",
     hasDescription ? "has-description" : "",
     isOpen ? "is-open" : "",
   ]
@@ -684,6 +690,12 @@ function LeadershipGroupSection({
   const Icon = group.icon;
   const headingId = `team-group-${group.size}`;
 
+  const isFacultySplit =
+    group.size === "faculty" && group.people.length > 1;
+
+  const convener: Person | null = isFacultySplit ? group.people[0] : null;
+  const otherFaculty: Person[] = isFacultySplit ? group.people.slice(1) : [];
+
   return (
     <section
       className={`team-leadership-group team-group--${group.size}`}
@@ -717,21 +729,53 @@ function LeadershipGroupSection({
         <p className="team-group-intro">{group.intro}</p>
       </header>
 
-      <div className="team-group-grid">
-        {group.people.map((person) => {
-          const id = `${group.size}-${person.name}`;
-
-          return (
+      {isFacultySplit && convener ? (
+        <div className="team-faculty-split">
+          <div className="team-group-grid">
             <PersonCard
-              key={id}
-              person={person}
+              person={convener}
               size={group.size}
-              isOpen={openCard === id}
-              onToggle={() => onToggle(id)}
+              isLead
+              isOpen={openCard === `${group.size}-${convener.name}`}
+              onToggle={() =>
+                onToggle(`${group.size}-${convener.name}`)
+              }
             />
-          );
-        })}
-      </div>
+          </div>
+
+          <div className="team-group-grid team-faculty-row-four">
+            {otherFaculty.map((person) => {
+              const id = `${group.size}-${person.name}`;
+
+              return (
+                <PersonCard
+                  key={id}
+                  person={person}
+                  size={group.size}
+                  isOpen={openCard === id}
+                  onToggle={() => onToggle(id)}
+                />
+              );
+            })}
+          </div>
+        </div>
+      ) : (
+        <div className="team-group-grid">
+          {group.people.map((person) => {
+            const id = `${group.size}-${person.name}`;
+
+            return (
+              <PersonCard
+                key={id}
+                person={person}
+                size={group.size}
+                isOpen={openCard === id}
+                onToggle={() => onToggle(id)}
+              />
+            );
+          })}
+        </div>
+      )}
     </section>
   );
 }
