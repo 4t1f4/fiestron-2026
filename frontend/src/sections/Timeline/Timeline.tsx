@@ -4,8 +4,10 @@ import {
   ArrowUpRight,
   Brain,
   CalendarDays,
+  CircleDot,
   Clapperboard,
   Code2,
+  Crown,
   Flag,
   Gamepad2,
   Lightbulb,
@@ -53,7 +55,8 @@ const eventIcons: Record<string, LucideIcon> = {
   "The Loop Closes": Repeat,
   "Rewind the Scene": Clapperboard,
   "Box Cricket": Trophy,
-  "Chess & Carrom": Brain,
+  Chess: Crown,
+  Carrom: CircleDot,
   "Table Tennis": Table2,
   "Real Cricket": Trophy,
   "Memory Reboot": Brain,
@@ -142,8 +145,7 @@ export default function Timeline() {
     });
   }, [selectedDay, selectedCategory]);
 
-
-    // Live counts shown on the filter buttons
+  // Live counts shown on the filter buttons
   const dayCounts = useMemo(() => {
     const counts: Record<EventDayFilter, number> = {
       "BOTH DAYS": 0,
@@ -186,7 +188,6 @@ export default function Timeline() {
   const pillTransition = reduceMotion
     ? { duration: 0 }
     : { type: "spring" as const, stiffness: 380, damping: 32 };
-
 
   // Only real events get a number; milestones show an icon instead.
   const numberedItems = useMemo(() => {
@@ -372,9 +373,7 @@ export default function Timeline() {
           </p>
         </header>
 
-
-
-                {/* DAY FILTERS */}
+        {/* DAY FILTERS */}
 
         <div
           role="group"
