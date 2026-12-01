@@ -13,8 +13,7 @@ import {
 
 const REGISTER_LINK = "#register";
 
-// Reusing a verified image from frontend/public/images/events/ until a dedicated memory-reboot image is added
-const HERO_BG_IMAGE = "/images/events/escape-the-logic-timeline/escape-1.webp";
+const HERO_BG_IMAGE = "/images/events/Memory-Reboot/Memory Reboot3.jpg";
 
 const EVENT_SPECS = [
   {
