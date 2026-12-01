@@ -14,7 +14,6 @@ import {
 const REGISTER_LINK = "#register";
 
 const HERO_BG_IMAGE = "/images/events/escape-the-logic-timeline/escape-1.webp";
-
 const EVENT_SPECS = [
   {
     icon: CalendarDays,

@@ -13,9 +13,7 @@ import {
 
 const REGISTER_LINK = "#register";
 
-// Reusing a verified image from frontend/public/images/events/ until a dedicated time-loop image is added
-const HERO_BG_IMAGE = "/images/events/escape-the-logic-timeline/escape-1.webp";
-
+const HERO_BG_IMAGE = "/images/events/time-loop-hackathon/banner.png";
 const EVENT_SPECS = [
   {
     icon: CalendarDays,

@@ -15,6 +15,7 @@ const REGISTER_LINK = "#register";
 
 const HERO_BG_IMAGE = "/images/events/carrom/Carrom1.jpg";
 
+
 const EVENT_SPECS = [
   {
     icon: CalendarDays,

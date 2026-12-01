@@ -176,10 +176,10 @@ export default function Events() {
           transition={{ duration: 0.7, ease: EASE }}
         >
 
-                    <p className="mb-5 flex items-center justify-center gap-4 font-mono text-[10px] font-bold tracking-[0.35em] text-[#AF69FF]">
-            <span className="h-[2px] w-9 bg-[#AF69FF]" />
+          <p className="mb-5 flex items-center justify-center gap-2 whitespace-nowrap font-mono text-[8px] font-bold tracking-[0.2em] text-[#AF69FF] sm:gap-4 sm:text-[10px] sm:tracking-[0.35em]">
+            <span className="h-[2px] w-[22px] shrink-0 bg-[#AF69FF] sm:w-9" />
             FIESTRON 2026 · THE LINE-UP
-            <span className="h-[2px] w-9 bg-[#AF69FF]" />
+            <span className="h-[2px] w-[22px] shrink-0 bg-[#AF69FF] sm:w-9" />
           </p>
 
           <h2 className="events-hero-title">

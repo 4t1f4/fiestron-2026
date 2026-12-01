@@ -113,10 +113,10 @@ export default function About() {
       <div className="relative z-[1] flex w-full max-w-[900px] flex-col items-center text-center">
 
         {/* Small section label */}
-        <p className="mb-5 flex items-center justify-center gap-4 font-mono text-[10px] font-bold tracking-[0.35em] text-[#AF69FF]">
-          <span className="h-[2px] w-9 bg-[#AF69FF]" />
+        <p className="mb-5 flex items-center justify-center gap-2 whitespace-nowrap font-mono text-[8px] font-bold tracking-[0.2em] text-[#AF69FF] sm:gap-4 sm:text-[10px] sm:tracking-[0.35em]">
+          <span className="h-[2px] w-[22px] shrink-0 bg-[#AF69FF] sm:w-9" />
           ABOUT US · SINCE 2016–17
-          <span className="h-[2px] w-9 bg-[#AF69FF]" />
+          <span className="h-[2px] w-[22px] shrink-0 bg-[#AF69FF] sm:w-9" />
         </p>
 
         {/* Main heading */}
