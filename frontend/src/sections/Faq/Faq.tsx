@@ -8,47 +8,47 @@ const faqItems = [
   {
     question: "What is Fiestron 2026?",
     answer:
-      "Fiestron 2026 is the flagship tech and fest celebration at K.C. College, Churchgate, Mumbai, bringing together coding sprints, hackathons, gaming brackets, creative showcases, and interactive carnival events.",
+      "Fiestron is the annual techno-cultural festival organised by the Tech Club, Department of Computer Science, K.C. College, Churchgate, Mumbai. Held on 15 and 16 December 2026, it brings together 18 technical, non-technical, gaming, and sports events.",
   },
   {
     question: "Who can participate in Fiestron?",
     answer:
-      "Students from colleges and schools can participate in individual and team events depending on each event's format and eligibility rules.",
+      "Eligibility and team size depend on the event. Open the Events section and click DETAILS on any event card to check its team size, fees, rules and regulations, venue, and timings. You can also visit the Timeline section.",
   },
   {
     question: "How do I register for events?",
     answer:
-      "Open any event in the line-up or timeline to check its schedule, team size, and registration link once registrations go live.",
+      "Use the REGISTER button in the navigation bar or on any event card in the Timeline section. Contingent Leaders can register through the CL Registration page linked in the announcement bar or by using the CL REGISTRATION button in the navigation bar.",
   },
   {
-    question: "What is the hackathon & event registration deadline?",
+    question: "What is the event registration deadline?",
     answer:
-      "Official registration deadlines and slot confirmations will be announced on our announcements and social channels before the fest dates.",
+      "Official registration deadlines and slot confirmations will be announced through our announcement bar and social media channels before the fest.",
   },
   {
     question: "Are there any participation fees?",
     answer:
-      "Entry fees vary by event and format—some events are free to enter while select competitions or tournaments may carry a nominal fee.",
+      "Fees vary by event. Open the Events section and click DETAILS on any event card to check its entry fee.",
   },
   {
     question: "What prizes can I win?",
     answer:
-      "Winners and runners-up across featured tracks compete for prize pools, certificates, and fest recognition.",
+      "Prize pools vary by event. Open the Events section and click DETAILS on any event card to check its prize pool. Visit the Timeline section for the rules and regulations, including how winners are selected.",
   },
   {
     question: "Do I need to bring my own laptop for technical events?",
     answer:
-      "Participants in coding, hackathon, and design tracks should bring a charged laptop along with necessary chargers and tools unless stated otherwise in the event rules.",
+      "Technical events are held in the CS Labs (Outer, Inner, and Hardware), but requirements vary by event. Check the event's RULES & REGULATIONS in the Timeline section before the fest. If anything is unclear, contact the team using the details below.",
   },
   {
     question: "Can I participate in multiple events?",
     answer:
-      "Yes, as long as the event schedules do not overlap and you can manage the timings across rounds.",
+      "Yes, as long as the event timings do not overlap. Several events may run simultaneously, so check the Timeline section and use the day and category filters to plan your schedule. Events marked \"onwards\" have a start time but no fixed end time.",
   },
   {
     question: "Who do I contact if something is unclear?",
     answer:
-      "Reach out to Humaira (+91 XXXXX XXXXX) or Gurveen (+91 XXXXX XXXXX), email kccs.techclub@gmail.com, or follow @kc.techclub on Instagram and Fiestron on LinkedIn at K.C. College, Churchgate, Mumbai.",
+      "You can contact Humaira (+91 93726 63980), Khushal (+91 75061 24121), or Saad (+91 88280 90762). You can also email us at kccs.techclub@gmail.com or follow @kc.techclub on Instagram and K.C. College, Churchgate, Mumbai, on LinkedIn.",
   },
 ];
 
@@ -68,11 +68,14 @@ export default function Faq() {
 
         {/* A quick introduction to the FAQ section */}
         <header className="faq-header">
-          <h2 className="faq-title">
-            Got questions? <span>We've got answers.</span>
+          <h2 className="font-['Orbitron'] text-3xl font-black tracking-[0.08em] text-white sm:text-5xl lg:text-6xl">
+            GOT QUESTIONS?{" "}
+            <span className="text-[#AF69FF] drop-shadow-[0_0_20px_rgba(175,105,255,0.35)]">
+              WE'VE GOT ANSWERS.
+            </span>
           </h2>
 
-          <p className="faq-description">
+          <p className="mx-auto mt-5 max-w-xl text-sm font-medium leading-7 text-[#C5C1CF]">
             Everything you need to know about Fiestron 2026: who can join, how
             to register, what to bring, and who to ask when you're stuck.
           </p>
@@ -82,18 +85,20 @@ export default function Faq() {
 
           {/* Contact information stays beside the questions */}
           <aside className="faq-left-sticky">
-            <p className="faq-side-eyebrow">
-              <span aria-hidden="true" />
-              Frequently Asked
-              <span aria-hidden="true" />
+            <p className="mb-5 flex items-center gap-4 font-mono text-[10px] font-bold tracking-[0.35em] text-[#AF69FF]">
+              <span className="h-[2px] w-9 bg-[#AF69FF]" />
+              FREQUENTLY ASKED
+              <span className="h-[2px] w-9 bg-[#AF69FF]" />
             </p>
 
-            <h3 className="faq-side-title">
+            <h3 className="font-['Orbitron'] text-3xl font-black leading-tight tracking-[0.08em] text-white lg:text-4xl">
               FREQUENTLY
               <br />
               ASKED
               <br />
-              <span>QUESTIONS</span>
+              <span className="text-[#AF69FF] drop-shadow-[0_0_20px_rgba(175,105,255,0.35)]">
+                QUESTIONS
+              </span>
             </h3>
 
 
