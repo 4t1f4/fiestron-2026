@@ -65,8 +65,8 @@ export const timelineEvents: TimelineEvent[] = [
     description:
       "Fast, loud and fiercely competitive. Pick your squad and settle the score in a compact box-cricket showdown.",
     cardDesign: "default",
-    rulesUrl: "#rules-box-cricket",
-    registerUrl: "#register-box-cricket",
+    rulesUrl: "/events/box-cricket",
+    registerUrl: "/events/box-cricket#register",
   },
   {
     id: "15-dec-rewind-the-scene",
@@ -79,8 +79,8 @@ export const timelineEvents: TimelineEvent[] = [
     description:
       "Some scenes are worth watching twice. Recreate them, relive them and see who plays the moment best.",
     cardDesign: "default",
-    rulesUrl: "#rules-rewind-the-scene",
-    registerUrl: "#register-rewind-the-scene",
+    rulesUrl: "/events/rewind-the-scene",
+    registerUrl: "/events/rewind-the-scene#register",
   },
   {
     id: "15-dec-chess",
@@ -93,8 +93,8 @@ export const timelineEvents: TimelineEvent[] = [
     description:
       "A battle of strategy, patience and precision. Outthink your opponent move by move on the sixty-four squares.",
     cardDesign: "default",
-    rulesUrl: "#rules-chess",
-    registerUrl: "#register-chess",
+    rulesUrl: "/events/chess",
+    registerUrl: "/events/chess#register",
   },
   {
     id: "15-dec-carrom",
@@ -107,8 +107,8 @@ export const timelineEvents: TimelineEvent[] = [
     description:
       "Steady aim and clean angles. Line up your shots, pocket the queen and clear the board before your rival.",
     cardDesign: "default",
-    rulesUrl: "#rules-carrom",
-    registerUrl: "#register-carrom",
+    rulesUrl: "/events/carrom",
+    registerUrl: "/events/carrom#register",
   },
   {
     id: "15-dec-table-tennis",
@@ -121,8 +121,8 @@ export const timelineEvents: TimelineEvent[] = [
     description:
       "Quick reflexes, sharper spin. Step up to the table and rally your way past every challenger.",
     cardDesign: "default",
-    rulesUrl: "#rules-table-tennis",
-    registerUrl: "#register-table-tennis",
+    rulesUrl: "/events/table-tennis",
+    registerUrl: "/events/table-tennis#register",
   },
   {
     id: "15-dec-real-cricket",
@@ -135,8 +135,8 @@ export const timelineEvents: TimelineEvent[] = [
     description:
       "Take cricket to the screen. Step into Real Cricket and chase the highest score in a digital showdown.",
     cardDesign: "default",
-    rulesUrl: "#rules-real-cricket",
-    registerUrl: "#register-real-cricket",
+    rulesUrl: "/events/real-cricket",
+    registerUrl: "/events/real-cricket#register",
   },
   {
     id: "15-dec-memory-reboot",
@@ -149,8 +149,8 @@ export const timelineEvents: TimelineEvent[] = [
     description:
       "Your memory, on the clock. Observe, recall and reboot under pressure in a test of focus and sharp recall.",
     cardDesign: "default",
-    rulesUrl: "#rules-memory-reboot",
-    registerUrl: "#register-memory-reboot",
+    rulesUrl: "/events/memory-reboot",
+    registerUrl: "/events/memory-reboot#register",
   },
   {
     id: "15-dec-escape-logic-timeline",
@@ -163,8 +163,8 @@ export const timelineEvents: TimelineEvent[] = [
     description:
       "Every lock is a logic puzzle and every second counts. Decode the clues, break the sequence and escape the timeline.",
     cardDesign: "default",
-    rulesUrl: "#rules-escape-logic-timeline",
-    registerUrl: "#register-escape-logic-timeline",
+    rulesUrl: "/events/escape-the-logic-timeline",
+    registerUrl: "/events/escape-the-logic-timeline#register",
   },
   {
     id: "15-dec-reality-exe",
@@ -177,8 +177,8 @@ export const timelineEvents: TimelineEvent[] = [
     description:
       "A treasure hunt that runs outside the screen. Follow the clues across the college and its surroundings to find what's hidden.",
     cardDesign: "default",
-    rulesUrl: "#rules-reality-exe",
-    registerUrl: "#register-reality-exe",
+    rulesUrl: "/events/reality-exe",
+    registerUrl: "/events/reality-exe#register",
   },
   {
     id: "15-dec-design-disaster",
@@ -191,8 +191,8 @@ export const timelineEvents: TimelineEvent[] = [
     description:
       "When design goes wrong, creativity has to fix it. Turn a chaotic brief into something striking before time runs out.",
     cardDesign: "default",
-    rulesUrl: "#rules-design-disaster",
-    registerUrl: "#register-design-disaster",
+    rulesUrl: "/events/design-disaster",
+    registerUrl: "/events/design-disaster#register",
   },
   {
     id: "day-1-wrap",
@@ -225,8 +225,8 @@ export const timelineEvents: TimelineEvent[] = [
     description:
       "See the world through a different lens. A technical challenge that rewards sharp vision, creativity and quick problem-solving.",
     cardDesign: "default",
-    rulesUrl: "#rules-lensverse",
-    registerUrl: "#register-lensverse",
+    rulesUrl: "/events/lensverse",
+    registerUrl: "/events/lensverse#register",
   },
   {
     id: "16-dec-ai-or-human",
@@ -239,8 +239,8 @@ export const timelineEvents: TimelineEvent[] = [
     description:
       "Can you tell who made it? Separate machine-made work from human-made work and see if your instincts beat the algorithm.",
     cardDesign: "default",
-    rulesUrl: "#rules-ai-or-human",
-    registerUrl: "#register-ai-or-human",
+    rulesUrl: "/events/ai-or-human",
+    registerUrl: "/events/ai-or-human#register",
   },
   {
     id: "16-dec-prompt-heist",
@@ -253,8 +253,8 @@ export const timelineEvents: TimelineEvent[] = [
     description:
       "The right prompt is the master key. Craft precise instructions for AI and pull off the perfect heist.",
     cardDesign: "default",
-    rulesUrl: "#rules-prompt-heist",
-    registerUrl: "#register-prompt-heist",
+    rulesUrl: "/events/prompt-heist",
+    registerUrl: "/events/prompt-heist#register",
   },
   {
     id: "16-dec-techverse",
@@ -267,8 +267,8 @@ export const timelineEvents: TimelineEvent[] = [
     description:
       "A tour through the universe of technology. Test what you know about the tools, trends and ideas shaping the digital world.",
     cardDesign: "default",
-    rulesUrl: "#rules-techverse",
-    registerUrl: "#register-techverse",
+    rulesUrl: "/events/techverse",
+    registerUrl: "/events/techverse#register",
   },
   {
     id: "16-dec-time-loop-hackathon",
@@ -281,8 +281,8 @@ export const timelineEvents: TimelineEvent[] = [
     description:
       "Build against a clock that keeps resetting. Turn an idea into a working solution before the loop closes.",
     cardDesign: "default",
-    rulesUrl: "#rules-time-loop-hackathon",
-    registerUrl: "#register-time-loop-hackathon",
+    rulesUrl: "/events/time-loop-hackathon",
+    registerUrl: "/events/time-loop-hackathon#register",
   },
   {
     id: "16-dec-fifa",
@@ -295,8 +295,8 @@ export const timelineEvents: TimelineEvent[] = [
     description:
       "Controllers ready. Face your rivals on the virtual pitch and play for the title.",
     cardDesign: "default",
-    rulesUrl: "#rules-fifa",
-    registerUrl: "#register-fifa",
+    rulesUrl: "/events/fifa",
+    registerUrl: "/events/fifa#register",
   },
   {
     id: "16-dec-bgmi",
@@ -309,8 +309,8 @@ export const timelineEvents: TimelineEvent[] = [
     description:
       "Drop in, squad up and survive. Fight for the final circle and the chicken dinner.",
     cardDesign: "default",
-    rulesUrl: "#rules-bgmi",
-    registerUrl: "#register-bgmi",
+    rulesUrl: "/events/bgmi",
+    registerUrl: "/events/bgmi#register",
   },
   {
     id: "16-dec-fiestrons-got-latent",
@@ -323,8 +323,8 @@ export const timelineEvents: TimelineEvent[] = [
     description:
       "The stage is open. Bring your talent, your humour or your wildest act and take the spotlight.",
     cardDesign: "default",
-    rulesUrl: "#rules-fiestrons-got-latent",
-    registerUrl: "#register-fiestrons-got-latent",
+    rulesUrl: "/events/fiestrons-got-latent",
+    registerUrl: "/events/fiestrons-got-latent#register",
   },
   {
     id: "day-2-wrap",
