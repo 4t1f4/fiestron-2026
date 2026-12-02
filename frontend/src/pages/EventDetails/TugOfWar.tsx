@@ -35,17 +35,17 @@ const EVENT_SPECS = [
   {
     icon: Users,
     label: "PARTICIPATION",
-    value: "Team",
+    value: "Team(8 participants per team",
   },
   {
     icon: Ticket,
     label: "ENTRY",
-    value: "TBD",
+    value: "₹50",
   },
   {
     icon: Trophy,
     label: "PRIZE",
-    value: "TBD",
+    value: "NA",
   },
 ];
 
@@ -54,42 +54,47 @@ const ROUNDS = [
     step: "STAGE 01",
     title: "Line Up & Grip",
     description:
-      "Two opposing teams take their positions on either side of the rope, align with the center mark, and lock in their grip before the signal.",
+      "Two teams of 8 line up on opposite sides of the rope, align with the centre mark, and get ready. Each team must stay within the 500 kg combined weight limit.",
   },
   {
     step: "STAGE 02",
     title: "The Pull",
     description:
-      "On the referee's start signal, teams pull together in sync, combining strength, footing, and coordination to pull the center marker past their side.",
+      "The pull starts only after the referee's whistle. Teams have 1 minute to pull their opponents across the centre line. Sitting, lying down, or wrapping the rope around the body is prohibited.",
   },
   {
     step: "STAGE 03",
     title: "Knockout & Finals",
     description:
-      "Winning teams advance through bracket rounds until the top squad claims the championship in the final pull.",
+      "The team that pulls its opponents across the centre line wins the round. Winning teams advance through the bracket to the final. The referee's decision is final.",
   },
 ];
 
+
 const RULES = [
   {
-    label: "Team Participation",
-    text: "Compete as a team. Final squad size, substitutions, and entry fee details will be confirmed by the organisers prior to match start.",
+    label: "Team Size & Weight",
+    text: "Each team must have 8 participants. The team's combined weight must not exceed 500 kg.",
   },
   {
-    label: "Start & Pull Conduct",
-    text: "Pulling begins strictly on the referee's whistle or signal. Teams must maintain a safe grip without wrapping the rope around hands or limbs.",
+    label: "Round Time",
+    text: "Each round has a time limit of 1 minute.",
   },
   {
-    label: "Fair Play & Safety",
-    text: "No anchoring the rope around any fixed object or deliberately obstructing opponents. Follow all coordinator and safety instructions at all times.",
+    label: "Start Signal",
+    text: "Pulling begins only after the referee's whistle.",
+  },
+  {
+    label: "Safety",
+    text: "Sitting, lying down, or wrapping the rope around the body is strictly prohibited.",
   },
   {
     label: "Winning a Round",
-    text: "A team wins a pull by pulling the designated center marker across their scoring line or as directed by the referee.",
+    text: "The team that pulls its opponents across the centre line wins.",
   },
   {
-    label: "Referee & Organiser Decision",
-    text: "All foul calls, round outcomes, and bracket decisions made by the referees and organisers are final.",
+    label: "Referee's Decision",
+    text: "The referee's decision is final.",
   },
 ];
 
