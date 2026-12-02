@@ -33,6 +33,24 @@ import Council from "./pages/Council/Council.tsx";
 import Message from "./pages/Message/Message.tsx";
 import CLRegistration from "./pages/CLRegistration/CLRegistration.tsx";
 
+// Event Registration - Gaming & Sports
+import BoxCricketRegistration from "./pages/Registration/BoxCricketRegistration";
+import ChessRegistration from "./pages/Registration/ChessRegistration";
+import CarromRegistration from "./pages/Registration/CarromRegistration";
+import TableTennisRegistration from "./pages/Registration/TableTennisRegistration";
+import RealCricketRegistration from "./pages/Registration/RealCricketRegistration";
+import FifaRegistration from "./pages/Registration/FifaRegistration";
+import BgmiRegistration from "./pages/Registration/BgmiRegistration";
+import TugOfWarRegistration from "./pages/Registration/TugOfWarRegistration";
+
+// Event Registration - Technical
+import EscapeTheLogicTimelineRegistration from "./pages/Registration/EscapeTheLogicTimelineRegistration";
+import LensVerseRegistration from "./pages/Registration/LensVerseRegistration";
+import AIOrHumanRegistration from "./pages/Registration/AIOrHumanRegistration";
+import PromptHeistRegistration from "./pages/Registration/PromptHeistRegistration";
+import TechVerseRegistration from "./pages/Registration/TechVerseRegistration";
+import TimeLoopHackathonRegistration from "./pages/Registration/TimeLoopHackathonRegistration";
+
 // Event Details
 import AIOrHuman from "./pages/EventDetails/AIOrHuman.tsx";
 import Bgmi from "./pages/EventDetails/Bgmi.tsx";
@@ -235,6 +253,66 @@ export default function App() {
               <CLRegistration />
             </>
           }
+        />
+
+        {/* Event Registration - Gaming & Sports */}
+        <Route
+          path="/register/box-cricket"
+          element={<BoxCricketRegistration />}
+        />
+        <Route
+          path="/register/chess"
+          element={<ChessRegistration />}
+        />
+        <Route
+          path="/register/carrom"
+          element={<CarromRegistration />}
+        />
+        <Route
+          path="/register/table-tennis"
+          element={<TableTennisRegistration />}
+        />
+        <Route
+          path="/register/real-cricket"
+          element={<RealCricketRegistration />}
+        />
+        <Route
+          path="/register/fifa"
+          element={<FifaRegistration />}
+        />
+        <Route
+          path="/register/bgmi"
+          element={<BgmiRegistration />}
+        />
+        <Route
+          path="/register/tug-of-war"
+          element={<TugOfWarRegistration />}
+        />
+
+        {/* Event Registration - Technical */}
+        <Route
+          path="/register/escape-the-logic-timeline"
+          element={<EscapeTheLogicTimelineRegistration />}
+        />
+        <Route
+          path="/register/lensverse"
+          element={<LensVerseRegistration />}
+        />
+        <Route
+          path="/register/ai-or-human"
+          element={<AIOrHumanRegistration />}
+        />
+        <Route
+          path="/register/prompt-heist"
+          element={<PromptHeistRegistration />}
+        />
+        <Route
+          path="/register/techverse"
+          element={<TechVerseRegistration />}
+        />
+        <Route
+          path="/register/time-loop-hackathon"
+          element={<TimeLoopHackathonRegistration />}
         />
       </Routes>
     </BrowserRouter>

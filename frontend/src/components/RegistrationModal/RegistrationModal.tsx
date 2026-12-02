@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { createPortal } from "react-dom";
 import type { ComponentType, MouseEvent } from "react";
 
@@ -56,9 +57,9 @@ interface EventCategoryGroup {
   events: RegistrationEvent[];
 }
 
-// Placeholder fee labels per event name (replace with exact fees anytime)
+// Placeholder fee labels per event name
 const eventFeePlaceholders: Record<string, string> = {
-  // Add exact overrides like: "Time Loop Hackathon": "₹300 / TEAM",
+  // Add exact overrides here.
 };
 
 const DEFAULT_FEE_PLACEHOLDER = "FEE TBA";
@@ -81,8 +82,12 @@ function getEventIcon(
   if (name.includes("stack attack")) return Layers;
   if (name.includes("ticket toss")) return Ticket;
   if (name.includes("brick balance")) return Dumbbell;
+
+  if (name.includes("tug of war")) return Dumbbell;
+
   if (name.includes("blow the ball") || name.includes("straw suction"))
     return Wind;
+
   if (name.includes("7 up 7 down")) return Dice5;
   if (name.includes("confusing words")) return MessageCircle;
   if (name.includes("penny stack")) return Wallet;
@@ -90,7 +95,11 @@ function getEventIcon(
 
   if (name.includes("hackathon") || name.includes("build")) return Trophy;
 
-  if (name.includes("treasure") || name.includes("hunt") || name.includes("reality"))
+  if (
+    name.includes("treasure") ||
+    name.includes("hunt") ||
+    name.includes("reality")
+  )
     return Compass;
 
   if (
@@ -187,7 +196,11 @@ function getEventIcon(
   )
     return Cpu;
 
-  if (name.includes("quiz") || name.includes("brain") || name.includes("memory"))
+  if (
+    name.includes("quiz") ||
+    name.includes("brain") ||
+    name.includes("memory")
+  )
     return Brain;
 
   if (
@@ -232,7 +245,7 @@ const categoryLabels: Record<TimelineEventCategory, string> = {
   "Gaming & Sports": "GAMING & SPORTS EVENTS",
 };
 
-// Automatically get all registerable events from the timeline data with individual icons & fee placeholders
+// Automatically get all registerable events from timeline data
 const eventCategories: EventCategoryGroup[] = categoryOrder.map(
   (category) => ({
     category,
@@ -240,13 +253,15 @@ const eventCategories: EventCategoryGroup[] = categoryOrder.map(
 
     events: timelineEvents
       .filter(
-        (event): event is TimelineEvent & { category: TimelineEventCategory } =>
-          event.kind === "event" && event.category === category
+        (event): event is TimelineEvent & {
+          category: TimelineEventCategory;
+        } => event.kind === "event" && event.category === category
       )
       .map((event) => ({
         ...event,
         icon: getEventIcon(event.name, category),
-        entryFee: eventFeePlaceholders[event.name] ?? DEFAULT_FEE_PLACEHOLDER,
+        entryFee:
+          eventFeePlaceholders[event.name] ?? DEFAULT_FEE_PLACEHOLDER,
       })),
   })
 );
@@ -260,6 +275,8 @@ export default function RegistrationModal({
   isOpen,
   onClose,
 }: RegistrationModalProps) {
+    const navigate = useNavigate();
+    
   // Handle body scroll and Escape key
   useEffect(() => {
     if (!isOpen) return;
@@ -286,19 +303,103 @@ export default function RegistrationModal({
 
   // Handle event registration clicks
   function handleEventClick(
-    e: MouseEvent<HTMLAnchorElement>,
+    e: MouseEvent<HTMLButtonElement>,
     event: RegistrationEvent
   ) {
-    const url = event.registerUrl;
-    if (!url || url.startsWith("#register-")) {
-      e.preventDefault();
+    e.preventDefault();
+    const normalizedName = event.name.toLowerCase();
 
-      alert(
-        `Registration link for "${event.name}" will be added soon!`
-      );
+    // Gaming & Sports Events
+    if (normalizedName.includes("box cricket")) {
+      onClose();
+      navigate("/register/box-cricket");
+      return;
     }
-  }
 
+    if (normalizedName.includes("chess")) {
+      onClose();
+      navigate("/register/chess");
+      return;
+    }
+
+    if (normalizedName.includes("carrom")) {
+      onClose();
+      navigate("/register/carrom");
+      return;
+    }
+
+    if (normalizedName.includes("table tennis")) {
+      onClose();
+      navigate("/register/table-tennis");
+      return;
+    }
+
+    if (normalizedName.includes("real cricket")) {
+      onClose();
+      navigate("/register/real-cricket");
+      return;
+    }
+
+    if (normalizedName.includes("fifa")) {
+      onClose();
+      navigate("/register/fifa");
+      return;
+    }
+
+    if (normalizedName.includes("bgmi")) {
+      onClose();
+      navigate("/register/bgmi");
+      return;
+    }
+
+    if (normalizedName.includes("tug of war")) {
+      onClose();
+      navigate("/register/tug-of-war");
+      return;
+    }
+
+    // Technical Events
+    if (normalizedName.includes("escape the logic timeline")) {
+      onClose();
+      navigate("/register/escape-the-logic-timeline");
+      return;
+    }
+
+    if (normalizedName.includes("lensverse")) {
+      onClose();
+      navigate("/register/lensverse");
+      return;
+    }
+
+    if (normalizedName.includes("ai or human")) {
+      onClose();
+      navigate("/register/ai-or-human");
+      return;
+    }
+
+    if (normalizedName.includes("prompt heist")) {
+      onClose();
+      navigate("/register/prompt-heist");
+      return;
+    }
+
+    if (normalizedName.includes("techverse")) {
+      onClose();
+      navigate("/register/techverse");
+      return;
+    }
+
+    if (normalizedName.includes("time loop hackathon")) {
+      onClose();
+      navigate("/register/time-loop-hackathon");
+      return;
+    }
+
+    alert(
+      `Registration for "${event.name}" will be available soon!`
+    );
+  }
+  
   return createPortal(
     <div
       className="reg-modal-backdrop"
@@ -315,7 +416,6 @@ export default function RegistrationModal({
         <header className="reg-modal-top">
           <div className="reg-modal-top-left">
             <div className="reg-brand-row">
-              {/* FIESTRON LOGO + YEAR */}
               <span className="reg-brand-group">
                 <img
                   src="/FiestronLogo.png"
@@ -379,19 +479,13 @@ export default function RegistrationModal({
               <div className="reg-events-grid">
                 {category.events.map((event) => {
                   const Icon = event.icon;
-                  const registerHref = event.registerUrl || "#";
-                  const hasExternalUrl =
-                    Boolean(event.registerUrl) &&
-                    !event.registerUrl!.startsWith("#register-");
 
                   return (
-                    <a
+                    <button
                       key={event.id}
-                      href={registerHref}
-                      target={hasExternalUrl ? "_blank" : undefined}
-                      rel={hasExternalUrl ? "noopener noreferrer" : undefined}
+                      type="button"
                       onClick={(e) => handleEventClick(e, event)}
-                      className="reg-event-card"
+                      className="reg-event-card w-full text-left"
                     >
                       <div className="reg-event-left">
                         {/* EVENT ICON */}
@@ -402,9 +496,10 @@ export default function RegistrationModal({
                           <Icon size={18} />
                         </span>
 
-                        {/* EVENT NAME + FEE PLACEHOLDER */}
+                        {/* EVENT NAME + FEE */}
                         <div className="reg-event-meta">
                           <strong>{event.name}</strong>
+
                           <span className="reg-event-fee">
                             {event.entryFee}
                           </span>
@@ -418,7 +513,7 @@ export default function RegistrationModal({
                       >
                         <ArrowRight size={15} />
                       </span>
-                    </a>
+                    </button>
                   );
                 })}
               </div>
