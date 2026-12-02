@@ -19,22 +19,23 @@ const EVENT_SPECS = [
   {
     icon: CalendarDays,
     label: "DATE",
-    value: "TBA · Fiestron 2026",
+    value: "16 Dec 2026",
+  
   },
   {
     icon: Clock,
-    label: "HALF LENGTH",
-    value: "6-Minute Halves",
+    label: "TIME",
+    value: "11.00 AM To 1.00 PM",
   },
   {
     icon: MapPin,
     label: "VENUE",
-    value: "Quadrangle",
+    value: "CS LAB(Hardware)",
   },
   {
     icon: Users,
     label: "PARTICIPATION",
-    value: "Individual (1v1)",
+    value: "Individual ",
   },
   {
     icon: Ticket,
@@ -44,7 +45,7 @@ const EVENT_SPECS = [
   {
     icon: Trophy,
     label: "PRIZE",
-    value: "TBA",
+    value: "NA",
   },
 ];
 

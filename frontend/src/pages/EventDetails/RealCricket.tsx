@@ -19,12 +19,12 @@ const EVENT_SPECS = [
   {
     icon: CalendarDays,
     label: "DATE",
-    value: "2-Day Event · 2026",
+    value: "15 Dec 2026",
   },
   {
     icon: Clock,
-    label: "FORMAT",
-    value: "5-Over 1v1 Knockout",
+    label: "TIME",
+    value:"11:30 AM onwords" ,
   },
   {
     icon: MapPin,
@@ -34,12 +34,12 @@ const EVENT_SPECS = [
   {
     icon: Users,
     label: "PARTICIPATION",
-    value: "Individual (1v1)",
+    value: "Individual ",
   },
   {
     icon: Ticket,
     label: "ENTRY",
-    value: "FREE (Walk-In)",
+    value: "FREE ",
   },
   {
     icon: Trophy,

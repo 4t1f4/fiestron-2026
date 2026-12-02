@@ -18,17 +18,18 @@ const EVENT_SPECS = [
   {
     icon: CalendarDays,
     label: "DATE",
-    value: "15–16 Dec 2026",
+    value: "16 Dec 2026",
+
   },
   {
     icon: Clock,
     label: "TIME",
-    value: "2-Day Event",
+    value: "11:00 AM To 1:00 PM",
   },
   {
     icon: MapPin,
     label: "VENUE",
-    value: "CS Lab (Inner)",
+    value: "CS Lab (OUTER)",
   },
   {
     icon: Users,
@@ -43,7 +44,7 @@ const EVENT_SPECS = [
   {
     icon: Trophy,
     label: "PRIZE",
-    value: "TBA",
+    value: "NA",
   },
 ];
 
