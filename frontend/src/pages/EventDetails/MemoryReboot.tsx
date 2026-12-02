@@ -24,7 +24,7 @@ const EVENT_SPECS = [
   {
     icon: Clock,
     label: "TIME",
-    value: "TBA (Tentative)",
+    value: "11:30 AM To 1:30 PM",
   },
   {
     icon: MapPin,
@@ -44,7 +44,7 @@ const EVENT_SPECS = [
   {
     icon: Trophy,
     label: "PRIZE",
-    value: "TBA",
+    value: "NA",
   },
 ];
 

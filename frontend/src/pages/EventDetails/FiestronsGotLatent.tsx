@@ -20,12 +20,12 @@ const EVENT_SPECS = [
   {
     icon: CalendarDays,
     label: "DATE",
-    value: "TBA · Fiestron 2026",
+    value: "16 Dec 2026",
   },
   {
     icon: Clock,
     label: "TIME",
-    value: "2m Prep · 2–3m Act",
+    value: "1.30 AM To 3.30 PM",
   },
   {
     icon: MapPin,
@@ -45,7 +45,7 @@ const EVENT_SPECS = [
   {
     icon: Trophy,
     label: "PRIZE",
-    value: "TBA",
+    value: "NA",
   },
 ];
 
