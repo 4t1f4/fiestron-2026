@@ -313,6 +313,20 @@ export const timelineEvents: TimelineEvent[] = [
     registerUrl: "/events/bgmi#register",
   },
   {
+    id: "16-dec-tug-of-war",
+    name: "Tug of War",
+    kind: "event",
+    category: "Gaming & Sports",
+    date: "16 DEC",
+    time: "12:00 PM onwards",
+    venue: "Quadrangle",
+    description:
+      "A high-energy team competition where two teams battle it out by pulling opposite ends of a rope, testing strength, coordination, and teamwork.",
+    cardDesign: "default",
+    rulesUrl: "/events/tug-of-war",
+    registerUrl: "/events/tug-of-war#register",
+  },
+  {
     id: "16-dec-fiestrons-got-latent",
     name: "Fiestron’s Got Latent",
     kind: "event",

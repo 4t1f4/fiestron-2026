@@ -21,6 +21,7 @@ import {
   Sparkles,
   Table2,
   Trophy,
+  Dumbbell,
   Zap,
   type LucideIcon,
 } from "lucide-react";
@@ -59,6 +60,7 @@ const eventIcons: Record<string, LucideIcon> = {
   Carrom: CircleDot,
   "Table Tennis": Table2,
   "Real Cricket": Trophy,
+  "Tug of War": Dumbbell,
   "Memory Reboot": Brain,
   "Escape the Logic Timeline": Code2,
   "Reality.exe": LockKeyhole,
@@ -556,7 +558,7 @@ export default function Timeline() {
         <div className="mt-20 flex items-center justify-center gap-2 whitespace-nowrap font-['Orbitron'] text-[8px] font-bold tracking-[0.2em] text-[#AF69FF] sm:gap-4 sm:text-[10px] sm:tracking-[0.25em]">
           <span className="h-[2px] w-[22px] shrink-0 bg-[#AF69FF] sm:w-9" />
 
-          THE LOOP CONTINUES.
+          THE LOOP CONTINUES
 
           <span className="h-[2px] w-[22px] shrink-0 bg-[#AF69FF] sm:w-9" />
         </div>
