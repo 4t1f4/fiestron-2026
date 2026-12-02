@@ -491,7 +491,7 @@ export default function CLRegistration() {
               )}
 
               {renderFileUpload(
-                "Upload College Authorisation Letter",
+                "Upload Aadhaar Card",
                 "clAuthorization"
               )}
 
@@ -547,7 +547,7 @@ export default function CLRegistration() {
               )}
 
               {renderFileUpload(
-                "Upload College Authorisation Letter",
+                "Upload Aadhaar Card",
                 "aclAuthorization"
               )}
 
