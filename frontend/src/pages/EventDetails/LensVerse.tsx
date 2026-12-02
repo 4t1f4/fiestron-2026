@@ -12,7 +12,9 @@ import {
   Sparkles,
 } from "lucide-react";
 
-const REGISTER_LINK = "#register";
+import { Link } from "react-router-dom";
+
+const REGISTER_LINK = "/register/lensverse";
 
 const HERO_BG_IMAGE = "/images/events/Lens-Verse/lensverse1.jpg";
 
@@ -290,13 +292,13 @@ export default function LensVerse() {
 
         {/* Registration button */}
         <div id="register">
-          <a
-            href={REGISTER_LINK}
+          <Link
+            to={REGISTER_LINK}
             className="inline-flex items-center gap-2.5 rounded-lg bg-[#AF69FF] px-7 py-3.5 font-mono text-sm font-bold tracking-[0.15em] text-black transition hover:bg-[#D9B8FF]"
           >
             REGISTER NOW
             <ArrowUpRight size={17} />
-          </a>
+          </Link>
         </div>
       </div>
 
