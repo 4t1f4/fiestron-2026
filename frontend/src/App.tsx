@@ -70,6 +70,9 @@ import RewindTheScene from "./pages/EventDetails/RewindTheScene.tsx";
 import TableTennis from "./pages/EventDetails/TableTennis.tsx";
 import TechVerse from "./pages/EventDetails/TechVerse.tsx";
 import TimeLoopHackathon from "./pages/EventDetails/TimeLoopHackathon.tsx";
+import TugOfWar from "./pages/EventDetails/TugOfWar.tsx";
+
+
 
 function Home() {
   return (
@@ -171,6 +174,8 @@ export default function App() {
           element={<Message />}
         />
 
+        
+
         {/* Event Details */}
         <Route
           path="/events/ai-or-human"
@@ -244,6 +249,13 @@ export default function App() {
           path="/events/time-loop-hackathon"
           element={<TimeLoopHackathon />}
         />
+        <Route
+          path="/events/tug-of-war"
+          element={<TugOfWar />}
+        />
+
+
+
 
         {/* CL Registration */}
         <Route
