@@ -348,7 +348,7 @@ const departments: Department[] = [
       {
         name: "Taher Talawala",
         role: "Head",
-        photo: asset("taher-admin-head.jpeg"),
+        photo: asset("taher.png"),
         description:
           "Overseeing official approvals, venue bookings, and documentation for the fest.",
       },
