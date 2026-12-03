@@ -299,6 +299,11 @@ export default function LensVerse() {
             REGISTER NOW
             <ArrowUpRight size={17} />
           </Link>
+
+          <p className="mt-5 font-['IBM_Plex_Mono'] text-xs leading-6 tracking-wide text-[#A99AA5] lg:whitespace-nowrap">
+            <span className="mr-2 text-[#AF69FF]">✦</span>
+            Note: Event time & location are tentative and subject to change depending on requirements and convenience. Terms and conditions apply.
+          </p>
         </div>
       </div>
 
