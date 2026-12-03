@@ -325,7 +325,7 @@ const departments: Department[] = [
       {
         name: "Ruchita Adepu",
         role: "Head",
-        photo: asset("ruchita-cov-head.jpeg"),
+        photo: asset("ruchi.png"),
         description:
           "Directing photo and video coverage, event highlights, and visual storytelling.",
       },
@@ -355,7 +355,7 @@ const departments: Department[] = [
       {
         name: "Alifiya Tarwadi",
         role: "Co-Head",
-        photo: asset("alifiya-admin-cohead.jpeg"),
+        photo: asset("alifiya.png"),
         description:
           "Assisting with paperwork, schedules, and administrative coordination across departments.",
       },
@@ -461,19 +461,20 @@ const departments: Department[] = [
       "Building connections, driving campaigns, and strengthening sponsor ties.",
     people: [
       {
-        name: "Aarya Jaiswal",
+        name: "Isha Tale",
         role: "Head",
-        photo: asset("aarya-pr-head.png"),
+        photo: asset("isha.png"),
         description:
           "Leading external communications, media outreach, and partner relationships.",
       },
       {
-        name: "Isha Tale",
+        name: "Aarya Jaiswal",
         role: "Co-Head",
-        photo: asset("isha-pr-cohead.png"),
+        photo: asset("aarya-pr-head.png"),
         description:
           "Supporting announcements, guest coordination, and public-facing messaging.",
       },
+      
     ],
   },
 

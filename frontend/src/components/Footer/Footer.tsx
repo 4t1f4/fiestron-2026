@@ -128,7 +128,7 @@ export default function Footer() {
             <div className="footer-leads-list">
               <div className="footer-lead-card">
                 <div className="lead-top">
-                  <span className="lead-name">Humaira Shiakh</span>
+                  <span className="lead-name">Humaira Shaikh</span>
                   <span className="lead-badge">CORE</span>
                 </div>
                 <a href="tel:+91 93726 63980" className="lead-phone">
