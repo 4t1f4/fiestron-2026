@@ -341,21 +341,29 @@ export default function RegistrationModal({
       return;
     }
 
-    if (normalizedName.includes("real cricket")) {
-      onClose();
-      navigate("/register/real-cricket");
-      return;
-    }
-
     if (normalizedName.includes("fifa")) {
       onClose();
       navigate("/register/fifa");
       return;
     }
 
+    if (normalizedName.includes("real cricket")) {
+      onClose();
+      window.open(
+        "https://docs.google.com/spreadsheets/d/1XX12_DaYJquWV3I3eta_6AtxdkPS65kqspuaEay0ue4/edit?usp=drivesdk",
+        "_blank",
+        "noopener,noreferrer"
+      );
+      return;
+    }
+
     if (normalizedName.includes("bgmi")) {
       onClose();
-      navigate("/register/bgmi");
+      window.open(
+        "https://docs.google.com/spreadsheets/d/15p9aVV9wL-u3N20YqbUwXjnOFR2QEYHb-O5TS6wIqQ4/edit?usp=drivesdk",
+        "_blank",
+        "noopener,noreferrer"
+      );
       return;
     }
 
