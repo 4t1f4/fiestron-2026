@@ -59,7 +59,11 @@ interface EventCategoryGroup {
 
 // Placeholder fee labels per event name
 const eventFeePlaceholders: Record<string, string> = {
-  // Add exact overrides here.
+  "Memory Reboot": "FREE",
+  "Design Disaster": "FREE",
+  "Rewind the Scene": "FREE",
+  "Fiestron’s Got Latent": "₹50",
+  "Reality.exe": "₹50"
 };
 
 const DEFAULT_FEE_PLACEHOLDER = "FEE TBA";
@@ -395,9 +399,41 @@ export default function RegistrationModal({
       return;
     }
 
+    // Non-Technical Events
+    if (normalizedName.includes("memory reboot")) {
+      onClose();
+      navigate("/register/memory-reboot");
+      return;
+    }
+
+    if (normalizedName.includes("design disaster")) {
+      onClose();
+      navigate("/register/design-disaster");
+      return;
+    }
+
+    if (normalizedName.includes("rewind the scene")) {
+      onClose();
+      navigate("/register/rewind-the-scene");
+      return;
+    }
+
+    if (normalizedName.includes("latent")) {
+      onClose();
+      navigate("/register/fiestron-got-latent");
+      return;
+    }
+
+    if (normalizedName.includes("reality.exe") || normalizedName.includes("reality exe")) {
+      onClose();
+      navigate("/register/reality-exe");
+      return;
+    }
+
     alert(
       `Registration for "${event.name}" will be available soon!`
     );
+    
   }
   
   return createPortal(

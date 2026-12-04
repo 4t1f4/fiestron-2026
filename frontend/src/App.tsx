@@ -51,6 +51,13 @@ import PromptHeistRegistration from "./pages/Registration/PromptHeistRegistratio
 import TechVerseRegistration from "./pages/Registration/TechVerseRegistration";
 import TimeLoopHackathonRegistration from "./pages/Registration/TimeLoopHackathonRegistration";
 
+// Event Registration - Non-Technical & Special Events
+import MemoryRebootRegistration from "./pages/Registration/MemoryRebootRegistration";
+import DesignDisasterRegistration from "./pages/Registration/DesignDisasterRegistration";
+import RewindTheSceneRegistration from "./pages/Registration/RewindTheSceneRegistration";
+import FiestronGotLatentRegistration from "./pages/Registration/FiestronGotLatentRegistration";
+import RealityExeRegistration from "./pages/Registration/RealityExeRegistration";
+
 // Event Details
 import AIOrHuman from "./pages/EventDetails/AIOrHuman.tsx";
 import Bgmi from "./pages/EventDetails/Bgmi.tsx";
@@ -71,8 +78,6 @@ import TableTennis from "./pages/EventDetails/TableTennis.tsx";
 import TechVerse from "./pages/EventDetails/TechVerse.tsx";
 import TimeLoopHackathon from "./pages/EventDetails/TimeLoopHackathon.tsx";
 import TugOfWar from "./pages/EventDetails/TugOfWar.tsx";
-
-
 
 function Home() {
   return (
@@ -138,10 +143,7 @@ export default function App() {
 
       <Routes>
         {/* Intro tunnel */}
-        <Route
-          path="/"
-          element={<Intro />}
-        />
+        <Route path="/" element={<Intro />} />
 
         {/* Main website */}
         <Route
@@ -169,38 +171,15 @@ export default function App() {
         />
 
         {/* Standalone contact page */}
-        <Route
-          path="/message"
-          element={<Message />}
-        />
-
-        
+        <Route path="/message" element={<Message />} />
 
         {/* Event Details */}
-        <Route
-          path="/events/ai-or-human"
-          element={<AIOrHuman />}
-        />
-        <Route
-          path="/events/bgmi"
-          element={<Bgmi />}
-        />
-        <Route
-          path="/events/box-cricket"
-          element={<BoxCricket />}
-        />
-        <Route
-          path="/events/carrom"
-          element={<Carrom />}
-        />
-        <Route
-          path="/events/chess"
-          element={<Chess />}
-        />
-        <Route
-          path="/events/design-disaster"
-          element={<DesignDisaster />}
-        />
+        <Route path="/events/ai-or-human" element={<AIOrHuman />} />
+        <Route path="/events/bgmi" element={<Bgmi />} />
+        <Route path="/events/box-cricket" element={<BoxCricket />} />
+        <Route path="/events/carrom" element={<Carrom />} />
+        <Route path="/events/chess" element={<Chess />} />
+        <Route path="/events/design-disaster" element={<DesignDisaster />} />
         <Route
           path="/events/escape-the-logic-timeline"
           element={<EscapeTheLogicTimeline />}
@@ -209,77 +188,31 @@ export default function App() {
           path="/events/fiestrons-got-latent"
           element={<FiestronsGotLatent />}
         />
-        <Route
-          path="/events/fifa"
-          element={<Fifa />}
-        />
-        <Route
-          path="/events/lensverse"
-          element={<LensVerse />}
-        />
-        <Route
-          path="/events/memory-reboot"
-          element={<MemoryReboot />}
-        />
-        <Route
-          path="/events/prompt-heist"
-          element={<PromptHeist />}
-        />
-        <Route
-          path="/events/real-cricket"
-          element={<RealCricket />}
-        />
-        <Route
-          path="/events/reality-exe"
-          element={<RealityExe />}
-        />
-        <Route
-          path="/events/rewind-the-scene"
-          element={<RewindTheScene />}
-        />
-        <Route
-          path="/events/table-tennis"
-          element={<TableTennis />}
-        />
-        <Route
-          path="/events/techverse"
-          element={<TechVerse />}
-        />
+        <Route path="/events/fifa" element={<Fifa />} />
+        <Route path="/events/lensverse" element={<LensVerse />} />
+        <Route path="/events/memory-reboot" element={<MemoryReboot />} />
+        <Route path="/events/prompt-heist" element={<PromptHeist />} />
+        <Route path="/events/real-cricket" element={<RealCricket />} />
+        <Route path="/events/reality-exe" element={<RealityExe />} />
+        <Route path="/events/rewind-the-scene" element={<RewindTheScene />} />
+        <Route path="/events/table-tennis" element={<TableTennis />} />
+        <Route path="/events/techverse" element={<TechVerse />} />
         <Route
           path="/events/time-loop-hackathon"
           element={<TimeLoopHackathon />}
         />
-        <Route
-          path="/events/tug-of-war"
-          element={<TugOfWar />}
-        />
-
-
-
+        <Route path="/events/tug-of-war" element={<TugOfWar />} />
 
         {/* CL Registration */}
-        <Route
-          path="/cl-registration"
-          element={
-            <>
-              <CLRegistration />
-            </>
-          }
-        />
+        <Route path="/cl-registration" element={<CLRegistration />} />
 
         {/* Event Registration - Gaming & Sports */}
         <Route
           path="/register/box-cricket"
           element={<BoxCricketRegistration />}
         />
-        <Route
-          path="/register/chess"
-          element={<ChessRegistration />}
-        />
-        <Route
-          path="/register/carrom"
-          element={<CarromRegistration />}
-        />
+        <Route path="/register/chess" element={<ChessRegistration />} />
+        <Route path="/register/carrom" element={<CarromRegistration />} />
         <Route
           path="/register/table-tennis"
           element={<TableTennisRegistration />}
@@ -288,14 +221,8 @@ export default function App() {
           path="/register/real-cricket"
           element={<RealCricketRegistration />}
         />
-        <Route
-          path="/register/fifa"
-          element={<FifaRegistration />}
-        />
-        <Route
-          path="/register/bgmi"
-          element={<BgmiRegistration />}
-        />
+        <Route path="/register/fifa" element={<FifaRegistration />} />
+        <Route path="/register/bgmi" element={<BgmiRegistration />} />
         <Route
           path="/register/tug-of-war"
           element={<TugOfWarRegistration />}
@@ -325,6 +252,28 @@ export default function App() {
         <Route
           path="/register/time-loop-hackathon"
           element={<TimeLoopHackathonRegistration />}
+        />
+
+        {/* Event Registration - Non-Technical & Special Events */}
+        <Route
+          path="/register/memory-reboot"
+          element={<MemoryRebootRegistration />}
+        />
+        <Route
+          path="/register/design-disaster"
+          element={<DesignDisasterRegistration />}
+        />
+        <Route
+          path="/register/rewind-the-scene"
+          element={<RewindTheSceneRegistration />}
+        />
+        <Route
+          path="/register/fiestron-got-latent"
+          element={<FiestronGotLatentRegistration />}
+        />
+        <Route
+          path="/register/reality-exe"
+          element={<RealityExeRegistration />}
         />
       </Routes>
     </BrowserRouter>
