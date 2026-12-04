@@ -18,6 +18,7 @@ import {
   Palette,
   Repeat,
   Rocket,
+  Shirt,
   Sparkles,
   Table2,
   Trophy,
@@ -73,6 +74,7 @@ const eventIcons: Record<string, LucideIcon> = {
   FIFA: Gamepad2,
   BGMI: Gamepad2,
   "Fiestron’s Got Latent": Mic2,
+  "Fashion Show": Shirt,
 };
 
 const categoryShort: Record<EventCategoryFilter, string> = {
