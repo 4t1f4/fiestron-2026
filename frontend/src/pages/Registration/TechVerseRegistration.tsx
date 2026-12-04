@@ -1,5 +1,6 @@
 import {
   useState,
+  useEffect,
   type FormEvent,
   type ChangeEvent,
 } from "react";
@@ -11,29 +12,60 @@ import {
   ArrowRight,
   Upload,
   CheckCircle2,
+  QrCode,
+  Maximize2,
+  X,
 } from "lucide-react";
 
-type RegistrationData = {
+type MemberDetails = {
   name: string;
-  collegeName: string;
-  contingentCollegeName: string;
-  prncName: string;
+  email: string;
   mobileNumber: string;
   collegeId: File | null;
-  aadhaarCard: File | null;
+  govtId: File | null;
 };
 
-type FileField = "collegeId" | "aadhaarCard";
-
-const initialData: RegistrationData = {
-  name: "",
-  collegeName: "",
-  contingentCollegeName: "",
-  prncName: "",
-  mobileNumber: "",
-  collegeId: null,
-  aadhaarCard: null,
+type RegistrationData = {
+  participationMode: "Individual" | "Team";
+  teamName: string;
+  contingentCollegeName: string;
+  prncName: string;
+  teamSize: string;
+  members: [MemberDetails, MemberDetails, MemberDetails, MemberDetails];
 };
+
+type MemberTextField = "name" | "email" | "mobileNumber";
+type MemberFileField = "collegeId" | "govtId";
+type TopTextField = "teamName" | "contingentCollegeName" | "prncName";
+
+const ENTRY_FEE = "₹50";
+const QR_IMAGE_SRC = "/payment.jpeg";
+
+function createEmptyMember(): MemberDetails {
+  return {
+    name: "",
+    email: "",
+    mobileNumber: "",
+    collegeId: null,
+    govtId: null,
+  };
+}
+
+function createInitialData(): RegistrationData {
+  return {
+    participationMode: "Individual",
+    teamName: "",
+    contingentCollegeName: "",
+    prncName: "",
+    teamSize: "1",
+    members: [
+      createEmptyMember(),
+      createEmptyMember(),
+      createEmptyMember(),
+      createEmptyMember(),
+    ],
+  };
+}
 
 const inputClass =
   "w-full rounded-xl border border-[#AF69FF]/25 bg-[#080510]/70 px-4 py-3 font-['Space_Grotesk',sans-serif] text-sm text-white outline-none transition-all placeholder:text-[#8A819B] focus:border-[#AF69FF] focus:ring-2 focus:ring-[#AF69FF]/15";
@@ -73,12 +105,47 @@ function convertFileToBase64(file: File | null) {
 
 export default function TechVerseRegistration() {
   const [formData, setFormData] =
-    useState<RegistrationData>(initialData);
+    useState<RegistrationData>(createInitialData);
+  const [paymentProof, setPaymentProof] = useState<File | null>(null);
+  const [transactionId, setTransactionId] = useState("");
+  const [qrModalOpen, setQrModalOpen] = useState(false);
 
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  function handleChange(
+  const isIndividual = formData.participationMode === "Individual";
+  const selectedTeamSize = isIndividual
+    ? 1
+    : Math.min(4, Math.max(2, Number(formData.teamSize) || 2));
+
+  useEffect(() => {
+    if (!qrModalOpen) return;
+
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setQrModalOpen(false);
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [qrModalOpen]);
+
+  function handleModeChange(mode: "Individual" | "Team") {
+    setFormData((prev) => ({
+      ...prev,
+      participationMode: mode,
+      teamSize:
+        mode === "Individual"
+          ? "1"
+          : prev.teamSize === "1"
+          ? "2"
+          : prev.teamSize,
+      teamName: mode === "Individual" ? "" : prev.teamName,
+    }));
+  }
+
+  function handleTopChange(
     e: ChangeEvent<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
     >
@@ -91,9 +158,28 @@ export default function TechVerseRegistration() {
     }));
   }
 
-  function handleFileChange(
+  function handleMemberTextChange(
+    memberIndex: number,
+    field: MemberTextField,
+    value: string
+  ) {
+    setFormData((prev) => {
+      const nextMembers = [...prev.members] as RegistrationData["members"];
+      nextMembers[memberIndex] = {
+        ...nextMembers[memberIndex],
+        [field]: value,
+      };
+      return {
+        ...prev,
+        members: nextMembers,
+      };
+    });
+  }
+
+  function handleMemberFileChange(
     e: ChangeEvent<HTMLInputElement>,
-    field: FileField
+    memberIndex: number,
+    field: MemberFileField
   ) {
     const file = e.target.files?.[0] ?? null;
 
@@ -113,7 +199,7 @@ export default function TechVerseRegistration() {
       alert(
         field === "collegeId"
           ? "Only JPG, PNG and WEBP images are allowed for the College ID Card."
-          : "Only PDF, JPG, PNG and WEBP files are allowed for the Aadhaar Card."
+          : "Only PDF, JPG, PNG and WEBP files are allowed for the Government ID."
       );
 
       e.target.value = "";
@@ -126,65 +212,57 @@ export default function TechVerseRegistration() {
       return;
     }
 
-    setFormData((prev) => ({
-      ...prev,
-      [field]: file,
-    }));
+    setFormData((prev) => {
+      const nextMembers = [...prev.members] as RegistrationData["members"];
+      nextMembers[memberIndex] = {
+        ...nextMembers[memberIndex],
+        [field]: file,
+      };
+      return {
+        ...prev,
+        members: nextMembers,
+      };
+    });
   }
 
-  function renderFileUpload(
-    label: string,
-    field: FileField,
-    accept: string,
-    helperText: string
-  ) {
-    return (
-      <div>
-        <label className={labelClass}>
-          {label}
-          <span className="ml-1 text-[#AF69FF]">*</span>
-        </label>
+  function handlePaymentProofChange(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0] ?? null;
 
-        <label className="group flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#AF69FF]/30 bg-[#080510]/60 p-4 transition-all hover:border-[#AF69FF] hover:bg-[#AF69FF]/5">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#AF69FF]/20 bg-[#AF69FF]/10">
-            <Upload
-              size={18}
-              className="text-[#D9B8FF] transition group-hover:text-white"
-            />
-          </div>
+    if (!file) return;
 
-          <div className="min-w-0">
-            <p className="truncate font-['Space_Grotesk',sans-serif] text-sm text-white">
-              {formData[field]?.name || "Choose a file"}
-            </p>
+    const allowedTypes = [
+      "application/pdf",
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+    ];
 
-            <p className="mt-1 font-['Space_Grotesk',sans-serif] text-xs text-white/40">
-              {helperText} · Max 4 MB
-            </p>
-          </div>
+    if (!allowedTypes.includes(file.type)) {
+      alert(
+        "Only PDF, JPG, PNG and WEBP files are allowed for the Payment Proof."
+      );
 
-          <input
-            type="file"
-            accept={accept}
-            className="hidden"
-            required
-            onChange={(e) => handleFileChange(e, field)}
-          />
-        </label>
-      </div>
-    );
+      e.target.value = "";
+      return;
+    }
+
+    if (file.size > 4 * 1024 * 1024) {
+      alert("File size must not exceed 4 MB.");
+      e.target.value = "";
+      return;
+    }
+
+    setPaymentProof(file);
   }
 
-  function renderTextField({
+  function renderTopTextField({
     label,
     name,
-    type = "text",
     placeholder,
     required = true,
   }: {
     label: string;
-    name: keyof RegistrationData;
-    type?: string;
+    name: TopTextField;
     placeholder?: string;
     required?: boolean;
   }) {
@@ -199,14 +277,198 @@ export default function TechVerseRegistration() {
         </label>
 
         <input
-          type={type}
+          type="text"
           name={name}
-          value={(formData[name] as string) ?? ""}
-          onChange={handleChange}
+          value={formData[name]}
+          onChange={handleTopChange}
           placeholder={placeholder || `Enter ${label.toLowerCase()}`}
           className={inputClass}
           required={required}
         />
+      </div>
+    );
+  }
+
+  function renderMemberSection(memberIndex: number) {
+    const memberNum = memberIndex + 1;
+    const member = formData.members[memberIndex];
+    const heading = isIndividual
+      ? "Participant Details"
+      : memberNum === 1
+      ? "Member 1 Details (Team Lead)"
+      : `Member ${memberNum} Details`;
+
+    return (
+      <div key={memberNum}>
+        {memberIndex > 0 && (
+          <div className="mx-6 border-t border-[#D9B8FF]/15 sm:mx-9" />
+        )}
+
+        <section className="p-6 sm:p-9">
+          <h2 className="mb-1.5 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
+            {heading}
+          </h2>
+
+          <p className="mb-6 text-xs text-[#BCB3CB]">
+            Complete details and mandatory ID uploads for{" "}
+            {isIndividual ? "the participant" : `Member ${memberNum}`}.
+          </p>
+
+          <div className="space-y-5">
+            <div>
+              <label className={labelClass}>
+                {isIndividual ? "Name" : `Member ${memberNum} Name`}
+                <span className="ml-1 text-[#AF69FF]">*</span>
+              </label>
+              <input
+                type="text"
+                value={member.name}
+                onChange={(e) =>
+                  handleMemberTextChange(memberIndex, "name", e.target.value)
+                }
+                placeholder={
+                  isIndividual
+                    ? "Enter full name"
+                    : `Enter member ${memberNum} full name`
+                }
+                className={inputClass}
+                required
+              />
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label className={labelClass}>
+                  {isIndividual ? "Email ID" : `Member ${memberNum} Email ID`}
+                  <span className="ml-1 text-[#AF69FF]">*</span>
+                </label>
+                <input
+                  type="email"
+                  value={member.email}
+                  onChange={(e) =>
+                    handleMemberTextChange(
+                      memberIndex,
+                      "email",
+                      e.target.value
+                    )
+                  }
+                  placeholder={
+                    isIndividual
+                      ? "Enter email ID"
+                      : `Enter member ${memberNum} email ID`
+                  }
+                  className={inputClass}
+                  required
+                />
+              </div>
+
+              <div>
+                <label className={labelClass}>
+                  {isIndividual
+                    ? "Mobile Number"
+                    : `Member ${memberNum} Mobile Number`}
+                  <span className="ml-1 text-[#AF69FF]">*</span>
+                </label>
+                <input
+                  type="tel"
+                  value={member.mobileNumber}
+                  onChange={(e) =>
+                    handleMemberTextChange(
+                      memberIndex,
+                      "mobileNumber",
+                      e.target.value
+                    )
+                  }
+                  placeholder={
+                    isIndividual
+                      ? "Enter mobile number"
+                      : `Enter member ${memberNum} mobile number`
+                  }
+                  className={inputClass}
+                  required
+                />
+              </div>
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label className={labelClass}>
+                  {isIndividual
+                    ? "College ID Card"
+                    : `Member ${memberNum} College ID Card`}
+                  <span className="ml-1 text-[#AF69FF]">*</span>
+                </label>
+
+                <label className="group flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#AF69FF]/30 bg-[#080510]/60 p-4 transition-all hover:border-[#AF69FF] hover:bg-[#AF69FF]/5">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#AF69FF]/20 bg-[#AF69FF]/10">
+                    <Upload
+                      size={18}
+                      className="text-[#D9B8FF] transition group-hover:text-white"
+                    />
+                  </div>
+
+                  <div className="min-w-0">
+                    <p className="truncate font-['Space_Grotesk',sans-serif] text-sm text-white">
+                      {member.collegeId?.name || "Choose a file"}
+                    </p>
+
+                    <p className="mt-1 font-['Space_Grotesk',sans-serif] text-xs text-white/40">
+                      JPG, PNG or WEBP · Max 4 MB
+                    </p>
+                  </div>
+
+                  <input
+                    type="file"
+                    accept=".jpg,.jpeg,.png,.webp"
+                    className="hidden"
+                    required
+                    onChange={(e) =>
+                      handleMemberFileChange(e, memberIndex, "collegeId")
+                    }
+                  />
+                </label>
+              </div>
+
+              <div>
+                <label className={labelClass}>
+                  {isIndividual
+                    ? "Any Government ID"
+                    : `Member ${memberNum} Government ID`}
+                  <span className="ml-1 text-[#AF69FF]">*</span>
+                </label>
+
+                <label className="group flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#AF69FF]/30 bg-[#080510]/60 p-4 transition-all hover:border-[#AF69FF] hover:bg-[#AF69FF]/5">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#AF69FF]/20 bg-[#AF69FF]/10">
+                    <Upload
+                      size={18}
+                      className="text-[#D9B8FF] transition group-hover:text-white"
+                    />
+                  </div>
+
+                  <div className="min-w-0">
+                    <p className="truncate font-['Space_Grotesk',sans-serif] text-sm text-white">
+                      {member.govtId?.name || "Choose a file"}
+                    </p>
+
+                    <p className="mt-1 font-['Space_Grotesk',sans-serif] text-xs text-white/40">
+                      PDF, JPG, PNG or WEBP · Max 4 MB
+                    </p>
+                  </div>
+
+                  <input
+                    type="file"
+                    accept=".pdf,.jpg,.jpeg,.png,.webp"
+                    className="hidden"
+                    required
+                    onChange={(e) =>
+                      handleMemberFileChange(e, memberIndex, "govtId")
+                    }
+                  />
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
     );
   }
@@ -225,11 +487,49 @@ export default function TechVerseRegistration() {
     try {
       setSubmitting(true);
 
+      const activeMembers = formData.members.slice(0, selectedTeamSize);
+
+      const serializedMembers = await Promise.all(
+        activeMembers.map(async (m, idx) => ({
+          memberNumber: idx + 1,
+          name: m.name.trim(),
+          email: m.email.trim(),
+          mobileNumber: m.mobileNumber.trim(),
+          collegeId: await convertFileToBase64(m.collegeId),
+          govtId: await convertFileToBase64(m.govtId),
+        }))
+      );
+
+      const first = serializedMembers[0] || {
+        name: "",
+        email: "",
+        mobileNumber: "",
+        collegeId: null,
+        govtId: null,
+      };
+
+      const participationType = isIndividual
+        ? "Individual (1 Member)"
+        : `Team (${selectedTeamSize} Members · Max 4 per team)`;
+
       const payload = {
         eventName: "TechVerse",
-        ...formData,
-        collegeId: await convertFileToBase64(formData.collegeId),
-        aadhaarCard: await convertFileToBase64(formData.aadhaarCard),
+        participationMode: formData.participationMode,
+        participationType,
+        entryFee: ENTRY_FEE,
+        transactionId: transactionId.trim(),
+        paymentProof: await convertFileToBase64(paymentProof),
+        teamName: isIndividual ? "" : formData.teamName.trim(),
+        contingentCollegeName: formData.contingentCollegeName.trim(),
+        prncName: formData.prncName.trim(),
+        teamSize: String(selectedTeamSize),
+        // Lead / individual aliases
+        name: first.name,
+        email: first.email,
+        mobileNumber: first.mobileNumber,
+        collegeId: first.collegeId,
+        govtId: first.govtId,
+        members: serializedMembers,
       };
 
       await fetch(API_URL, {
@@ -242,7 +542,9 @@ export default function TechVerseRegistration() {
       });
 
       setSubmitted(true);
-      setFormData(initialData);
+      setFormData(createInitialData());
+      setTransactionId("");
+      setPaymentProof(null);
     } catch (error) {
       console.error("Registration error:", error);
       alert("Unable to submit your registration. Please try again.");
@@ -273,8 +575,8 @@ export default function TechVerseRegistration() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-sm text-sm leading-7 text-[#BCB3CB]">
-            Your TechVerse registration has been submitted. Thank you for
-            registering for FIESTRON 2026!
+            Your TechVerse registration and payment proof have been submitted.
+            Thank you for registering for FIESTRON 2026!
           </p>
 
           <Link
@@ -306,7 +608,7 @@ export default function TechVerseRegistration() {
           <span className="mb-4 inline-flex items-center justify-center gap-3 font-['IBM_Plex_Mono',monospace] text-[0.7rem] font-semibold tracking-[0.28em] text-[#C9A6FF]">
             <span className="h-px w-[26px] bg-gradient-to-r from-transparent to-[#AF69FF]" />
 
-            K.C. COLLEGE · TECH CLUB
+            TECHNICAL EVENT · INDIVIDUAL OR TEAM
 
             <span className="h-px w-[26px] bg-gradient-to-l from-transparent to-[#AF69FF]" />
           </span>
@@ -319,11 +621,13 @@ export default function TechVerseRegistration() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-xl text-[0.95rem] leading-[1.7] text-[#BCB3CB]">
-            Register your contingent for TechVerse at FIESTRON 2026.
+            Register individually or as a team (up to 4 members) for TechVerse
+            at FIESTRON 2026. Complete details and IDs are required for every
+            participant.
           </p>
 
           <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#AF69FF]/30 bg-[#AF69FF]/10 px-4 py-2 font-['IBM_Plex_Mono',monospace] text-xs font-medium tracking-[0.08em] text-[#D9B8FF] shadow-[0_0_20px_rgba(175,105,255,0.12)]">
-            TECHVERSE · REGISTRATION
+            INDIVIDUAL OR TEAM · ENTRY FEE: ₹50
           </div>
         </div>
 
@@ -331,67 +635,195 @@ export default function TechVerseRegistration() {
           onSubmit={handleSubmit}
           className="overflow-hidden rounded-[20px] border border-[#D9B8FF]/25 bg-gradient-to-br from-[#2A1350]/78 via-[#180D2B]/82 to-[#0F0818]/88 shadow-[0_24px_70px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-[22px]"
         >
+          {/* PARTICIPATION MODE & CONTINGENT DETAILS */}
           <section className="p-6 sm:p-9">
-            <h2 className="mb-6 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
-              Participant Information
+            <h2 className="mb-1.5 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
+              Participation & Contingent Details
             </h2>
 
+            <p className="mb-6 text-xs text-[#BCB3CB]">
+              Participate individually or as a team (up to 4 members) · Entry
+              Fee: <strong>₹50</strong>.
+            </p>
+
             <div className="space-y-5">
-              {renderTextField({
-                label: "Name",
-                name: "name",
-              })}
+              <div>
+                <label className={labelClass}>
+                  Participation Type
+                  <span className="ml-1 text-[#AF69FF]">*</span>
+                </label>
 
-              {renderTextField({
-                label: "College Name",
-                name: "collegeName",
-              })}
+                <div className="grid grid-cols-2 gap-3 sm:max-w-sm">
+                  {(["Individual", "Team"] as const).map((mode) => {
+                    const active = formData.participationMode === mode;
+                    return (
+                      <button
+                        key={mode}
+                        type="button"
+                        onClick={() => handleModeChange(mode)}
+                        className={`cursor-pointer rounded-xl border px-4 py-3 font-['Space_Grotesk',sans-serif] text-sm font-medium transition ${
+                          active
+                            ? "border-[#AF69FF] bg-[#AF69FF]/20 text-white shadow-[0_0_18px_rgba(175,105,255,0.2)]"
+                            : "border-[#AF69FF]/25 bg-[#080510]/60 text-[#BCB3CB] hover:border-[#AF69FF]/50 hover:text-white"
+                        }`}
+                      >
+                        {mode}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
 
-              {renderTextField({
-                label: "Contingent College Name",
-                name: "contingentCollegeName",
-              })}
+              {!isIndividual && (
+                <div className="grid gap-5 sm:grid-cols-2">
+                  {renderTopTextField({
+                    label: "Team Name",
+                    name: "teamName",
+                    placeholder: "Enter team name",
+                    required: true,
+                  })}
 
-              {renderTextField({
-                label: "Prnc Name",
-                name: "prncName",
-                required: false,
-              })}
+                  <div>
+                    <label className={labelClass}>
+                      Team Size (2 to 4 Members)
+                      <span className="ml-1 text-[#AF69FF]">*</span>
+                    </label>
 
-              {renderTextField({
-                label: "Mobile Number",
-                name: "mobileNumber",
-                type: "tel",
-                placeholder: "Enter mobile number",
-              })}
+                    <select
+                      name="teamSize"
+                      value={String(selectedTeamSize)}
+                      onChange={handleTopChange}
+                      className={inputClass}
+                      required
+                    >
+                      <option value="2">2 Members</option>
+                      <option value="3">3 Members</option>
+                      <option value="4">4 Members</option>
+                    </select>
+                  </div>
+                </div>
+              )}
+
+              <div className="grid gap-5 sm:grid-cols-2">
+                {renderTopTextField({
+                  label: "Contingent College Name (CC)",
+                  name: "contingentCollegeName",
+                  placeholder: "Enter contingent college name",
+                  required: false,
+                })}
+
+                {renderTopTextField({
+                  label: "Prnc Name (Optional)",
+                  name: "prncName",
+                  placeholder: "Enter prnc name",
+                  required: false,
+                })}
+              </div>
             </div>
           </section>
 
           <div className="mx-6 border-t border-[#D9B8FF]/15 sm:mx-9" />
 
+          {/* INDIVIDUAL OR EACH TEAM MEMBER SECTION */}
+          {Array.from({ length: selectedTeamSize }, (_, idx) =>
+            renderMemberSection(idx)
+          )}
+
+          <div className="mx-6 border-t border-[#D9B8FF]/15 sm:mx-9" />
+
+          {/* ENTRY FEE PAYMENT (₹50) */}
           <section className="p-6 sm:p-9">
-            <h2 className="mb-2 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
-              Document Uploads
+            <h2 className="mb-1.5 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
+              Entry Fee Payment (₹50)
             </h2>
 
             <p className="mb-6 text-sm leading-7 text-[#BCB3CB]">
-              Upload the required documents. All documents are mandatory.
+              Tap the QR code to view it large and scan to pay the{" "}
+              <strong>₹50</strong> entry fee, then upload your payment
+              screenshot/receipt.
             </p>
 
-            <div className="grid gap-5 sm:grid-cols-2">
-              {renderFileUpload(
-                "College ID Card",
-                "collegeId",
-                ".jpg,.jpeg,.png,.webp",
-                "JPG, PNG or WEBP"
-              )}
+            <div className="grid items-center gap-6 md:grid-cols-[220px_1fr]">
+              <div className="flex flex-col items-center justify-center rounded-2xl border border-[#AF69FF]/30 bg-[#080510]/80 p-4 text-center">
+                <button
+                  type="button"
+                  onClick={() => setQrModalOpen(true)}
+                  aria-label="Enlarge payment QR code to scan"
+                  className="group relative flex h-44 w-44 cursor-pointer items-center justify-center overflow-hidden rounded-xl border border-[#D9B8FF]/20 bg-white p-2 transition hover:border-[#AF69FF] hover:shadow-[0_0_24px_rgba(175,105,255,0.3)]"
+                >
+                  <img
+                    src={QR_IMAGE_SRC}
+                    alt="TechVerse ₹50 Payment QR Code"
+                    className="h-full w-full object-contain"
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                    }}
+                  />
+                  <div className="pointer-events-none absolute inset-0 -z-10 flex flex-col items-center justify-center text-xs text-gray-500">
+                    <QrCode size={32} className="mb-1 text-[#7A2FD6]" />
+                    <span>QR Code</span>
+                  </div>
 
-              {renderFileUpload(
-                "Aadhaar Card",
-                "aadhaarCard",
-                ".pdf,.jpg,.jpeg,.png,.webp",
-                "PDF, JPG, PNG or WEBP"
-              )}
+                  <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-lg bg-[#080510]/85 px-2 py-1 font-['IBM_Plex_Mono',monospace] text-[10px] font-semibold text-[#E3CCFF] opacity-90 transition group-hover:opacity-100">
+                    <Maximize2 size={11} />
+                    ZOOM
+                  </span>
+                </button>
+
+                <span className="mt-3 font-['IBM_Plex_Mono',monospace] text-xs font-semibold tracking-wider text-[#D9B8FF]">
+                  TAP QR TO SCAN · ₹50
+                </span>
+              </div>
+
+              <div className="space-y-5">
+                <div>
+                  <label className={labelClass}>
+                    UPI Transaction ID / Reference No. (Optional)
+                  </label>
+
+                  <input
+                    type="text"
+                    value={transactionId}
+                    onChange={(e) => setTransactionId(e.target.value)}
+                    placeholder="Enter 12-digit UPI UTR / transaction ID"
+                    className={inputClass}
+                  />
+                </div>
+
+                <div>
+                  <label className={labelClass}>
+                    Payment Proof Screenshot / Receipt
+                    <span className="ml-1 text-[#AF69FF]">*</span>
+                  </label>
+
+                  <label className="group flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#AF69FF]/30 bg-[#080510]/60 p-4 transition-all hover:border-[#AF69FF] hover:bg-[#AF69FF]/5">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#AF69FF]/20 bg-[#AF69FF]/10">
+                      <Upload
+                        size={18}
+                        className="text-[#D9B8FF] transition group-hover:text-white"
+                      />
+                    </div>
+
+                    <div className="min-w-0">
+                      <p className="truncate font-['Space_Grotesk',sans-serif] text-sm text-white">
+                        {paymentProof?.name || "Upload payment proof"}
+                      </p>
+
+                      <p className="mt-1 font-['Space_Grotesk',sans-serif] text-xs text-white/40">
+                        PDF, JPG, PNG or WEBP · Max 4 MB
+                      </p>
+                    </div>
+
+                    <input
+                      type="file"
+                      accept=".pdf,.jpg,.jpeg,.png,.webp"
+                      className="hidden"
+                      required
+                      onChange={handlePaymentProofChange}
+                    />
+                  </label>
+                </div>
+              </div>
             </div>
           </section>
 
@@ -399,7 +831,8 @@ export default function TechVerseRegistration() {
 
           <div className="p-6 text-center sm:p-9">
             <p className="mb-5 text-xs text-white/40">
-              Please review your details before submitting.
+              Entry Fee: ₹50 · Individual or Team (up to 4). Please review all
+              details and payment proof before submitting.
             </p>
 
             <button
@@ -426,6 +859,50 @@ export default function TechVerseRegistration() {
           K.C. COLLEGE, MUMBAI
         </p>
       </div>
+
+      {qrModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Enlarged Payment QR Code"
+          onClick={() => setQrModalOpen(false)}
+        >
+          <div
+            className="relative w-full max-w-sm rounded-2xl border border-[#D9B8FF]/30 bg-gradient-to-br from-[#2A1350]/95 to-[#0F0818]/95 p-6 text-center shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setQrModalOpen(false)}
+              aria-label="Close QR code preview"
+              className="absolute right-3.5 top-3.5 flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[#AF69FF]/30 bg-[#080510]/80 text-[#E3CCFF] transition hover:border-[#AF69FF] hover:text-white"
+            >
+              <X size={18} />
+            </button>
+
+            <p className="font-['IBM_Plex_Mono',monospace] text-xs font-semibold tracking-[0.22em] text-[#C9A6FF]">
+              TECHVERSE
+            </p>
+            <h3 className="mt-1 font-['Orbitron',sans-serif] text-lg font-bold text-white">
+              SCAN TO PAY ₹50
+            </h3>
+
+            <div className="mx-auto mt-5 flex aspect-square w-full max-w-[270px] items-center justify-center overflow-hidden rounded-xl border border-[#D9B8FF]/25 bg-white p-3">
+              <img
+                src={QR_IMAGE_SRC}
+                alt="TechVerse ₹50 Payment QR Code Large View"
+                className="h-full w-full object-contain"
+              />
+            </div>
+
+            <p className="mt-4 text-xs text-[#BCB3CB]">
+              Take a screenshot of your payment confirmation and upload it
+              under <strong>Payment Proof</strong>.
+            </p>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

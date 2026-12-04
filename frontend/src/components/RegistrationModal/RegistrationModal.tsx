@@ -34,6 +34,7 @@ import {
   MessageCircle,
   Wallet,
   Trash2,
+  Shirt,
 } from "lucide-react";
 
 import {
@@ -59,7 +60,11 @@ interface EventCategoryGroup {
 
 // Placeholder fee labels per event name
 const eventFeePlaceholders: Record<string, string> = {
-  // Add exact overrides here.
+  "Memory Reboot": "FREE",
+  "Design Disaster": "FREE",
+  "Rewind the Scene": "FREE",
+  "Fiestron’s Got Latent": "₹50",
+  "Reality.exe": "₹50",
 };
 
 const DEFAULT_FEE_PLACEHOLDER = "FEE TBA";
@@ -77,6 +82,8 @@ function getEventIcon(
   category: TimelineEventCategory
 ): IconComponent {
   const name = eventName.toLowerCase();
+
+  if (name.includes("fashion show")) return Shirt;
 
   if (name.includes("coin drop")) return Coins;
   if (name.includes("stack attack")) return Layers;
@@ -275,8 +282,8 @@ export default function RegistrationModal({
   isOpen,
   onClose,
 }: RegistrationModalProps) {
-    const navigate = useNavigate();
-    
+  const navigate = useNavigate();
+
   // Handle body scroll and Escape key
   useEffect(() => {
     if (!isOpen) return;
@@ -395,11 +402,49 @@ export default function RegistrationModal({
       return;
     }
 
-    alert(
-      `Registration for "${event.name}" will be available soon!`
-    );
+    // Non-Technical Events
+    if (normalizedName.includes("memory reboot")) {
+      onClose();
+      navigate("/register/memory-reboot");
+      return;
+    }
+
+    if (normalizedName.includes("design disaster")) {
+      onClose();
+      navigate("/register/design-disaster");
+      return;
+    }
+
+    if (normalizedName.includes("rewind the scene")) {
+      onClose();
+      navigate("/register/rewind-the-scene");
+      return;
+    }
+
+    if (normalizedName.includes("latent")) {
+      onClose();
+      navigate("/register/fiestron-got-latent");
+      return;
+    }
+
+    if (
+      normalizedName.includes("reality.exe") ||
+      normalizedName.includes("reality exe")
+    ) {
+      onClose();
+      navigate("/register/reality-exe");
+      return;
+    }
+
+    if (normalizedName.includes("fashion show")) {
+      onClose();
+      navigate("/register/fashion-show");
+      return;
+    }
+
+    alert(`Registration for "${event.name}" will be available soon!`);
   }
-  
+
   return createPortal(
     <div
       className="reg-modal-backdrop"
@@ -426,15 +471,10 @@ export default function RegistrationModal({
                 <span className="reg-brand-name">'26</span>
               </span>
 
-              <span className="reg-badge">
-                REGISTRATION
-              </span>
+              <span className="reg-badge">REGISTRATION</span>
             </div>
 
-            <h2
-              id="reg-modal-heading"
-              className="reg-main-title"
-            >
+            <h2 id="reg-modal-heading" className="reg-main-title">
               PICK YOUR <span>EVENT</span>
             </h2>
 
@@ -456,10 +496,7 @@ export default function RegistrationModal({
         {/* SCROLLABLE EVENT CATEGORIES */}
         <div className="reg-modal-body">
           {eventCategories.map((category) => (
-            <div
-              key={category.category}
-              className="reg-category-block"
-            >
+            <div key={category.category} className="reg-category-block">
               {/* CATEGORY HEADING */}
               <div className="reg-category-head">
                 <span className="reg-category-label">
@@ -469,9 +506,7 @@ export default function RegistrationModal({
 
                 <span className="reg-category-count">
                   {category.events.length}{" "}
-                  {category.events.length === 1
-                    ? "EVENT"
-                    : "EVENTS"}
+                  {category.events.length === 1 ? "EVENT" : "EVENTS"}
                 </span>
               </div>
 
@@ -489,10 +524,7 @@ export default function RegistrationModal({
                     >
                       <div className="reg-event-left">
                         {/* EVENT ICON */}
-                        <span
-                          className="reg-event-icon"
-                          aria-hidden="true"
-                        >
+                        <span className="reg-event-icon" aria-hidden="true">
                           <Icon size={18} />
                         </span>
 
@@ -507,10 +539,7 @@ export default function RegistrationModal({
                       </div>
 
                       {/* ARROW */}
-                      <span
-                        className="reg-event-arrow"
-                        aria-hidden="true"
-                      >
+                      <span className="reg-event-arrow" aria-hidden="true">
                         <ArrowRight size={15} />
                       </span>
                     </button>

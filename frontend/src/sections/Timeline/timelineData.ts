@@ -341,6 +341,20 @@ export const timelineEvents: TimelineEvent[] = [
     registerUrl: "/events/fiestrons-got-latent#register",
   },
   {
+    id: "16-dec-fashion-show",
+    name: "Fashion Show",
+    kind: "event",
+    category: "Non-Technical",
+    date: "16 DEC",
+    time: "11:30 AM – 1:30 PM",
+    venue: "Sports Room",
+    description:
+      "A journey through different generations of fashion, bringing iconic styles from the past into the present and future. Groups of 4–6 participants perform for 5–6 minutes across 4–6 distinct fashion eras with outfits, music, choreography and transitions.",
+    cardDesign: "default",
+    rulesUrl: "/events/fashion-show",
+    registerUrl: "/events/fashion-show#register",
+  },
+  {
     id: "day-2-wrap",
     name: "The Loop Closes",
     kind: "milestone",
