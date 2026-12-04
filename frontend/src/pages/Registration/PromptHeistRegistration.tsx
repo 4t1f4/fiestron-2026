@@ -15,24 +15,26 @@ import {
 
 type RegistrationData = {
   name: string;
-  collegeName: string;
+  email: string;
   contingentCollegeName: string;
   prncName: string;
   mobileNumber: string;
   collegeId: File | null;
-  aadhaarCard: File | null;
+  govtId: File | null;
 };
 
-type FileField = "collegeId" | "aadhaarCard";
+type FileField = "collegeId" | "govtId";
+
+const ENTRY_FEE = "Free (No Fee)";
 
 const initialData: RegistrationData = {
   name: "",
-  collegeName: "",
+  email: "",
   contingentCollegeName: "",
   prncName: "",
   mobileNumber: "",
   collegeId: null,
-  aadhaarCard: null,
+  govtId: null,
 };
 
 const inputClass =
@@ -113,7 +115,7 @@ export default function PromptHeistRegistration() {
       alert(
         field === "collegeId"
           ? "Only JPG, PNG and WEBP images are allowed for the College ID Card."
-          : "Only PDF, JPG, PNG and WEBP files are allowed for the Aadhaar Card."
+          : "Only PDF, JPG, PNG and WEBP files are allowed for the Government ID."
       );
 
       e.target.value = "";
@@ -227,9 +229,15 @@ export default function PromptHeistRegistration() {
 
       const payload = {
         eventName: "Prompt Heist",
-        ...formData,
+        participationType: "1 Participant (Solo)",
+        entryFee: ENTRY_FEE,
+        name: formData.name,
+        email: formData.email,
+        contingentCollegeName: formData.contingentCollegeName,
+        prncName: formData.prncName,
+        mobileNumber: formData.mobileNumber,
         collegeId: await convertFileToBase64(formData.collegeId),
-        aadhaarCard: await convertFileToBase64(formData.aadhaarCard),
+        govtId: await convertFileToBase64(formData.govtId),
       };
 
       await fetch(API_URL, {
@@ -306,7 +314,7 @@ export default function PromptHeistRegistration() {
           <span className="mb-4 inline-flex items-center justify-center gap-3 font-['IBM_Plex_Mono',monospace] text-[0.7rem] font-semibold tracking-[0.28em] text-[#C9A6FF]">
             <span className="h-px w-[26px] bg-gradient-to-r from-transparent to-[#AF69FF]" />
 
-            K.C. COLLEGE · TECH CLUB
+            TECHNICAL EVENT · 1 PARTICIPANT
 
             <span className="h-px w-[26px] bg-gradient-to-l from-transparent to-[#AF69FF]" />
           </span>
@@ -319,11 +327,11 @@ export default function PromptHeistRegistration() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-xl text-[0.95rem] leading-[1.7] text-[#BCB3CB]">
-            Register your contingent for Prompt Heist at FIESTRON 2026.
+            Register as a single participant for Prompt Heist at FIESTRON 2026.
           </p>
 
           <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#AF69FF]/30 bg-[#AF69FF]/10 px-4 py-2 font-['IBM_Plex_Mono',monospace] text-xs font-medium tracking-[0.08em] text-[#D9B8FF] shadow-[0_0_20px_rgba(175,105,255,0.12)]">
-            PROMPT HEIST · REGISTRATION
+            1 PARTICIPANT · NO ENTRY FEE
           </div>
         </div>
 
@@ -332,9 +340,13 @@ export default function PromptHeistRegistration() {
           className="overflow-hidden rounded-[20px] border border-[#D9B8FF]/25 bg-gradient-to-br from-[#2A1350]/78 via-[#180D2B]/82 to-[#0F0818]/88 shadow-[0_24px_70px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-[22px]"
         >
           <section className="p-6 sm:p-9">
-            <h2 className="mb-6 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
+            <h2 className="mb-1.5 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
               Participant Information
             </h2>
+
+            <p className="mb-6 text-xs text-[#BCB3CB]">
+              1 participant only · No entry fee required.
+            </p>
 
             <div className="space-y-5">
               {renderTextField({
@@ -343,18 +355,23 @@ export default function PromptHeistRegistration() {
               })}
 
               {renderTextField({
-                label: "College Name",
-                name: "collegeName",
+                label: "Email ID",
+                name: "email",
+                type: "email",
+                placeholder: "Enter email ID",
               })}
 
               {renderTextField({
-                label: "Contingent College Name",
+                label: "Contingent College Name (CC)",
                 name: "contingentCollegeName",
+                placeholder: "Enter contingent college name",
+                required: false,
               })}
 
               {renderTextField({
-                label: "Prnc Name",
+                label: "Prnc Name (Optional)",
                 name: "prncName",
+                placeholder: "Enter prnc name",
                 required: false,
               })}
 
@@ -375,7 +392,8 @@ export default function PromptHeistRegistration() {
             </h2>
 
             <p className="mb-6 text-sm leading-7 text-[#BCB3CB]">
-              Upload the required documents. All documents are mandatory.
+              Upload your College ID Card and any valid Government ID. Both
+              documents are mandatory.
             </p>
 
             <div className="grid gap-5 sm:grid-cols-2">
@@ -387,8 +405,8 @@ export default function PromptHeistRegistration() {
               )}
 
               {renderFileUpload(
-                "Aadhaar Card",
-                "aadhaarCard",
+                "Any Government ID",
+                "govtId",
                 ".pdf,.jpg,.jpeg,.png,.webp",
                 "PDF, JPG, PNG or WEBP"
               )}
@@ -399,7 +417,8 @@ export default function PromptHeistRegistration() {
 
           <div className="p-6 text-center sm:p-9">
             <p className="mb-5 text-xs text-white/40">
-              Please review your details before submitting.
+              Free entry · 1 participant. Please review your details before
+              submitting.
             </p>
 
             <button

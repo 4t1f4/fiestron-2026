@@ -14,25 +14,51 @@ import {
 } from "lucide-react";
 
 type RegistrationData = {
-  name: string;
-  collegeName: string;
   contingentCollegeName: string;
   prncName: string;
-  mobileNumber: string;
-  collegeId: File | null;
-  aadhaarCard: File | null;
+  p1Name: string;
+  p1Email: string;
+  p1Mobile: string;
+  p1CollegeId: File | null;
+  p1GovtId: File | null;
+  p2Name: string;
+  p2Email: string;
+  p2Mobile: string;
+  p2CollegeId: File | null;
+  p2GovtId: File | null;
 };
 
-type FileField = "collegeId" | "aadhaarCard";
+type TextFieldName =
+  | "contingentCollegeName"
+  | "prncName"
+  | "p1Name"
+  | "p1Email"
+  | "p1Mobile"
+  | "p2Name"
+  | "p2Email"
+  | "p2Mobile";
+
+type FileField =
+  | "p1CollegeId"
+  | "p1GovtId"
+  | "p2CollegeId"
+  | "p2GovtId";
+
+const ENTRY_FEE = "Free (No Fee)";
 
 const initialData: RegistrationData = {
-  name: "",
-  collegeName: "",
   contingentCollegeName: "",
   prncName: "",
-  mobileNumber: "",
-  collegeId: null,
-  aadhaarCard: null,
+  p1Name: "",
+  p1Email: "",
+  p1Mobile: "",
+  p1CollegeId: null,
+  p1GovtId: null,
+  p2Name: "",
+  p2Email: "",
+  p2Mobile: "",
+  p2CollegeId: null,
+  p2GovtId: null,
 };
 
 const inputClass =
@@ -99,21 +125,23 @@ export default function EscapeTheLogicTimelineRegistration() {
 
     if (!file) return;
 
-    const allowedTypes =
-      field === "collegeId"
-        ? ["image/jpeg", "image/png", "image/webp"]
-        : [
-            "application/pdf",
-            "image/jpeg",
-            "image/png",
-            "image/webp",
-          ];
+    const isCollegeId =
+      field === "p1CollegeId" || field === "p2CollegeId";
+
+    const allowedTypes = isCollegeId
+      ? ["image/jpeg", "image/png", "image/webp"]
+      : [
+          "application/pdf",
+          "image/jpeg",
+          "image/png",
+          "image/webp",
+        ];
 
     if (!allowedTypes.includes(file.type)) {
       alert(
-        field === "collegeId"
+        isCollegeId
           ? "Only JPG, PNG and WEBP images are allowed for the College ID Card."
-          : "Only PDF, JPG, PNG and WEBP files are allowed for the Aadhaar Card."
+          : "Only PDF, JPG, PNG and WEBP files are allowed for the Government ID."
       );
 
       e.target.value = "";
@@ -183,7 +211,7 @@ export default function EscapeTheLogicTimelineRegistration() {
     required = true,
   }: {
     label: string;
-    name: keyof RegistrationData;
+    name: TextFieldName;
     type?: string;
     placeholder?: string;
     required?: boolean;
@@ -201,7 +229,7 @@ export default function EscapeTheLogicTimelineRegistration() {
         <input
           type={type}
           name={name}
-          value={(formData[name] as string) ?? ""}
+          value={formData[name] ?? ""}
           onChange={handleChange}
           placeholder={placeholder || `Enter ${label.toLowerCase()}`}
           className={inputClass}
@@ -228,9 +256,35 @@ export default function EscapeTheLogicTimelineRegistration() {
 
       const payload = {
         eventName: "Escape the Logic Timeline",
-        ...formData,
-        collegeId: await convertFileToBase64(formData.collegeId),
-        aadhaarCard: await convertFileToBase64(formData.aadhaarCard),
+        participationType: "2 Participants per Team",
+        entryFee: ENTRY_FEE,
+        contingentCollegeName: formData.contingentCollegeName,
+        prncName: formData.prncName,
+        participant1: {
+          name: formData.p1Name,
+          email: formData.p1Email,
+          mobileNumber: formData.p1Mobile,
+          collegeId: await convertFileToBase64(formData.p1CollegeId),
+          govtId: await convertFileToBase64(formData.p1GovtId),
+        },
+        participant2: {
+          name: formData.p2Name,
+          email: formData.p2Email,
+          mobileNumber: formData.p2Mobile,
+          collegeId: await convertFileToBase64(formData.p2CollegeId),
+          govtId: await convertFileToBase64(formData.p2GovtId),
+        },
+        // Flattened keys for convenience
+        p1Name: formData.p1Name,
+        p1Email: formData.p1Email,
+        p1Mobile: formData.p1Mobile,
+        p1CollegeId: await convertFileToBase64(formData.p1CollegeId),
+        p1GovtId: await convertFileToBase64(formData.p1GovtId),
+        p2Name: formData.p2Name,
+        p2Email: formData.p2Email,
+        p2Mobile: formData.p2Mobile,
+        p2CollegeId: await convertFileToBase64(formData.p2CollegeId),
+        p2GovtId: await convertFileToBase64(formData.p2GovtId),
       };
 
       await fetch(API_URL, {
@@ -274,8 +328,8 @@ export default function EscapeTheLogicTimelineRegistration() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-sm text-sm leading-7 text-[#BCB3CB]">
-            Your Escape the Logic Timeline registration has been
-            submitted. Thank you for registering for FIESTRON 2026!
+            Your Escape the Logic Timeline team registration (2 participants)
+            has been submitted. Thank you for registering for FIESTRON 2026!
           </p>
 
           <Link
@@ -307,7 +361,7 @@ export default function EscapeTheLogicTimelineRegistration() {
           <span className="mb-4 inline-flex items-center justify-center gap-3 font-['IBM_Plex_Mono',monospace] text-[0.7rem] font-semibold tracking-[0.28em] text-[#C9A6FF]">
             <span className="h-px w-[26px] bg-gradient-to-r from-transparent to-[#AF69FF]" />
 
-            K.C. COLLEGE · TECH CLUB
+            TECHNICAL EVENT · 2 PARTICIPANTS PER TEAM
 
             <span className="h-px w-[26px] bg-gradient-to-l from-transparent to-[#AF69FF]" />
           </span>
@@ -320,12 +374,12 @@ export default function EscapeTheLogicTimelineRegistration() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-xl text-[0.95rem] leading-[1.7] text-[#BCB3CB]">
-            Register your contingent for Escape the Logic Timeline at
-            FIESTRON 2026.
+            Register a team of 2 participants for Escape the Logic Timeline at
+            FIESTRON 2026. Details and IDs are required for both participants.
           </p>
 
           <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#AF69FF]/30 bg-[#AF69FF]/10 px-4 py-2 font-['IBM_Plex_Mono',monospace] text-xs font-medium tracking-[0.08em] text-[#D9B8FF] shadow-[0_0_20px_rgba(175,105,255,0.12)]">
-            ESCAPE THE LOGIC TIMELINE · REGISTRATION
+            2 PARTICIPANTS PER TEAM · NO ENTRY FEE
           </div>
         </div>
 
@@ -333,67 +387,136 @@ export default function EscapeTheLogicTimelineRegistration() {
           onSubmit={handleSubmit}
           className="overflow-hidden rounded-[20px] border border-[#D9B8FF]/25 bg-gradient-to-br from-[#2A1350]/78 via-[#180D2B]/82 to-[#0F0818]/88 shadow-[0_24px_70px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-[22px]"
         >
+          {/* CONTINGENT / PRNC DETAILS */}
           <section className="p-6 sm:p-9">
-            <h2 className="mb-6 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
-              Participant Information
+            <h2 className="mb-1.5 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
+              Contingent & Team Details
             </h2>
 
-            <div className="space-y-5">
-              {renderTextField({
-                label: "Name",
-                name: "name",
-              })}
+            <p className="mb-6 text-xs text-[#BCB3CB]">
+              2 participants per team · No entry fee required.
+            </p>
 
+            <div className="grid gap-5 sm:grid-cols-2">
               {renderTextField({
-                label: "College Name",
-                name: "collegeName",
-              })}
-
-              {renderTextField({
-                label: "Contingent College Name",
+                label: "Contingent College Name (CC)",
                 name: "contingentCollegeName",
-              })}
-
-              {renderTextField({
-                label: "Prnc Name",
-                name: "prncName",
+                placeholder: "Enter contingent college name",
                 required: false,
               })}
 
               {renderTextField({
-                label: "Mobile Number",
-                name: "mobileNumber",
-                type: "tel",
-                placeholder: "Enter mobile number",
+                label: "Prnc Name (Optional)",
+                name: "prncName",
+                placeholder: "Enter prnc name",
+                required: false,
               })}
             </div>
           </section>
 
           <div className="mx-6 border-t border-[#D9B8FF]/15 sm:mx-9" />
 
+          {/* PARTICIPANT 1 DETAILS */}
           <section className="p-6 sm:p-9">
-            <h2 className="mb-2 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
-              Document Uploads
+            <h2 className="mb-1.5 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
+              Participant 1 Details
             </h2>
 
-            <p className="mb-6 text-sm leading-7 text-[#BCB3CB]">
-              Upload the required documents. All documents are mandatory.
+            <p className="mb-6 text-xs text-[#BCB3CB]">
+              Complete information and mandatory documents for Participant 1.
             </p>
 
-            <div className="grid gap-5 sm:grid-cols-2">
-              {renderFileUpload(
-                "College ID Card",
-                "collegeId",
-                ".jpg,.jpeg,.png,.webp",
-                "JPG, PNG or WEBP"
-              )}
+            <div className="space-y-5">
+              {renderTextField({
+                label: "Participant 1 Name",
+                name: "p1Name",
+                placeholder: "Enter participant 1 name",
+              })}
 
-              {renderFileUpload(
-                "Aadhaar Card",
-                "aadhaarCard",
-                ".pdf,.jpg,.jpeg,.png,.webp",
-                "PDF, JPG, PNG or WEBP"
-              )}
+              <div className="grid gap-5 sm:grid-cols-2">
+                {renderTextField({
+                  label: "Participant 1 Email ID",
+                  name: "p1Email",
+                  type: "email",
+                  placeholder: "Enter participant 1 email ID",
+                })}
+
+                {renderTextField({
+                  label: "Participant 1 Mobile Number",
+                  name: "p1Mobile",
+                  type: "tel",
+                  placeholder: "Enter participant 1 mobile number",
+                })}
+              </div>
+
+              <div className="grid gap-5 sm:grid-cols-2">
+                {renderFileUpload(
+                  "Participant 1 College ID Card",
+                  "p1CollegeId",
+                  ".jpg,.jpeg,.png,.webp",
+                  "JPG, PNG or WEBP"
+                )}
+
+                {renderFileUpload(
+                  "Participant 1 Government ID",
+                  "p1GovtId",
+                  ".pdf,.jpg,.jpeg,.png,.webp",
+                  "PDF, JPG, PNG or WEBP"
+                )}
+              </div>
+            </div>
+          </section>
+
+          <div className="mx-6 border-t border-[#D9B8FF]/15 sm:mx-9" />
+
+          {/* PARTICIPANT 2 DETAILS */}
+          <section className="p-6 sm:p-9">
+            <h2 className="mb-1.5 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
+              Participant 2 Details
+            </h2>
+
+            <p className="mb-6 text-xs text-[#BCB3CB]">
+              Complete information and mandatory documents for Participant 2.
+            </p>
+
+            <div className="space-y-5">
+              {renderTextField({
+                label: "Participant 2 Name",
+                name: "p2Name",
+                placeholder: "Enter participant 2 name",
+              })}
+
+              <div className="grid gap-5 sm:grid-cols-2">
+                {renderTextField({
+                  label: "Participant 2 Email ID",
+                  name: "p2Email",
+                  type: "email",
+                  placeholder: "Enter participant 2 email ID",
+                })}
+
+                {renderTextField({
+                  label: "Participant 2 Mobile Number",
+                  name: "p2Mobile",
+                  type: "tel",
+                  placeholder: "Enter participant 2 mobile number",
+                })}
+              </div>
+
+              <div className="grid gap-5 sm:grid-cols-2">
+                {renderFileUpload(
+                  "Participant 2 College ID Card",
+                  "p2CollegeId",
+                  ".jpg,.jpeg,.png,.webp",
+                  "JPG, PNG or WEBP"
+                )}
+
+                {renderFileUpload(
+                  "Participant 2 Government ID",
+                  "p2GovtId",
+                  ".pdf,.jpg,.jpeg,.png,.webp",
+                  "PDF, JPG, PNG or WEBP"
+                )}
+              </div>
             </div>
           </section>
 
@@ -401,7 +524,8 @@ export default function EscapeTheLogicTimelineRegistration() {
 
           <div className="p-6 text-center sm:p-9">
             <p className="mb-5 text-xs text-white/40">
-              Please review your details before submitting.
+              Free entry · 2 participants per team. Please review both
+              participants&apos; details before submitting.
             </p>
 
             <button

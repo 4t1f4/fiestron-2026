@@ -57,6 +57,7 @@ import DesignDisasterRegistration from "./pages/Registration/DesignDisasterRegis
 import RewindTheSceneRegistration from "./pages/Registration/RewindTheSceneRegistration";
 import FiestronGotLatentRegistration from "./pages/Registration/FiestronGotLatentRegistration";
 import RealityExeRegistration from "./pages/Registration/RealityExeRegistration";
+import FashionShowRegistration from "./pages/Registration/FashionShowRegistration";
 
 // Event Details
 import AIOrHuman from "./pages/EventDetails/AIOrHuman.tsx";
@@ -274,6 +275,10 @@ export default function App() {
         <Route
           path="/register/reality-exe"
           element={<RealityExeRegistration />}
+        />
+        <Route
+          path="/register/fashion-show"
+          element={<FashionShowRegistration />}
         />
       </Routes>
     </BrowserRouter>
