@@ -1,27 +1,45 @@
-import { useState, type FormEvent, type ChangeEvent } from "react";
+import {
+  useState,
+  useEffect,
+  type FormEvent,
+  type ChangeEvent,
+} from "react";
+
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Upload, CheckCircle2 } from "lucide-react";
+
+import {
+  ArrowLeft,
+  ArrowRight,
+  Upload,
+  CheckCircle2,
+  QrCode,
+  Maximize2,
+  X,
+} from "lucide-react";
 
 type RegistrationData = {
   name: string;
-  collegeName: string;
+  email: string;
   contingentCollegeName: string;
   prncName: string;
   mobileNumber: string;
   collegeId: File | null;
-  aadhaarCard: File | null;
+  govtId: File | null;
 };
 
-type FileField = "collegeId" | "aadhaarCard";
+type FileField = "collegeId" | "govtId";
+
+const ENTRY_FEE = "₹50";
+const QR_IMAGE_SRC = "/payment.jpeg";
 
 const initialData: RegistrationData = {
   name: "",
-  collegeName: "",
+  email: "",
   contingentCollegeName: "",
   prncName: "",
   mobileNumber: "",
   collegeId: null,
-  aadhaarCard: null,
+  govtId: null,
 };
 
 const inputClass =
@@ -63,9 +81,25 @@ function convertFileToBase64(file: File | null) {
 export default function TableTennisRegistration() {
   const [formData, setFormData] =
     useState<RegistrationData>(initialData);
+  const [paymentProof, setPaymentProof] = useState<File | null>(null);
+  const [transactionId, setTransactionId] = useState("");
+  const [qrModalOpen, setQrModalOpen] = useState(false);
 
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (!qrModalOpen) return;
+
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setQrModalOpen(false);
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [qrModalOpen]);
 
   function handleChange(
     e: ChangeEvent<
@@ -102,7 +136,7 @@ export default function TableTennisRegistration() {
       alert(
         field === "collegeId"
           ? "Only JPG, PNG and WEBP images are allowed for the College ID Card."
-          : "Only PDF, JPG, PNG and WEBP files are allowed for the Aadhaar Card."
+          : "Only PDF, JPG, PNG and WEBP files are allowed for the Government ID."
       );
 
       e.target.value = "";
@@ -119,6 +153,36 @@ export default function TableTennisRegistration() {
       ...prev,
       [field]: file,
     }));
+  }
+
+  function handlePaymentProofChange(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0] ?? null;
+
+    if (!file) return;
+
+    const allowedTypes = [
+      "application/pdf",
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+      alert(
+        "Only PDF, JPG, PNG and WEBP files are allowed for the Payment Proof."
+      );
+
+      e.target.value = "";
+      return;
+    }
+
+    if (file.size > 4 * 1024 * 1024) {
+      alert("File size must not exceed 4 MB.");
+      e.target.value = "";
+      return;
+    }
+
+    setPaymentProof(file);
   }
 
   function renderFileUpload(
@@ -216,9 +280,17 @@ export default function TableTennisRegistration() {
 
       const payload = {
         eventName: "Table Tennis",
-        ...formData,
+        participationType: "1 Participant (Solo)",
+        entryFee: ENTRY_FEE,
+        transactionId: transactionId.trim(),
+        paymentProof: await convertFileToBase64(paymentProof),
+        name: formData.name,
+        email: formData.email,
+        contingentCollegeName: formData.contingentCollegeName,
+        prncName: formData.prncName,
+        mobileNumber: formData.mobileNumber,
         collegeId: await convertFileToBase64(formData.collegeId),
-        aadhaarCard: await convertFileToBase64(formData.aadhaarCard),
+        govtId: await convertFileToBase64(formData.govtId),
       };
 
       await fetch(API_URL, {
@@ -232,6 +304,8 @@ export default function TableTennisRegistration() {
 
       setSubmitted(true);
       setFormData(initialData);
+      setTransactionId("");
+      setPaymentProof(null);
     } catch (error) {
       console.error("Registration error:", error);
       alert("Unable to submit your registration. Please try again.");
@@ -263,8 +337,8 @@ export default function TableTennisRegistration() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-sm text-sm leading-7 text-[#BCB3CB]">
-            Your Table Tennis registration has been submitted.
-            Thank you for registering for FIESTRON 2026!
+            Your Table Tennis registration and payment proof have been
+            submitted. Thank you for registering for FIESTRON 2026!
           </p>
 
           <Link
@@ -299,7 +373,7 @@ export default function TableTennisRegistration() {
           <span className="mb-4 inline-flex items-center justify-center gap-3 font-['IBM_Plex_Mono',monospace] text-[0.7rem] font-semibold tracking-[0.28em] text-[#C9A6FF]">
             <span className="h-px w-[26px] bg-gradient-to-r from-transparent to-[#AF69FF]" />
 
-            K.C. COLLEGE · TECH CLUB
+            GAMING & SPORTS · 1 PARTICIPANT
 
             <span className="h-px w-[26px] bg-gradient-to-l from-transparent to-[#AF69FF]" />
           </span>
@@ -312,11 +386,11 @@ export default function TableTennisRegistration() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-xl text-[0.95rem] leading-[1.7] text-[#BCB3CB]">
-            Register your contingent for Table Tennis at FIESTRON 2026.
+            Register as a single participant for Table Tennis at FIESTRON 2026.
           </p>
 
           <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#AF69FF]/30 bg-[#AF69FF]/10 px-4 py-2 font-['IBM_Plex_Mono',monospace] text-xs font-medium tracking-[0.08em] text-[#D9B8FF] shadow-[0_0_20px_rgba(175,105,255,0.12)]">
-            TABLE TENNIS · REGISTRATION
+            1 PARTICIPANT · ENTRY FEE: ₹50
           </div>
         </div>
 
@@ -327,9 +401,13 @@ export default function TableTennisRegistration() {
         >
           {/* PARTICIPANT INFORMATION */}
           <section className="p-6 sm:p-9">
-            <h2 className="mb-6 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
+            <h2 className="mb-1.5 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
               Participant Information
             </h2>
+
+            <p className="mb-6 text-xs text-[#BCB3CB]">
+              1 participant only · Entry Fee: <strong>₹50</strong>.
+            </p>
 
             <div className="space-y-5">
               {renderTextField({
@@ -338,18 +416,23 @@ export default function TableTennisRegistration() {
               })}
 
               {renderTextField({
-                label: "College Name",
-                name: "collegeName",
+                label: "Email ID",
+                name: "email",
+                type: "email",
+                placeholder: "Enter email ID",
               })}
 
               {renderTextField({
-                label: "Contingent College Name",
+                label: "Contingent College Name (CC)",
                 name: "contingentCollegeName",
+                placeholder: "Enter contingent college name",
+                required: false,
               })}
 
               {renderTextField({
-                label: "Prnc Name",
+                label: "Prnc Name (Optional)",
                 name: "prncName",
+                placeholder: "Enter prnc name",
                 required: false,
               })}
 
@@ -372,7 +455,8 @@ export default function TableTennisRegistration() {
             </h2>
 
             <p className="mb-6 text-sm leading-7 text-[#BCB3CB]">
-              Upload the required documents. All documents are mandatory.
+              Upload your College ID Card and any valid Government ID. Both
+              documents are mandatory.
             </p>
 
             <div className="grid gap-5 sm:grid-cols-2">
@@ -384,11 +468,110 @@ export default function TableTennisRegistration() {
               )}
 
               {renderFileUpload(
-                "Aadhaar Card",
-                "aadhaarCard",
+                "Any Government ID",
+                "govtId",
                 ".pdf,.jpg,.jpeg,.png,.webp",
                 "PDF, JPG, PNG or WEBP"
               )}
+            </div>
+          </section>
+
+          {/* DIVIDER */}
+          <div className="mx-6 border-t border-[#D9B8FF]/15 sm:mx-9" />
+
+          {/* PAYMENT QR CODE & PROOF SECTION */}
+          <section className="p-6 sm:p-9">
+            <h2 className="mb-1.5 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
+              Entry Fee Payment (₹50)
+            </h2>
+
+            <p className="mb-6 text-sm leading-7 text-[#BCB3CB]">
+              Tap the QR code to view it large and scan to pay the{" "}
+              <strong>₹50</strong> entry fee, then upload your payment
+              screenshot/receipt.
+            </p>
+
+            <div className="grid items-center gap-6 md:grid-cols-[220px_1fr]">
+              <div className="flex flex-col items-center justify-center rounded-2xl border border-[#AF69FF]/30 bg-[#080510]/80 p-4 text-center">
+                <button
+                  type="button"
+                  onClick={() => setQrModalOpen(true)}
+                  aria-label="Enlarge payment QR code to scan"
+                  className="group relative flex h-44 w-44 cursor-pointer items-center justify-center overflow-hidden rounded-xl border border-[#D9B8FF]/20 bg-white p-2 transition hover:border-[#AF69FF] hover:shadow-[0_0_24px_rgba(175,105,255,0.3)]"
+                >
+                  <img
+                    src={QR_IMAGE_SRC}
+                    alt="Table Tennis ₹50 Payment QR Code"
+                    className="h-full w-full object-contain"
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                    }}
+                  />
+                  <div className="pointer-events-none absolute inset-0 -z-10 flex flex-col items-center justify-center text-xs text-gray-500">
+                    <QrCode size={32} className="mb-1 text-[#7A2FD6]" />
+                    <span>QR Code</span>
+                  </div>
+
+                  <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-lg bg-[#080510]/85 px-2 py-1 font-['IBM_Plex_Mono',monospace] text-[10px] font-semibold text-[#E3CCFF] opacity-90 transition group-hover:opacity-100">
+                    <Maximize2 size={11} />
+                    ZOOM
+                  </span>
+                </button>
+
+                <span className="mt-3 font-['IBM_Plex_Mono',monospace] text-xs font-semibold tracking-wider text-[#D9B8FF]">
+                  TAP QR TO SCAN · ₹50
+                </span>
+              </div>
+
+              <div className="space-y-5">
+                <div>
+                  <label className={labelClass}>
+                    UPI Transaction ID / Reference No. (Optional)
+                  </label>
+
+                  <input
+                    type="text"
+                    value={transactionId}
+                    onChange={(e) => setTransactionId(e.target.value)}
+                    placeholder="Enter 12-digit UPI UTR / transaction ID"
+                    className={inputClass}
+                  />
+                </div>
+
+                <div>
+                  <label className={labelClass}>
+                    Payment Proof Screenshot / Receipt
+                    <span className="ml-1 text-[#AF69FF]">*</span>
+                  </label>
+
+                  <label className="group flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#AF69FF]/30 bg-[#080510]/60 p-4 transition-all hover:border-[#AF69FF] hover:bg-[#AF69FF]/5">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#AF69FF]/20 bg-[#AF69FF]/10">
+                      <Upload
+                        size={18}
+                        className="text-[#D9B8FF] transition group-hover:text-white"
+                      />
+                    </div>
+
+                    <div className="min-w-0">
+                      <p className="truncate font-['Space_Grotesk',sans-serif] text-sm text-white">
+                        {paymentProof?.name || "Upload payment proof"}
+                      </p>
+
+                      <p className="mt-1 font-['Space_Grotesk',sans-serif] text-xs text-white/40">
+                        PDF, JPG, PNG or WEBP · Max 4 MB
+                      </p>
+                    </div>
+
+                    <input
+                      type="file"
+                      accept=".pdf,.jpg,.jpeg,.png,.webp"
+                      className="hidden"
+                      required
+                      onChange={handlePaymentProofChange}
+                    />
+                  </label>
+                </div>
+              </div>
             </div>
           </section>
 
@@ -398,7 +581,8 @@ export default function TableTennisRegistration() {
           {/* SUBMIT */}
           <div className="p-6 text-center sm:p-9">
             <p className="mb-5 text-xs text-white/40">
-              Please review your details before submitting.
+              Entry Fee: ₹50 · 1 participant. Please review your details and
+              payment proof before submitting.
             </p>
 
             <button
@@ -426,6 +610,51 @@ export default function TableTennisRegistration() {
           K.C. COLLEGE, MUMBAI
         </p>
       </div>
+
+      {/* ENLARGED QR CODE MODAL */}
+      {qrModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Enlarged Payment QR Code"
+          onClick={() => setQrModalOpen(false)}
+        >
+          <div
+            className="relative w-full max-w-sm rounded-2xl border border-[#D9B8FF]/30 bg-gradient-to-br from-[#2A1350]/95 to-[#0F0818]/95 p-6 text-center shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setQrModalOpen(false)}
+              aria-label="Close QR code preview"
+              className="absolute right-3.5 top-3.5 flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[#AF69FF]/30 bg-[#080510]/80 text-[#E3CCFF] transition hover:border-[#AF69FF] hover:text-white"
+            >
+              <X size={18} />
+            </button>
+
+            <p className="font-['IBM_Plex_Mono',monospace] text-xs font-semibold tracking-[0.22em] text-[#C9A6FF]">
+              TABLE TENNIS
+            </p>
+            <h3 className="mt-1 font-['Orbitron',sans-serif] text-lg font-bold text-white">
+              SCAN TO PAY ₹50
+            </h3>
+
+            <div className="mx-auto mt-5 flex aspect-square w-full max-w-[270px] items-center justify-center overflow-hidden rounded-xl border border-[#D9B8FF]/25 bg-white p-3">
+              <img
+                src={QR_IMAGE_SRC}
+                alt="Table Tennis ₹50 Payment QR Code Large View"
+                className="h-full w-full object-contain"
+              />
+            </div>
+
+            <p className="mt-4 text-xs text-[#BCB3CB]">
+              Take a screenshot of your payment confirmation and upload it
+              under <strong>Payment Proof</strong>.
+            </p>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

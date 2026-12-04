@@ -1,28 +1,61 @@
+import {
+  useState,
+  useEffect,
+  type FormEvent,
+  type ChangeEvent,
+} from "react";
 
-import { useState, type FormEvent, type ChangeEvent } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Upload, CheckCircle2 } from "lucide-react";
+
+import {
+  ArrowLeft,
+  ArrowRight,
+  Upload,
+  CheckCircle2,
+  QrCode,
+  Maximize2,
+  X,
+} from "lucide-react";
 
 type RegistrationData = {
+  teamName: string;
   name: string;
-  collegeName: string;
+  email: string;
   contingentCollegeName: string;
   prncName: string;
   mobileNumber: string;
+  player1: string;
+  player2: string;
+  player3: string;
+  player4: string;
+  player5: string;
+  player6: string;
+  substitutePlayer: string;
   collegeId: File | null;
-  aadhaarCard: File | null;
+  govtId: File | null;
 };
 
-type FileField = "collegeId" | "aadhaarCard";
+type FileField = "collegeId" | "govtId";
+
+const ENTRY_FEE = "₹200";
+const QR_IMAGE_SRC = "/payment.jpeg";
 
 const initialData: RegistrationData = {
+  teamName: "",
   name: "",
-  collegeName: "",
+  email: "",
   contingentCollegeName: "",
   prncName: "",
   mobileNumber: "",
+  player1: "",
+  player2: "",
+  player3: "",
+  player4: "",
+  player5: "",
+  player6: "",
+  substitutePlayer: "",
   collegeId: null,
-  aadhaarCard: null,
+  govtId: null,
 };
 
 const inputClass =
@@ -41,46 +74,84 @@ function convertFileToBase64(file: File | null) {
       resolve(null);
       return;
     }
+
     const reader = new FileReader();
+
     reader.onload = () => {
       const result = reader.result as string;
+
       resolve({
         fileName: file.name,
         mimeType: file.type,
         base64: result.split(",")[1],
       });
     };
-    reader.onerror = () => reject(new Error("Could not read uploaded file."));
+
+    reader.onerror = () =>
+      reject(new Error("Could not read uploaded file."));
+
     reader.readAsDataURL(file);
   });
 }
 
 export default function TugOfWarRegistration() {
-  const [formData, setFormData] = useState<RegistrationData>(initialData);
+  const [formData, setFormData] =
+    useState<RegistrationData>(initialData);
+  const [paymentProof, setPaymentProof] = useState<File | null>(null);
+  const [transactionId, setTransactionId] = useState("");
+  const [qrModalOpen, setQrModalOpen] = useState(false);
+
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
+  useEffect(() => {
+    if (!qrModalOpen) return;
+
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setQrModalOpen(false);
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [qrModalOpen]);
+
   function handleChange(
-    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+    e: ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >
   ) {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
   }
 
-  function handleFileChange(e: ChangeEvent<HTMLInputElement>, field: FileField) {
+  function handleFileChange(
+    e: ChangeEvent<HTMLInputElement>,
+    field: FileField
+  ) {
     const file = e.target.files?.[0] ?? null;
     if (!file) return;
 
     const allowedTypes =
       field === "collegeId"
         ? ["image/jpeg", "image/png", "image/webp"]
-        : ["application/pdf", "image/jpeg", "image/png", "image/webp"];
+        : [
+            "application/pdf",
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+          ];
 
     if (!allowedTypes.includes(file.type)) {
       alert(
         field === "collegeId"
           ? "Only JPG, PNG and WEBP images are allowed for the College ID Card."
-          : "Only PDF, JPG, PNG and WEBP files are allowed for the Aadhaar Card."
+          : "Only PDF, JPG, PNG and WEBP files are allowed for the Government ID."
       );
       e.target.value = "";
       return;
@@ -92,7 +163,38 @@ export default function TugOfWarRegistration() {
       return;
     }
 
-    setFormData((prev) => ({ ...prev, [field]: file }));
+    setFormData((prev) => ({
+      ...prev,
+      [field]: file,
+    }));
+  }
+
+  function handlePaymentProofChange(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0] ?? null;
+    if (!file) return;
+
+    const allowedTypes = [
+      "application/pdf",
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+      alert(
+        "Only PDF, JPG, PNG and WEBP files are allowed for the Payment Proof."
+      );
+      e.target.value = "";
+      return;
+    }
+
+    if (file.size > 4 * 1024 * 1024) {
+      alert("File size must not exceed 4 MB.");
+      e.target.value = "";
+      return;
+    }
+
+    setPaymentProof(file);
   }
 
   function renderFileUpload(
@@ -107,18 +209,25 @@ export default function TugOfWarRegistration() {
           {label}
           <span className="ml-1 text-[#AF69FF]">*</span>
         </label>
+
         <label className="group flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#AF69FF]/30 bg-[#080510]/60 p-4 transition-all hover:border-[#AF69FF] hover:bg-[#AF69FF]/5">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#AF69FF]/20 bg-[#AF69FF]/10">
-            <Upload size={18} className="text-[#D9B8FF] transition group-hover:text-white" />
+            <Upload
+              size={18}
+              className="text-[#D9B8FF] transition group-hover:text-white"
+            />
           </div>
+
           <div className="min-w-0">
             <p className="truncate font-['Space_Grotesk',sans-serif] text-sm text-white">
               {formData[field]?.name || "Choose a file"}
             </p>
+
             <p className="mt-1 font-['Space_Grotesk',sans-serif] text-xs text-white/40">
               {helperText} · Max 4 MB
             </p>
           </div>
+
           <input
             type="file"
             accept={accept}
@@ -148,8 +257,11 @@ export default function TugOfWarRegistration() {
       <div>
         <label className={labelClass}>
           {label}
-          {required && <span className="ml-1 text-[#AF69FF]">*</span>}
+          {required && (
+            <span className="ml-1 text-[#AF69FF]">*</span>
+          )}
         </label>
+
         <input
           type={type}
           name={name}
@@ -165,7 +277,9 @@ export default function TugOfWarRegistration() {
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+
     const API_URL = import.meta.env.VITE_TUG_OF_WAR_REGISTRATION_API_URL;
+
     if (!API_URL) {
       alert("Registration service is currently unavailable.");
       return;
@@ -173,22 +287,51 @@ export default function TugOfWarRegistration() {
 
     try {
       setSubmitting(true);
+
       const payload = {
         eventName: "Tug of War",
-        ...formData,
+        participationType: "6 Players + 1 Substitute",
+        entryFee: ENTRY_FEE,
+        transactionId: transactionId.trim(),
+        paymentProof: await convertFileToBase64(paymentProof),
+        teamName: formData.teamName,
+        name: formData.name,
+        email: formData.email,
+        contingentCollegeName: formData.contingentCollegeName,
+        prncName: formData.prncName,
+        mobileNumber: formData.mobileNumber,
+        players: [
+          formData.player1,
+          formData.player2,
+          formData.player3,
+          formData.player4,
+          formData.player5,
+          formData.player6,
+        ],
+        player1: formData.player1,
+        player2: formData.player2,
+        player3: formData.player3,
+        player4: formData.player4,
+        player5: formData.player5,
+        player6: formData.player6,
+        substitutePlayer: formData.substitutePlayer,
         collegeId: await convertFileToBase64(formData.collegeId),
-        aadhaarCard: await convertFileToBase64(formData.aadhaarCard),
+        govtId: await convertFileToBase64(formData.govtId),
       };
 
       await fetch(API_URL, {
         method: "POST",
         mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8",
+        },
         body: JSON.stringify(payload),
       });
 
       setSubmitted(true);
       setFormData(initialData);
+      setTransactionId("");
+      setPaymentProof(null);
     } catch (error) {
       console.error("Registration error:", error);
       alert("Unable to submit your registration. Please try again.");
@@ -201,19 +344,25 @@ export default function TugOfWarRegistration() {
     return (
       <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#080510] px-6 font-['Space_Grotesk',sans-serif] text-white">
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-[450px] w-[450px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#9147FF]/15 blur-[130px]" />
+
         <div className="relative z-10 w-full max-w-md rounded-2xl border border-[#D9B8FF]/20 bg-gradient-to-br from-[#2A1350]/80 to-[#0F0818]/90 p-8 text-center shadow-2xl backdrop-blur-2xl sm:p-12">
           <div className="mx-auto mb-7 flex h-20 w-20 items-center justify-center rounded-full border border-[#AF69FF]/30 bg-[#AF69FF]/10">
             <CheckCircle2 size={38} className="text-[#D9B8FF]" />
           </div>
+
           <p className="mb-3 font-['IBM_Plex_Mono',monospace] text-xs font-semibold tracking-[0.28em] text-[#C9A6FF]">
             FIESTRON 2026
           </p>
+
           <h1 className="font-['Orbitron',sans-serif] text-2xl font-bold sm:text-3xl">
             Form Submitted!
           </h1>
+
           <p className="mx-auto mt-4 max-w-sm text-sm leading-7 text-[#BCB3CB]">
-            Your Tug of War registration has been submitted. Thank you for registering for FIESTRON 2026!
+            Your Tug of War team registration and payment proof have been
+            submitted. Thank you for registering for FIESTRON 2026!
           </p>
+
           <Link
             to="/home"
             className="mt-9 inline-flex items-center gap-2 rounded-xl border border-[#D9B8FF]/30 bg-gradient-to-r from-[#7A2FD6] to-[#AF69FF] px-7 py-3 font-['Orbitron',sans-serif] text-xs font-bold tracking-wider text-white transition hover:brightness-110 hover:shadow-[0_0_25px_rgba(175,105,255,0.25)]"
@@ -229,6 +378,7 @@ export default function TugOfWarRegistration() {
   return (
     <main className="relative min-h-screen overflow-hidden bg-[#080510] px-4 pb-24 pt-24 font-['Space_Grotesk',sans-serif] text-white sm:px-8 sm:pt-28">
       <div className="pointer-events-none absolute left-1/2 top-0 h-[550px] w-[800px] -translate-x-1/2 rounded-full bg-[#9147FF]/10 blur-[150px]" />
+
       <Link
         to="/home"
         className="group absolute left-6 top-8 z-20 inline-flex items-center gap-2.5 text-[0.9rem] font-medium text-[#CDBBE8] no-underline transition-all duration-200 hover:-translate-x-[3px] hover:text-white sm:left-12"
@@ -241,20 +391,24 @@ export default function TugOfWarRegistration() {
         <div className="mx-auto mb-11 max-w-2xl text-center">
           <span className="mb-4 inline-flex items-center justify-center gap-3 font-['IBM_Plex_Mono',monospace] text-[0.7rem] font-semibold tracking-[0.28em] text-[#C9A6FF]">
             <span className="h-px w-[26px] bg-gradient-to-r from-transparent to-[#AF69FF]" />
-            K.C. COLLEGE · TECH CLUB
+            GAMING & SPORTS · 6 PLAYERS + 1 SUBSTITUTE
             <span className="h-px w-[26px] bg-gradient-to-l from-transparent to-[#AF69FF]" />
           </span>
+
           <h1 className="font-['Orbitron',sans-serif] text-[clamp(2rem,5vw,3.1rem)] font-black leading-[1.2] tracking-[0.015em] text-white">
             TUG OF
             <span className="text-[#AF69FF] [text-shadow:0_0_25px_rgba(175,105,255,0.35)]">
               {" "}WAR
             </span>
           </h1>
+
           <p className="mx-auto mt-4 max-w-xl text-[0.95rem] leading-[1.7] text-[#BCB3CB]">
-            Register your contingent for Tug of War at FIESTRON 2026.
+            Register your team (6 players + 1 substitute) for Tug of War at
+            FIESTRON 2026.
           </p>
+
           <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#AF69FF]/30 bg-[#AF69FF]/10 px-4 py-2 font-['IBM_Plex_Mono',monospace] text-xs font-medium tracking-[0.08em] text-[#D9B8FF] shadow-[0_0_20px_rgba(175,105,255,0.12)]">
-            TUG OF WAR · REGISTRATION
+            6 PLAYERS + 1 SUBSTITUTE · ENTRY FEE: ₹200
           </div>
         </div>
 
@@ -263,21 +417,49 @@ export default function TugOfWarRegistration() {
           className="overflow-hidden rounded-[20px] border border-[#D9B8FF]/25 bg-gradient-to-br from-[#2A1350]/78 via-[#180D2B]/82 to-[#0F0818]/88 shadow-[0_24px_70px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-[22px]"
         >
           <section className="p-6 sm:p-9">
-            <h2 className="mb-6 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
-              Participant Information
+            <h2 className="mb-1.5 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
+              Team & Captain Information
             </h2>
+
+            <p className="mb-6 text-xs text-[#BCB3CB]">
+              6 players + 1 substitute per team · Entry Fee:{" "}
+              <strong>₹200</strong>.
+            </p>
+
             <div className="space-y-5">
-              {renderTextField({ label: "Name", name: "name" })}
-              {renderTextField({ label: "College Name", name: "collegeName" })}
               {renderTextField({
-                label: "Contingent College Name",
-                name: "contingentCollegeName",
+                label: "Team Name",
+                name: "teamName",
+                placeholder: "Enter team name",
               })}
+
               {renderTextField({
-                label: "Prnc Name",
-                name: "prncName",
+                label: "Captain / Lead Name",
+                name: "name",
+                placeholder: "Enter captain / lead name",
+              })}
+
+              {renderTextField({
+                label: "Email ID",
+                name: "email",
+                type: "email",
+                placeholder: "Enter email ID",
+              })}
+
+              {renderTextField({
+                label: "Contingent College Name (CC)",
+                name: "contingentCollegeName",
+                placeholder: "Enter contingent college name",
                 required: false,
               })}
+
+              {renderTextField({
+                label: "Prnc Name (Optional)",
+                name: "prncName",
+                placeholder: "Enter prnc name",
+                required: false,
+              })}
+
               {renderTextField({
                 label: "Mobile Number",
                 name: "mobileNumber",
@@ -290,12 +472,74 @@ export default function TugOfWarRegistration() {
           <div className="mx-6 border-t border-[#D9B8FF]/15 sm:mx-9" />
 
           <section className="p-6 sm:p-9">
+            <h2 className="mb-1.5 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
+              Squad Lineup (6 Players + 1 Substitute)
+            </h2>
+
+            <p className="mb-6 text-xs text-[#BCB3CB]">
+              Enter full names for all 6 main players. Substitute is optional.
+            </p>
+
+            <div className="grid gap-5 sm:grid-cols-2">
+              {renderTextField({
+                label: "Player 1",
+                name: "player1",
+                placeholder: "Enter player 1 name",
+              })}
+
+              {renderTextField({
+                label: "Player 2",
+                name: "player2",
+                placeholder: "Enter player 2 name",
+              })}
+
+              {renderTextField({
+                label: "Player 3",
+                name: "player3",
+                placeholder: "Enter player 3 name",
+              })}
+
+              {renderTextField({
+                label: "Player 4",
+                name: "player4",
+                placeholder: "Enter player 4 name",
+              })}
+
+              {renderTextField({
+                label: "Player 5",
+                name: "player5",
+                placeholder: "Enter player 5 name",
+              })}
+
+              {renderTextField({
+                label: "Player 6",
+                name: "player6",
+                placeholder: "Enter player 6 name",
+              })}
+
+              <div className="sm:col-span-2">
+                {renderTextField({
+                  label: "Substitute Player (Optional)",
+                  name: "substitutePlayer",
+                  placeholder: "Enter substitute player name",
+                  required: false,
+                })}
+              </div>
+            </div>
+          </section>
+
+          <div className="mx-6 border-t border-[#D9B8FF]/15 sm:mx-9" />
+
+          <section className="p-6 sm:p-9">
             <h2 className="mb-2 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
               Document Uploads
             </h2>
+
             <p className="mb-6 text-sm leading-7 text-[#BCB3CB]">
-              Upload the required documents. All documents are mandatory.
+              Upload the Captain&apos;s College ID Card and any valid Government
+              ID. Both documents are mandatory.
             </p>
+
             <div className="grid gap-5 sm:grid-cols-2">
               {renderFileUpload(
                 "College ID Card",
@@ -303,12 +547,110 @@ export default function TugOfWarRegistration() {
                 ".jpg,.jpeg,.png,.webp",
                 "JPG, PNG or WEBP"
               )}
+
               {renderFileUpload(
-                "Aadhaar Card",
-                "aadhaarCard",
+                "Any Government ID",
+                "govtId",
                 ".pdf,.jpg,.jpeg,.png,.webp",
                 "PDF, JPG, PNG or WEBP"
               )}
+            </div>
+          </section>
+
+          <div className="mx-6 border-t border-[#D9B8FF]/15 sm:mx-9" />
+
+          <section className="p-6 sm:p-9">
+            <h2 className="mb-1.5 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
+              Entry Fee Payment (₹200)
+            </h2>
+
+            <p className="mb-6 text-sm leading-7 text-[#BCB3CB]">
+              Tap the QR code to view it large and scan to pay the{" "}
+              <strong>₹200</strong> team entry fee, then upload your payment
+              screenshot/receipt.
+            </p>
+
+            <div className="grid items-center gap-6 md:grid-cols-[220px_1fr]">
+              <div className="flex flex-col items-center justify-center rounded-2xl border border-[#AF69FF]/30 bg-[#080510]/80 p-4 text-center">
+                <button
+                  type="button"
+                  onClick={() => setQrModalOpen(true)}
+                  aria-label="Enlarge payment QR code to scan"
+                  className="group relative flex h-44 w-44 cursor-pointer items-center justify-center overflow-hidden rounded-xl border border-[#D9B8FF]/20 bg-white p-2 transition hover:border-[#AF69FF] hover:shadow-[0_0_24px_rgba(175,105,255,0.3)]"
+                >
+                  <img
+                    src={QR_IMAGE_SRC}
+                    alt="Tug of War ₹200 Payment QR Code"
+                    className="h-full w-full object-contain"
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                    }}
+                  />
+                  <div className="pointer-events-none absolute inset-0 -z-10 flex flex-col items-center justify-center text-xs text-gray-500">
+                    <QrCode size={32} className="mb-1 text-[#7A2FD6]" />
+                    <span>QR Code</span>
+                  </div>
+
+                  <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-lg bg-[#080510]/85 px-2 py-1 font-['IBM_Plex_Mono',monospace] text-[10px] font-semibold text-[#E3CCFF] opacity-90 transition group-hover:opacity-100">
+                    <Maximize2 size={11} />
+                    ZOOM
+                  </span>
+                </button>
+
+                <span className="mt-3 font-['IBM_Plex_Mono',monospace] text-xs font-semibold tracking-wider text-[#D9B8FF]">
+                  TAP QR TO SCAN · ₹200
+                </span>
+              </div>
+
+              <div className="space-y-5">
+                <div>
+                  <label className={labelClass}>
+                    UPI Transaction ID / Reference No. (Optional)
+                  </label>
+
+                  <input
+                    type="text"
+                    value={transactionId}
+                    onChange={(e) => setTransactionId(e.target.value)}
+                    placeholder="Enter 12-digit UPI UTR / transaction ID"
+                    className={inputClass}
+                  />
+                </div>
+
+                <div>
+                  <label className={labelClass}>
+                    Payment Proof Screenshot / Receipt
+                    <span className="ml-1 text-[#AF69FF]">*</span>
+                  </label>
+
+                  <label className="group flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#AF69FF]/30 bg-[#080510]/60 p-4 transition-all hover:border-[#AF69FF] hover:bg-[#AF69FF]/5">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#AF69FF]/20 bg-[#AF69FF]/10">
+                      <Upload
+                        size={18}
+                        className="text-[#D9B8FF] transition group-hover:text-white"
+                      />
+                    </div>
+
+                    <div className="min-w-0">
+                      <p className="truncate font-['Space_Grotesk',sans-serif] text-sm text-white">
+                        {paymentProof?.name || "Upload payment proof"}
+                      </p>
+
+                      <p className="mt-1 font-['Space_Grotesk',sans-serif] text-xs text-white/40">
+                        PDF, JPG, PNG or WEBP · Max 4 MB
+                      </p>
+                    </div>
+
+                    <input
+                      type="file"
+                      accept=".pdf,.jpg,.jpeg,.png,.webp"
+                      className="hidden"
+                      required
+                      onChange={handlePaymentProofChange}
+                    />
+                  </label>
+                </div>
+              </div>
             </div>
           </section>
 
@@ -316,8 +658,10 @@ export default function TugOfWarRegistration() {
 
           <div className="p-6 text-center sm:p-9">
             <p className="mb-5 text-xs text-white/40">
-              Please review your details before submitting.
+              Entry Fee: ₹200 · 6 players + 1 substitute. Please review your
+              details and payment proof before submitting.
             </p>
+
             <button
               type="submit"
               disabled={submitting}
@@ -326,6 +670,7 @@ export default function TugOfWarRegistration() {
               {submitting ? "SUBMITTING..." : "SUBMIT REGISTRATION"}
               <ArrowRight size={17} />
             </button>
+
             <p className="mt-4 text-xs text-white/35">
               <span className="text-[#AF69FF]">*</span> Required fields
             </p>
@@ -338,6 +683,50 @@ export default function TugOfWarRegistration() {
           K.C. COLLEGE, MUMBAI
         </p>
       </div>
+
+      {qrModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Enlarged Payment QR Code"
+          onClick={() => setQrModalOpen(false)}
+        >
+          <div
+            className="relative w-full max-w-sm rounded-2xl border border-[#D9B8FF]/30 bg-gradient-to-br from-[#2A1350]/95 to-[#0F0818]/95 p-6 text-center shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setQrModalOpen(false)}
+              aria-label="Close QR code preview"
+              className="absolute right-3.5 top-3.5 flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[#AF69FF]/30 bg-[#080510]/80 text-[#E3CCFF] transition hover:border-[#AF69FF] hover:text-white"
+            >
+              <X size={18} />
+            </button>
+
+            <p className="font-['IBM_Plex_Mono',monospace] text-xs font-semibold tracking-[0.22em] text-[#C9A6FF]">
+              TUG OF WAR
+            </p>
+            <h3 className="mt-1 font-['Orbitron',sans-serif] text-lg font-bold text-white">
+              SCAN TO PAY ₹200
+            </h3>
+
+            <div className="mx-auto mt-5 flex aspect-square w-full max-w-[270px] items-center justify-center overflow-hidden rounded-xl border border-[#D9B8FF]/25 bg-white p-3">
+              <img
+                src={QR_IMAGE_SRC}
+                alt="Tug of War ₹200 Payment QR Code Large View"
+                className="h-full w-full object-contain"
+              />
+            </div>
+
+            <p className="mt-4 text-xs text-[#BCB3CB]">
+              Take a screenshot of your payment confirmation and upload it
+              under <strong>Payment Proof</strong>.
+            </p>
+          </div>
+        </div>
+      )}
     </main>
   );
 }
