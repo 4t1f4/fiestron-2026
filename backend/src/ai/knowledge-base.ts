@@ -9,9 +9,8 @@ Institution: K.C. College, Mumbai
 Organised by: Tech Club, Department of Computer Science, K.C. College
 Description: Fiestron is the annual techno-cultural extravaganza of K.C. College,
 where technology meets imagination and innovation knows no limits.
-Tagline: "The Past Isn't Forgotten, It's Rebooted."
+Theme: Deja Vu — You've Been Here Before
 Event categories: Technical, Non-Technical, Gaming & Sports
-Total events: 17 (9 on Day 1, 8 on Day 2), plus the opening and closing milestones.
 
 ## 2. ABOUT TECH CLUB
 
@@ -62,54 +61,59 @@ Opening: Inauguration
 The loop begins. FIESTRON 2026 opens with its official inauguration, setting the
 stage for two days of technology, games, creativity and performances.
 
-1. Box Cricket
-   Category: Gaming & Sports | Time: 11:00 AM onwards | Venue: Quadrangle
-   A fast-paced, competitive box-cricket showdown. Participants form squads and
-   compete in a match that tests teamwork, strategy and cricketing skills.
-
-2. Rewind the Scene
-   Category: Non-Technical | Time: 11:00 AM - 1:00 PM | Venue: Sports Room
-   Some scenes are worth watching twice. Participants recreate memorable scenes,
-   relive iconic moments and showcase their acting and creative abilities.
-
-3. Chess & Carrom
+1. Chess & Carrom
    Category: Gaming & Sports | Time: 11:00 AM - 3:00 PM | Venue: Sports Room
    Two classic board games that bring together strategy, patience and precision.
    Participants challenge opponents at chess or show their accuracy at carrom.
 
-4. Table Tennis
+2. Table Tennis
    Category: Gaming & Sports | Time: 11:00 AM - 3:00 PM | Venue: Sports Room
    A fast-paced game that tests reflexes, precision and concentration through
    quick rallies, strategic shots and sharp gameplay.
+
+3. Rewind the Scene
+   Category: Non-Technical | Time: 11:00 AM - 1:00 PM | Venue: Sports Room
+   Some scenes are worth watching twice. Participants recreate memorable scenes,
+   relive iconic moments and showcase their acting and creative abilities.
+
+4. Memory Reboot
+   Category: Non-Technical | Time: 11:30 AM - 1:30 PM | Venue: CS Lab (Outer)
+   A challenge that tests memory, observation and concentration. Participants
+   observe, remember and recall information accurately under time pressure.
 
 5. Real Cricket
    Category: Gaming & Sports | Time: 11:30 AM onwards | Venue: Classroom 1 & 2
    Cricket in the digital world. Participants compete in the Real Cricket game,
    showing their virtual cricketing skills and aiming for the highest score.
 
-6. Memory Reboot
-   Category: Non-Technical | Time: 11:30 AM - 1:30 PM | Venue: CS Lab (Outer)
-   A challenge that tests memory, observation and concentration. Participants
-   observe, remember and recall information accurately under time pressure.
+6. AI or Human?
+   Category: Technical | Time: 11:00 AM - 1:00 PM | Venue: CS Lab (Inner)
+   Can you tell who made it? Participants tell machine-generated content from
+   human-created content, testing observation and the ability to spot AI work.
 
-7. Escape the Logic Timeline
+7. Box Cricket
+   Category: Gaming & Sports | Time: 12:00 PM onwards | Venue: Quadrangle
+   A fast-paced, competitive box-cricket showdown. Participants form squads and
+   compete in a match that tests teamwork, strategy and cricketing skills.
+
+8. Escape the Logic Timeline
    Category: Technical | Time: 12:30 PM - 2:30 PM | Venue: CS Lab (Hardware)
    Every lock is a logic puzzle and every second counts. Participants decode
    clues, solve logical challenges and work through sequences to escape the
    timeline.
 
-8. Reality.exe (Treasure Hunt)
+9. Reality.exe (Treasure Hunt)
    Category: Non-Technical | Time: 1:00 PM - 4:00 PM
-   Venue: College and nearby places
+   Venue: College and its nearby places
    A treasure hunt that takes participants beyond the screen. Teams follow clues
    across the college and its surroundings, solving challenges and searching for
    hidden discoveries.
 
-9. Design Disaster
-   Category: Non-Technical | Time: 4:30 PM - 6:30 PM | Venue: CS Lab (Inner)
-   When design goes wrong, creativity has to fix it. Participants receive a
-   chaotic design brief and must turn it into something visually striking within
-   the given time.
+10. Design Disaster
+    Category: Non-Technical | Time: 4:30 PM - 6:30 PM | Venue: CS Lab (Inner)
+    When design goes wrong, creativity has to fix it. Participants receive a
+    chaotic design brief and must turn it into something visually striking within
+    the given time.
 
 Closing: Curtains Down on Day 1
 Day 1 comes to an end. Everyone resets and returns for Day 2 on 16 December.
@@ -120,15 +124,15 @@ Opening: Day 2, The Loop Restarts
 Day 2 brings together hackathons, AI challenges, gaming competitions, creative
 performances and the closing celebrations.
 
-1. LensVerse
-   Category: Technical | Time: 10:00 AM - 1:00 PM | Venue: CS Lab (Outer)
+1. Tug of War
+   Category: Gaming & Sports | Time: 10:00 AM - 1:00 PM | Venue: Quadrangle
+   A high-energy team competition where two teams battle it out by pulling
+   opposite ends of a rope, testing strength, coordination and teamwork.
+
+2. LensVerse
+   Category: Technical | Time: 10:00 AM - 12:00 PM | Venue: CS Lab (Inner)
    See the world through a different lens. A technical challenge that rewards
    sharp vision, creativity and quick problem-solving.
-
-2. AI or Human?
-   Category: Technical | Time: 11:00 AM - 1:00 PM | Venue: CS Lab (Inner)
-   Can you tell who made it? Participants tell machine-generated content from
-   human-created content, testing observation and the ability to spot AI work.
 
 3. Prompt Heist
    Category: Technical | Time: 11:00 AM - 1:00 PM | Venue: CS Lab (Outer)
@@ -136,33 +140,42 @@ performances and the closing celebrations.
    instructions for AI tools to achieve specific outcomes and complete the
    challenge.
 
-4. TechVerse
-   Category: Technical | Time: 11:00 AM - 1:00 PM | Venue: Sports Room
-   A journey through the universe of technology. Participants test their
-   knowledge of digital tools, tech trends, innovations and ideas shaping the
-   modern world.
-
-5. Time Loop Hackathon
-   Category: Technical | Time: 11:00 AM - 1:00 PM | Venue: CS Lab (Outer)
-   Build against a clock that keeps resetting. Participants turn ideas into
-   working solutions using technical knowledge, creativity and problem-solving
-   before time runs out.
-
-6. FIFA
+4. FIFA
    Category: Gaming & Sports | Time: 11:00 AM - 1:00 PM | Venue: CS Lab (Hardware)
    Controllers ready. Participants face their rivals on the virtual football
    pitch, showing gaming skill, strategy and precision.
 
-7. BGMI
+5. BGMI
    Category: Gaming & Sports | Time: 11:30 AM onwards | Venue: Classroom 1 & 2
    Drop in, squad up and survive. Participants battle to outlast opponents, fight
    for the final circle and claim the chicken dinner.
 
-8. Fiestron's Got Latent
-   Category: Non-Technical | Time: 1:30 PM - 3:30 PM | Venue: Sports Room
-   The stage is open. Participants bring their talents, humour and unique
-   performances to the spotlight, a platform for creativity, entertainment and
-   unexpected abilities.
+6. Fashion Show
+   Category: Non-Technical | Time: 11:30 AM - 1:30 PM | Venue: Sports Room
+   A journey through different generations of fashion, bringing iconic styles
+   from the past into the present and future across distinguishable fashion eras.
+
+7. Street Dance
+   Category: Non-Technical | Time: 1:00 PM - 3:00 PM | Venue: Quadrangle
+   High-energy urban and street choreography taking over the quadrangle.
+
+8. TechVerse
+   Category: Technical | Time: 1:30 PM - 3:30 PM | Venue: CS Lab (Inner)
+   A journey through the universe of technology. Participants test their
+   knowledge of digital tools, tech trends, innovations and ideas shaping the
+   modern world.
+
+9. Time Loop Hackathon
+   Category: Technical | Time: 1:30 PM - 3:30 PM | Venue: CS Lab (Outer)
+   Build against a clock that keeps resetting. Participants turn ideas into
+   working solutions using technical knowledge, creativity and problem-solving
+   before time runs out.
+
+10. Fiestron's Got Latent
+    Category: Non-Technical | Time: 2:30 PM - 4:30 PM | Venue: Sports Room
+    The stage is open. Participants bring their talents, humour and unique
+    performances to the spotlight, a platform for creativity, entertainment and
+    unexpected abilities.
 
 Closing: The Loop Closes
 FIESTRON 2026 comes to a close. Two days of technology, creativity, competition
@@ -173,27 +186,26 @@ hope you'll be back again.
 
 ### Events by category
 Technical (6):
-- Day 1: Escape the Logic Timeline
-- Day 2: LensVerse, AI or Human?, Prompt Heist, TechVerse, Time Loop Hackathon
+- Day 1: AI or Human?, Escape the Logic Timeline
+- Day 2: LensVerse, Prompt Heist, TechVerse, Time Loop Hackathon
 
-Non-Technical (5):
+Non-Technical (7):
 - Day 1: Rewind the Scene, Memory Reboot, Reality.exe, Design Disaster
-- Day 2: Fiestron's Got Latent
+- Day 2: Fashion Show, Street Dance, Fiestron's Got Latent
 
-Gaming & Sports (6):
-- Day 1: Box Cricket, Chess & Carrom, Table Tennis, Real Cricket
-- Day 2: FIFA, BGMI
+Gaming & Sports (7):
+- Day 1: Chess & Carrom, Table Tennis, Real Cricket, Box Cricket
+- Day 2: Tug of War, FIFA, BGMI
 
 ### Events by venue
-- Quadrangle: Box Cricket (Day 1)
-- Sports Room: Rewind the Scene, Chess & Carrom, Table Tennis (Day 1);
-  TechVerse, Fiestron's Got Latent (Day 2)
+- Quadrangle: Box Cricket (Day 1); Tug of War, Street Dance (Day 2)
+- Sports Room: Chess & Carrom, Table Tennis, Rewind the Scene (Day 1);
+  Fashion Show, Fiestron's Got Latent (Day 2)
 - Classroom 1 & 2: Real Cricket (Day 1), BGMI (Day 2)
-- CS Lab (Outer): Memory Reboot (Day 1); LensVerse, Prompt Heist,
-  Time Loop Hackathon (Day 2)
+- CS Lab (Outer): Memory Reboot (Day 1); Prompt Heist, Time Loop Hackathon (Day 2)
 - CS Lab (Hardware): Escape the Logic Timeline (Day 1), FIFA (Day 2)
-- CS Lab (Inner): Design Disaster (Day 1), AI or Human? (Day 2)
-- College and nearby places: Reality.exe (Day 1)
+- CS Lab (Inner): AI or Human?, Design Disaster (Day 1); LensVerse, TechVerse (Day 2)
+- College and its nearby places: Reality.exe (Day 1)
 
 ### Notes on timings
 - Several events run at the same time. Participants who want to join more than
@@ -311,8 +323,8 @@ Each department has a Head and a Co-Head.
    Co-Head: Rakhi Behera (inventory, transport, team supply requests).
 
 8. Public Relations: communication and relationships with external stakeholders.
-   Head: Aarya Jaiswal (external communication, media outreach, partners).
-   Co-Head: Isha Tale (announcements, guest communication, public messaging).
+   Head: Isha Tale (announcements, guest communication, public messaging).
+   Co-Head: Aarya Jaiswal (external communication, media outreach, partners).
 
 9. Marketing: awareness, outreach and audience engagement.
    Head: Shriyanshi Yadav (promotional strategy, campaigns, sponsor partnerships).
@@ -325,10 +337,20 @@ Each department has a Head and a Co-Head.
 11. Technical: infrastructure for performances, events and stage operations.
     Head: Shail Ghaywat (audio, lighting, stage systems, live tech operations).
     Co-Head: Aditya Lokhande (equipment testing, troubleshooting, stage-side).
+    Co-Head: Sarvesh Bandi (stage & technical operations support).
 
-12. Website Team: builds and maintains the official Fiestron website.
-    Head: Atifa Sajida (architecture, frontend engineering, deployment).
-    Co-Head: Astha Pandey (UI refinement, interactive features, updates).
+12. Website Team: responsible for building, developing and maintaining the official Fiestron website.
+
+    Head: Atifa Sajida
+    Leads the overall website development, handling frontend and backend development,
+    website architecture, feature integration, database and API connectivity, and
+    deployment. Oversees the technical implementation and ensures the website
+    functions smoothly.
+
+    Co-Head: Astha Pandey
+    Assists with website content, writing and refining event descriptions and other
+    website information, along with contributing to UI improvements, content updates
+    and other supporting tasks.
 
 ## 9B. WEBSITE AND REGISTRATION (WHAT IS CONFIRMED)
 
