@@ -17,6 +17,7 @@ import {
   Handshake,
   Megaphone,
   ShieldCheck,
+  Trophy,
   Cpu,
   Network,
   Plus,
@@ -523,6 +524,28 @@ const departments: Department[] = [
       },
     ],
   },
+  {
+  name: "Sports",
+  icon: Trophy,
+  description:
+    "Coordinating sports activities, equipment, and fair play during events.",
+  people: [
+    {
+      name: "Raj Jadhav",
+      role: "Head",
+      photo: asset("raj-sports-head.jpeg"),
+      description:
+        "Leading sports activities, organizing equipment, and supporting fair play.",
+    },
+    {
+      name: "Shravan Kadam",
+      role: "Co-Head",
+      photo: asset("shravan-sports-cohead.jpeg"),
+      description:
+        "Helping coordinate sports events, prepare equipment, and support participants.",
+    },
+  ],
+},
 
   {
     name: "Technical",
@@ -538,12 +561,17 @@ const departments: Department[] = [
           "Leading audio, lighting, stage systems, and live technical operations.",
       },
       {
-        name: "Aditya Lokhande",
-        role: "Co-Head",
-        photo: asset("aditya-tech.png"),
-        description:
-          "Supporting equipment testing, troubleshooting, and stage-side tech execution.",
-      },
+  name: "Aditya Lokhande",
+  role: "Co-Head",
+  photo: asset("aditya-tech.png"),
+  description: "Coordinating technical operations and keeping event equipment running smoothly.",
+},
+{
+  name: "Sarvesh",
+  role: "Co-Head",
+  photo: asset("sarvesh.png"),
+  description: "Helping the team solve technical issues and deliver seamless event support.",
+},
     ],
   },
 
@@ -871,7 +899,11 @@ function DepartmentCard({
   const Icon = department.icon;
 
   return (
-    <article className="team-department-card team-department-card--lg">
+    <article
+  className={`team-department-card team-department-card--lg ${
+    department.name === "Technical" ? "team-department-card--technical" : ""
+  }`}
+>
       <div className="team-department-heading mb-5">
         <div className="team-department-icon h-11 w-11">
           <Icon aria-hidden="true" />
