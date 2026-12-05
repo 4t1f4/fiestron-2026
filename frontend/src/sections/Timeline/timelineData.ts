@@ -262,8 +262,8 @@ export const timelineEvents: TimelineEvent[] = [
     kind: "event",
     category: "Technical",
     date: "16 DEC",
-    time: "11:00 AM – 1:00 PM",
-    venue: "Sports Room",
+    time: "1:30 PM – 3:30 PM",
+    venue: "CS Lab (Inner)",
     description:
       "A tour through the universe of technology. Test what you know about the tools, trends and ideas shaping the digital world.",
     cardDesign: "default",
@@ -349,7 +349,7 @@ export const timelineEvents: TimelineEvent[] = [
     time: "11:30 AM – 1:30 PM",
     venue: "Sports Room",
     description:
-      "A journey through different generations of fashion, bringing iconic styles from the past into the present and future. Groups of 4–6 participants perform for 5–6 minutes across 4–6 distinct fashion eras with outfits, music, choreography and transitions.",
+      "A runway showcase across generations of style, bringing iconic fashion eras from the past into the present and future through outfits, music and choreography.",
     cardDesign: "default",
     rulesUrl: "/events/fashion-show",
     registerUrl: "/events/fashion-show#register",

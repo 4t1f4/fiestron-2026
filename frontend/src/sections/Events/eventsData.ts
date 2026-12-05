@@ -317,13 +317,39 @@ export const EVENTS: FestEvent[] = [
     ],
   },
 
+  {
+    id: "fashion-show",
+    number: "12",
+    name: "Fashion Show",
+    category: "NON-TECHNICAL",
+    categoryPill: "NON-TECHNICAL EVENT",
+    format: "TEAM · RUNWAY & ERA SHOWCASE",
+    tagline: "Walk through iconic eras—past, present, and future.",
+    description:
+      "A journey through different generations of fashion, bringing iconic styles from the past into the present and future. Each group showcases 4 to 6 distinguishable fashion themes within a 5–6 minute performance through outfits, music, choreography, and transitions.",
+    date: "16 Dec 2026 · Fiestron 2026",
+    time: "11:30 AM – 1:30 PM",
+    duration: "2 Hours",
+    venue: "Sports Room",
+    teamSize: "4–6 Participants",
+    fee: 0,
+    prizePool: "TBD",
+    registerUrl: "/register/fashion-show",
+    rulesUrl: "/events/fashion-show",
+    images: [
+      "/images/events/fashion street/fashion1.jpg",
+      "/images/events/fashion street/fashion2.jpeg",
+      "/images/events/fashion street/fashion3.jpg",
+    ],
+  },
+
   // ==========================================
   // GAMING EVENTS
   // ==========================================
 
   {
     id: "bgmi",
-    number: "12",
+    number: "13",
     name: "BGMI",
     category: "GAMING",
     categoryPill: "GAMING EVENT",
@@ -349,7 +375,7 @@ export const EVENTS: FestEvent[] = [
 
   {
     id: "real-cricket",
-    number: "13",
+    number: "14",
     name: "Real Cricket",
     category: "GAMING",
     categoryPill: "GAMING EVENT",
@@ -375,7 +401,7 @@ export const EVENTS: FestEvent[] = [
 
   {
     id: "fifa",
-    number: "14",
+    number: "15",
     name: "FIFA",
     category: "GAMING",
     categoryPill: "GAMING EVENT",
@@ -405,7 +431,7 @@ export const EVENTS: FestEvent[] = [
 
   {
     id: "box-cricket",
-    number: "15",
+    number: "16",
     name: "Box Cricket",
     category: "SPORTS",
     categoryPill: "SPORTS EVENT",
@@ -431,7 +457,7 @@ export const EVENTS: FestEvent[] = [
 
   {
     id: "chess",
-    number: "16",
+    number: "17",
     name: "Chess",
     category: "SPORTS",
     categoryPill: "SPORTS EVENT",
@@ -457,7 +483,7 @@ export const EVENTS: FestEvent[] = [
 
   {
     id: "carrom",
-    number: "17",
+    number: "18",
     name: "Carrom",
     category: "SPORTS",
     categoryPill: "SPORTS EVENT",
@@ -483,7 +509,7 @@ export const EVENTS: FestEvent[] = [
 
   {
     id: "table-tennis",
-    number: "18",
+    number: "19",
     name: "Table Tennis",
     category: "SPORTS",
     categoryPill: "SPORTS EVENT",
@@ -508,7 +534,7 @@ export const EVENTS: FestEvent[] = [
   },
   {
     id: "tug-of-war",
-    number: "19",
+    number: "20",
     name: "Tug of War",
     category: "SPORTS",
     categoryPill: "SPORTS EVENT",
