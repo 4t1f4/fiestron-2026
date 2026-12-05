@@ -1165,3 +1165,15 @@
     animation: none;
   }
 }
+.team-department-card--technical .team-department-people {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (min-width: 1024px) {
+  .team-departments > .grid > .team-department-card--technical {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 1000px;
+    justify-self: center;
+  }
+}
+
