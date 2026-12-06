@@ -11,53 +11,45 @@ import {
   ArrowRight,
   Upload,
   CheckCircle2,
+  Plus,
+  Trash2,
+  Users,
 } from "lucide-react";
 
 type RegistrationMode = "solo" | "crew";
 
-type CrewMember = {
-  name: string;
-  email: string;
-  college: string;
-};
-
-type RegistrationData = {
-  mode: RegistrationMode;
-  crewName: string;
-  crewSize: number;
+type MemberData = {
   name: string;
   email: string;
   contingentCollegeName: string;
   prncName: string;
   mobileNumber: string;
-  trackInfo: string;
-  extraMembers: CrewMember[];
   collegeId: File | null;
   govtId: File | null;
 };
 
 type FileField = "collegeId" | "govtId";
 
-const createEmptyMember = (): CrewMember => ({
-  name: "",
-  email: "",
-  college: "",
-});
+const ENTRY_FEE = "Free (No Fee)";
+const MIN_CREW_SIZE = 2;
+const MAX_CREW_SIZE = 6;
 
-const initialData: RegistrationData = {
-  mode: "solo",
-  crewName: "",
-  crewSize: 2,
-  name: "",
-  email: "",
-  contingentCollegeName: "",
-  prncName: "",
-  mobileNumber: "",
-  trackInfo: "",
-  extraMembers: [createEmptyMember()],
-  collegeId: null,
-  govtId: null,
-};
+function createEmptyMember(): MemberData {
+  return {
+    name: "",
+    email: "",
+    contingentCollegeName: "",
+    prncName: "",
+    mobileNumber: "",
+    collegeId: null,
+    govtId: null,
+  };
+}
+
+function createInitialMembers(mode: RegistrationMode): MemberData[] {
+  const count = mode === "solo" ? 1 : MIN_CREW_SIZE;
+  return Array.from({ length: count }, () => createEmptyMember());
+}
 
 const inputClass =
   "w-full rounded-xl border border-[#AF69FF]/25 bg-[#080510]/70 px-4 py-3 font-['Space_Grotesk',sans-serif] text-sm text-white outline-none transition-all placeholder:text-[#8A819B] focus:border-[#AF69FF] focus:ring-2 focus:ring-[#AF69FF]/15";
@@ -96,82 +88,107 @@ function convertFileToBase64(file: File | null) {
 }
 
 export default function LoopTheBeatRegistration() {
-  const [formData, setFormData] =
-    useState<RegistrationData>(initialData);
+  const [mode, setMode] = useState<RegistrationMode>("solo");
+  const [crewName, setCrewName] = useState("");
+  const [trackInfo, setTrackInfo] = useState("");
+  const [members, setMembers] = useState<MemberData[]>(() =>
+    createInitialMembers("solo")
+  );
 
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [passId, setPassId] = useState<string | null>(null);
 
-  function handleChange(
-    e: ChangeEvent<
-      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >
-  ) {
-    const { name, value } = e.target;
+  function handleModeChange(nextMode: RegistrationMode) {
+    setMode(nextMode);
+    if (nextMode === "solo") {
+      setCrewName("");
+      setMembers([createEmptyMember()]);
+    } else {
+      setMembers((prev) =>
+        prev.length >= MIN_CREW_SIZE
+          ? prev.slice(0, MAX_CREW_SIZE)
+          : Array.from({ length: MIN_CREW_SIZE }, () => createEmptyMember())
+      );
+    }
+  }
 
-    if (name === "mobileNumber") {
-      const digitsOnly = value.replace(/\D/g, "").slice(0, 10);
-      setFormData((prev) => ({
-        ...prev,
-        mobileNumber: digitsOnly,
-      }));
+  function setCrewSize(nextSize: number) {
+    const clamped = Math.min(MAX_CREW_SIZE, Math.max(MIN_CREW_SIZE, nextSize));
+
+    setMembers((prev) => {
+      if (clamped === prev.length) return prev;
+      if (clamped > prev.length) {
+        const extra = Array.from(
+          { length: clamped - prev.length },
+          () => createEmptyMember()
+        );
+        return [...prev, ...extra];
+      }
+      return prev.slice(0, clamped);
+    });
+  }
+
+  function handleCrewSizeChange(e: ChangeEvent<HTMLInputElement>) {
+    const rawValue = e.target.value;
+    if (rawValue === "") return;
+
+    const parsed = parseInt(rawValue, 10);
+    if (Number.isNaN(parsed)) return;
+
+    if (parsed < MIN_CREW_SIZE) {
+      alert(
+        `Loop the Beat crew requires at least ${MIN_CREW_SIZE} participants.`
+      );
+      setCrewSize(MIN_CREW_SIZE);
       return;
     }
 
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    if (parsed > MAX_CREW_SIZE) {
+      alert(
+        `Loop the Beat crew allows a maximum of ${MAX_CREW_SIZE} participants.`
+      );
+      setCrewSize(MAX_CREW_SIZE);
+      return;
+    }
+
+    setCrewSize(parsed);
   }
 
-  function handleModeChange(mode: RegistrationMode) {
-    setFormData((prev) => ({
-      ...prev,
-      mode,
-    }));
+  function handleAddMember() {
+    if (members.length >= MAX_CREW_SIZE) {
+      alert(
+        `Maximum ${MAX_CREW_SIZE} participants are allowed in a crew for Loop the Beat.`
+      );
+      return;
+    }
+    setMembers((prev) => [...prev, createEmptyMember()]);
   }
 
-  function handleCrewSizeChange(nextSize: number) {
-    const neededExtras = Math.max(0, nextSize - 1);
-
-    setFormData((prev) => {
-      const current = prev.extraMembers;
-      const updated =
-        current.length === neededExtras
-          ? current
-          : current.length < neededExtras
-            ? [
-                ...current,
-                ...Array.from(
-                  { length: neededExtras - current.length },
-                  createEmptyMember
-                ),
-              ]
-            : current.slice(0, neededExtras);
-
-      return {
-        ...prev,
-        crewSize: nextSize,
-        extraMembers: updated,
-      };
-    });
+  function handleRemoveMember(index: number) {
+    if (members.length <= MIN_CREW_SIZE) {
+      alert(
+        `Minimum ${MIN_CREW_SIZE} participants are required in a crew for Loop the Beat.`
+      );
+      return;
+    }
+    setMembers((prev) => prev.filter((_, i) => i !== index));
   }
 
   function handleMemberChange(
     index: number,
-    field: keyof CrewMember,
-    value: string
+    e: ChangeEvent<HTMLInputElement>
   ) {
-    setFormData((prev) => ({
-      ...prev,
-      extraMembers: prev.extraMembers.map((member, idx) =>
-        idx === index ? { ...member, [field]: value } : member
-      ),
-    }));
+    const { name, value } = e.target;
+
+    setMembers((prev) =>
+      prev.map((member, i) =>
+        i === index ? { ...member, [name]: value } : member
+      )
+    );
   }
 
   function handleFileChange(
+    index: number,
     e: ChangeEvent<HTMLInputElement>,
     field: FileField
   ) {
@@ -206,18 +223,22 @@ export default function LoopTheBeatRegistration() {
       return;
     }
 
-    setFormData((prev) => ({
-      ...prev,
-      [field]: file,
-    }));
+    setMembers((prev) =>
+      prev.map((member, i) =>
+        i === index ? { ...member, [field]: file } : member
+      )
+    );
   }
 
   function renderFileUpload(
+    index: number,
     label: string,
     field: FileField,
     accept: string,
     helperText: string
   ) {
+    const selectedFile = members[index][field];
+
     return (
       <div>
         <label className={labelClass}>
@@ -235,7 +256,7 @@ export default function LoopTheBeatRegistration() {
 
           <div className="min-w-0">
             <p className="truncate font-['Space_Grotesk',sans-serif] text-sm text-white">
-              {formData[field]?.name || "Choose a file"}
+              {selectedFile?.name || "Choose a file"}
             </p>
 
             <p className="mt-1 font-['Space_Grotesk',sans-serif] text-xs text-white/40">
@@ -248,28 +269,24 @@ export default function LoopTheBeatRegistration() {
             accept={accept}
             className="hidden"
             required
-            onChange={(e) => handleFileChange(e, field)}
+            onChange={(e) => handleFileChange(index, e, field)}
           />
         </label>
       </div>
     );
   }
 
-  function renderTextField({
+  function renderMemberTextField({
+    index,
     label,
     name,
     type = "text",
     placeholder,
     required = true,
   }: {
+    index: number;
     label: string;
-    name:
-      | "name"
-      | "email"
-      | "contingentCollegeName"
-      | "prncName"
-      | "crewName"
-      | "trackInfo";
+    name: keyof Omit<MemberData, "collegeId" | "govtId">;
     type?: string;
     placeholder?: string;
     required?: boolean;
@@ -278,7 +295,6 @@ export default function LoopTheBeatRegistration() {
       <div>
         <label className={labelClass}>
           {label}
-
           {required && (
             <span className="ml-1 text-[#AF69FF]">*</span>
           )}
@@ -287,8 +303,8 @@ export default function LoopTheBeatRegistration() {
         <input
           type={type}
           name={name}
-          value={formData[name]}
-          onChange={handleChange}
+          value={members[index][name]}
+          onChange={(e) => handleMemberChange(index, e)}
           placeholder={placeholder || `Enter ${label.toLowerCase()}`}
           className={inputClass}
           required={required}
@@ -300,20 +316,14 @@ export default function LoopTheBeatRegistration() {
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
-    if (!/^[6-9]\d{9}$/.test(formData.mobileNumber)) {
+    if (
+      mode === "crew" &&
+      (members.length < MIN_CREW_SIZE || members.length > MAX_CREW_SIZE)
+    ) {
       alert(
-        "Please enter a valid 10-digit Indian contact number starting with 6–9."
+        `Loop the Beat crew requires ${MIN_CREW_SIZE} to ${MAX_CREW_SIZE} participants.`
       );
       return;
-    }
-
-    if (formData.mode === "crew") {
-      for (let i = 0; i < formData.extraMembers.length; i++) {
-        if (!formData.extraMembers[i].name.trim()) {
-          alert(`Please enter Member ${i + 2}'s name.`);
-          return;
-        }
-      }
     }
 
     const API_URL =
@@ -327,27 +337,50 @@ export default function LoopTheBeatRegistration() {
     try {
       setSubmitting(true);
 
-      const generatedPassId = `FST26-LTB-${Math.floor(
-        1000 + Math.random() * 9000
-      )}`;
+      const serializedMembers = await Promise.all(
+        members.map(async (member) => ({
+          name: member.name.trim(),
+          email: member.email.trim(),
+          contingentCollegeName: member.contingentCollegeName.trim(),
+          prncName: member.prncName.trim(),
+          mobileNumber: member.mobileNumber.trim(),
+          collegeId: await convertFileToBase64(member.collegeId),
+          govtId: await convertFileToBase64(member.govtId),
+        }))
+      );
+
+      const lead = serializedMembers[0] || {
+        name: "",
+        email: "",
+        contingentCollegeName: "",
+        prncName: "",
+        mobileNumber: "",
+        collegeId: null,
+        govtId: null,
+      };
+
+      const participationType =
+        mode === "solo"
+          ? "1 Participant (Solo)"
+          : `Crew (${serializedMembers.length} Members · 2–6 per crew)`;
 
       const payload = {
         eventName: "Loop the Beat",
-        passId: generatedPassId,
-        mode: formData.mode,
-        crewName:
-          formData.mode === "crew" ? formData.crewName.trim() : "",
-        crewSize: formData.mode === "crew" ? formData.crewSize : 1,
-        fullName: formData.name.trim(),
-        phone: formData.mobileNumber,
-        email: formData.email.trim(),
-        college: formData.contingentCollegeName.trim(),
-        prncName: formData.prncName.trim(),
-        trackInfo: formData.trackInfo.trim(),
-        extraMembers:
-          formData.mode === "crew" ? formData.extraMembers : [],
-        collegeId: await convertFileToBase64(formData.collegeId),
-        govtId: await convertFileToBase64(formData.govtId),
+        participationMode: mode === "solo" ? "Solo" : "Crew",
+        participationType,
+        entryFee: ENTRY_FEE,
+        mode,
+        crewName: mode === "crew" ? crewName.trim() : "",
+        crewSize: mode === "crew" ? serializedMembers.length : 1,
+        trackInfo: trackInfo.trim(),
+        name: lead.name,
+        email: lead.email,
+        contingentCollegeName: lead.contingentCollegeName,
+        prncName: lead.prncName,
+        mobileNumber: lead.mobileNumber,
+        collegeId: lead.collegeId,
+        govtId: lead.govtId,
+        members: serializedMembers,
       };
 
       await fetch(API_URL, {
@@ -359,9 +392,11 @@ export default function LoopTheBeatRegistration() {
         body: JSON.stringify(payload),
       });
 
-      setPassId(generatedPassId);
       setSubmitted(true);
-      setFormData(initialData);
+      setMode("solo");
+      setCrewName("");
+      setTrackInfo("");
+      setMembers(createInitialMembers("solo"));
     } catch (error) {
       console.error("Registration error:", error);
       alert("Unable to submit your registration. Please try again.");
@@ -377,7 +412,10 @@ export default function LoopTheBeatRegistration() {
 
         <div className="relative z-10 w-full max-w-md rounded-2xl border border-[#D9B8FF]/20 bg-gradient-to-br from-[#2A1350]/80 to-[#0F0818]/90 p-8 text-center shadow-2xl backdrop-blur-2xl sm:p-12">
           <div className="mx-auto mb-7 flex h-20 w-20 items-center justify-center rounded-full border border-[#AF69FF]/30 bg-[#AF69FF]/10">
-            <CheckCircle2 size={38} className="text-[#D9B8FF]" />
+            <CheckCircle2
+              size={38}
+              className="text-[#D9B8FF]"
+            />
           </div>
 
           <p className="mb-3 font-['IBM_Plex_Mono',monospace] text-xs font-semibold tracking-[0.28em] text-[#C9A6FF]">
@@ -392,17 +430,6 @@ export default function LoopTheBeatRegistration() {
             Your Loop the Beat registration has been submitted. Thank
             you for registering for FIESTRON 2026!
           </p>
-
-          {passId && (
-            <div className="mx-auto mt-5 inline-block rounded-xl border border-[#AF69FF]/35 bg-[#080510]/80 px-5 py-2.5">
-              <span className="block font-['IBM_Plex_Mono',monospace] text-[10px] tracking-[0.2em] text-[#9E97B0]">
-                PASS ID
-              </span>
-              <span className="font-['Orbitron',sans-serif] text-sm font-bold tracking-wider text-[#D9B8FF]">
-                {passId}
-              </span>
-            </div>
-          )}
 
           <Link
             to="/home"
@@ -461,20 +488,19 @@ export default function LoopTheBeatRegistration() {
         >
           <section className="p-6 sm:p-9">
             <h2 className="mb-1.5 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
-              Participation &amp; Contact Information
+              Participation Details
             </h2>
 
             <p className="mb-6 text-xs text-[#BCB3CB]">
-              Solo or 2–6 members · No entry fee required.
+              Solo or 2–6 members per crew · No entry fee required.
             </p>
 
-            {/* Solo / Crew Switcher */}
             <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <button
                 type="button"
                 onClick={() => handleModeChange("solo")}
                 className={`rounded-xl border px-4 py-3 text-left transition-all ${
-                  formData.mode === "solo"
+                  mode === "solo"
                     ? "border-[#AF69FF] bg-[#AF69FF]/15 shadow-[0_0_20px_rgba(175,105,255,0.2)]"
                     : "border-[#AF69FF]/25 bg-[#080510]/60 hover:border-[#AF69FF]/50"
                 }`}
@@ -491,7 +517,7 @@ export default function LoopTheBeatRegistration() {
                 type="button"
                 onClick={() => handleModeChange("crew")}
                 className={`rounded-xl border px-4 py-3 text-left transition-all ${
-                  formData.mode === "crew"
+                  mode === "crew"
                     ? "border-[#AF69FF] bg-[#AF69FF]/15 shadow-[0_0_20px_rgba(175,105,255,0.2)]"
                     : "border-[#AF69FF]/25 bg-[#080510]/60 hover:border-[#AF69FF]/50"
                 }`}
@@ -505,199 +531,208 @@ export default function LoopTheBeatRegistration() {
               </button>
             </div>
 
-            {formData.mode === "crew" && (
-              <div className="mb-6 grid grid-cols-1 gap-5 rounded-xl border border-[#AF69FF]/20 bg-[#080510]/45 p-4 sm:grid-cols-2">
-                {renderTextField({
-                  label: "Crew Name",
-                  name: "crewName",
-                  placeholder: "Enter crew name",
-                  required: true,
-                })}
-
+            {mode === "crew" && (
+              <div className="mb-6 grid gap-5 sm:grid-cols-2">
                 <div>
                   <label className={labelClass}>
-                    Crew Size (2–6)
+                    Crew Name
                     <span className="ml-1 text-[#AF69FF]">*</span>
                   </label>
-                  <select
-                    name="crewSize"
-                    value={formData.crewSize}
-                    onChange={(e) =>
-                      handleCrewSizeChange(Number(e.target.value))
-                    }
-                    className={inputClass}
-                  >
-                    {[2, 3, 4, 5, 6].map((size) => (
-                      <option key={size} value={size}>
-                        {size} Members
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-            )}
 
-            <div className="space-y-5">
-              {renderTextField({
-                label:
-                  formData.mode === "solo"
-                    ? "Name"
-                    : "Crew Lead Name",
-                name: "name",
-              })}
-
-              {renderTextField({
-                label: "Email ID",
-                name: "email",
-                type: "email",
-                placeholder: "Enter email ID",
-              })}
-
-              <div>
-                <label className={labelClass}>
-                  Contact Number
-                  <span className="ml-1 text-[#AF69FF]">*</span>
-                </label>
-
-                <div className="flex overflow-hidden rounded-xl border border-[#AF69FF]/25 bg-[#080510]/70 transition-all focus-within:border-[#AF69FF] focus-within:ring-2 focus-within:ring-[#AF69FF]/15">
-                  <span className="inline-flex items-center border-r border-[#AF69FF]/20 bg-[#180D2B]/80 px-3.5 font-['IBM_Plex_Mono',monospace] text-sm text-[#D9B8FF]">
-                    +91
-                  </span>
                   <input
-                    type="tel"
-                    name="mobileNumber"
-                    inputMode="numeric"
-                    pattern="[6-9][0-9]{9}"
-                    maxLength={10}
-                    value={formData.mobileNumber}
-                    onChange={handleChange}
-                    placeholder="9876543210"
-                    className="w-full bg-transparent px-4 py-3 font-['IBM_Plex_Mono',monospace] text-sm text-white outline-none placeholder:font-['Space_Grotesk',sans-serif] placeholder:text-[#8A819B]"
+                    type="text"
+                    value={crewName}
+                    onChange={(e) => setCrewName(e.target.value)}
+                    placeholder="Enter crew name"
+                    className={inputClass}
                     required
                   />
                 </div>
-              </div>
 
-              {renderTextField({
-                label: "Contingent College Name (CC)",
-                name: "contingentCollegeName",
-                placeholder: "Enter contingent college name",
-                required: false,
-              })}
+                <div>
+                  <label className={labelClass}>
+                    Number of Crew Members (2–6)
+                    <span className="ml-1 text-[#AF69FF]">*</span>
+                  </label>
 
-              {renderTextField({
-                label: "Prnc Name (Optional)",
-                name: "prncName",
-                placeholder: "Enter prnc name",
-                required: false,
-              })}
+                  <div className="flex items-center gap-2.5">
+                    <input
+                      type="number"
+                      min={MIN_CREW_SIZE}
+                      max={MAX_CREW_SIZE}
+                      value={members.length}
+                      onChange={handleCrewSizeChange}
+                      className={inputClass}
+                      required
+                    />
 
-              {renderTextField({
-                label: "Dance Style / Track Note (Optional)",
-                name: "trackInfo",
-                placeholder: "e.g., Hip-Hop, Freestyle, Crew Mix",
-                required: false,
-              })}
-            </div>
-
-            {formData.mode === "crew" && (
-              <div className="mt-7 space-y-4 border-t border-[#D9B8FF]/15 pt-6">
-                <h3 className="font-['Orbitron',sans-serif] text-sm font-bold text-white">
-                  Additional Crew Members ({formData.extraMembers.length})
-                </h3>
-
-                {formData.extraMembers.map((member, idx) => (
-                  <div
-                    key={idx}
-                    className="grid grid-cols-1 gap-4 rounded-xl border border-[#AF69FF]/20 bg-[#080510]/50 p-4 sm:grid-cols-3"
-                  >
-                    <div>
-                      <label className={labelClass}>
-                        Member {idx + 2} Name
-                        <span className="ml-1 text-[#AF69FF]">*</span>
-                      </label>
-                      <input
-                        type="text"
-                        value={member.name}
-                        onChange={(e) =>
-                          handleMemberChange(idx, "name", e.target.value)
-                        }
-                        placeholder="Enter member name"
-                        className={inputClass}
-                        required
-                      />
-                    </div>
-
-                    <div>
-                      <label className={labelClass}>
-                        Member {idx + 2} Email
-                      </label>
-                      <input
-                        type="email"
-                        value={member.email}
-                        onChange={(e) =>
-                          handleMemberChange(idx, "email", e.target.value)
-                        }
-                        placeholder="Optional"
-                        className={inputClass}
-                      />
-                    </div>
-
-                    <div>
-                      <label className={labelClass}>
-                        Member {idx + 2} College
-                      </label>
-                      <input
-                        type="text"
-                        value={member.college}
-                        onChange={(e) =>
-                          handleMemberChange(idx, "college", e.target.value)
-                        }
-                        placeholder="Optional"
-                        className={inputClass}
-                      />
-                    </div>
+                    <button
+                      type="button"
+                      onClick={handleAddMember}
+                      disabled={members.length >= MAX_CREW_SIZE}
+                      title="Add another crew member (max 6)"
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#AF69FF]/40 bg-[#AF69FF]/15 px-4 py-3 font-['IBM_Plex_Mono',monospace] text-xs font-semibold text-[#E3CCFF] transition hover:border-[#AF69FF] hover:bg-[#AF69FF]/25 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                      <Plus size={16} />
+                      <span>ADD</span>
+                    </button>
                   </div>
-                ))}
+                </div>
               </div>
             )}
-          </section>
 
-          <div className="mx-6 border-t border-[#D9B8FF]/15 sm:mx-9" />
+            <div>
+              <label className={labelClass}>
+                Dance Style / Track Note (Optional)
+              </label>
 
-          <section className="p-6 sm:p-9">
-            <h2 className="mb-2 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
-              Document Uploads
-            </h2>
-
-            <p className="mb-6 text-sm leading-7 text-[#BCB3CB]">
-              Upload your College ID Card and any valid Government ID. Both
-              documents are mandatory.
-            </p>
-
-            <div className="grid gap-5 sm:grid-cols-2">
-              {renderFileUpload(
-                "College ID Card",
-                "collegeId",
-                ".jpg,.jpeg,.png,.webp",
-                "JPG, PNG or WEBP"
-              )}
-
-              {renderFileUpload(
-                "Any Government ID",
-                "govtId",
-                ".pdf,.jpg,.jpeg,.png,.webp",
-                "PDF, JPG, PNG or WEBP"
-              )}
+              <input
+                type="text"
+                value={trackInfo}
+                onChange={(e) => setTrackInfo(e.target.value)}
+                placeholder="e.g., Hip-Hop, Freestyle, Crew Mix"
+                className={inputClass}
+              />
             </div>
           </section>
 
-          <div className="border-t border-[#D9B8FF]/15" />
+          {members.map((_, index) => (
+            <div key={index}>
+              <div className="mx-6 border-t border-[#D9B8FF]/15 sm:mx-9" />
+
+              <section className="p-6 sm:p-9">
+                <div className="mb-6 flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#AF69FF]/30 bg-[#AF69FF]/15 text-[#D9B8FF]">
+                      <Users size={15} />
+                    </span>
+
+                    <div>
+                      <h2 className="font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
+                        {mode === "solo"
+                          ? "Participant Information"
+                          : `Participant ${index + 1} Information`}
+                      </h2>
+                      <p className="text-xs text-[#BCB3CB]">
+                        {mode === "solo"
+                          ? "1 participant only · All uploaded documents are mandatory."
+                          : index === 0
+                            ? "Crew Lead / Member 1 · All uploaded documents are mandatory."
+                            : `Crew Member ${index + 1} · All uploaded documents are mandatory.`}
+                      </p>
+                    </div>
+                  </div>
+
+                  {mode === "crew" && members.length > MIN_CREW_SIZE && (
+                    <button
+                      type="button"
+                      onClick={() => handleRemoveMember(index)}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-red-400/25 bg-red-500/10 px-3 py-1.5 font-['IBM_Plex_Mono',monospace] text-xs text-red-300 transition hover:border-red-400/50 hover:bg-red-500/20"
+                    >
+                      <Trash2 size={14} />
+                      <span>Remove</span>
+                    </button>
+                  )}
+                </div>
+
+                <div className="space-y-5">
+                  {renderMemberTextField({
+                    index,
+                    label: "Name",
+                    name: "name",
+                  })}
+
+                  {renderMemberTextField({
+                    index,
+                    label: "Email ID",
+                    name: "email",
+                    type: "email",
+                    placeholder: "Enter email ID",
+                  })}
+
+                  {renderMemberTextField({
+                    index,
+                    label: "Contingent College Name (CC)",
+                    name: "contingentCollegeName",
+                    placeholder: "Enter contingent college name",
+                    required: false,
+                  })}
+
+                  {renderMemberTextField({
+                    index,
+                    label: "Prnc Name (Optional)",
+                    name: "prncName",
+                    placeholder: "Enter prnc name",
+                    required: false,
+                  })}
+
+                  {renderMemberTextField({
+                    index,
+                    label: "Mobile Number",
+                    name: "mobileNumber",
+                    type: "tel",
+                    placeholder: "Enter mobile number",
+                  })}
+                </div>
+
+                <div className="mt-7">
+                  <h3 className="mb-4 font-['Orbitron',sans-serif] text-xs font-semibold tracking-wider text-[#D9B8FF]">
+                    {mode === "solo"
+                      ? "DOCUMENT UPLOADS"
+                      : `PARTICIPANT ${index + 1} DOCUMENT UPLOADS`}
+                  </h3>
+
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    {renderFileUpload(
+                      index,
+                      "College ID Card",
+                      "collegeId",
+                      ".jpg,.jpeg,.png,.webp",
+                      "JPG, PNG or WEBP"
+                    )}
+
+                    {renderFileUpload(
+                      index,
+                      "Any Government ID",
+                      "govtId",
+                      ".pdf,.jpg,.jpeg,.png,.webp",
+                      "PDF, JPG, PNG or WEBP"
+                    )}
+                  </div>
+                </div>
+              </section>
+            </div>
+          ))}
+
+          {mode === "crew" && (
+            <>
+              <div className="mx-6 border-t border-[#D9B8FF]/15 sm:mx-9" />
+
+              <div className="px-6 pt-6 sm:px-9">
+                <button
+                  type="button"
+                  onClick={handleAddMember}
+                  disabled={members.length >= MAX_CREW_SIZE}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[#AF69FF]/45 bg-[#AF69FF]/10 py-3.5 font-['Orbitron',sans-serif] text-xs font-bold tracking-wider text-[#E3CCFF] transition hover:border-[#AF69FF] hover:bg-[#AF69FF]/20 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <Plus size={17} />
+                  <span>
+                    ADD ANOTHER PARTICIPANT ({members.length} / {MAX_CREW_SIZE})
+                  </span>
+                </button>
+              </div>
+            </>
+          )}
+
+          <div className="mt-6 border-t border-[#D9B8FF]/15" />
 
           <div className="p-6 text-center sm:p-9">
             <p className="mb-5 text-xs text-white/40">
-              Free entry · Solo or 2–6 members. Please review your details
-              before submitting.
+              Free entry ·{" "}
+              {mode === "solo"
+                ? "1 participant (solo)"
+                : `${members.length} participants in crew (2–6 allowed)`}
+              . Please review all details before submitting.
             </p>
 
             <button
