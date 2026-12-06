@@ -23,9 +23,9 @@ export const REGISTRATION_URL = "#register";
 export const RULES_URL = "#rules";
 
 export const EVENTS: FestEvent[] = [
-  // ==========================================
+  
   // TECHNICAL EVENTS
-  // ==========================================
+  
 
   {
     id: "escape-the-logic-timeline",
@@ -183,9 +183,9 @@ export const EVENTS: FestEvent[] = [
     ],
   },
 
-  // ==========================================
+  
   // NON-TECHNICAL EVENTS
-  // ==========================================
+  
 
   {
     id: "memory-reboot",
@@ -318,8 +318,34 @@ export const EVENTS: FestEvent[] = [
   },
 
   {
-    id: "fashion-show",
+    id: "loop-the-beat",
     number: "12",
+    name: "Loop the Beat",
+    category: "NON-TECHNICAL",
+    categoryPill: "NON-TECHNICAL EVENT",
+    format: "SOLO OR CREW · STREET DANCE",
+    tagline: "Feel the beat, own the floor.",
+    description:
+      "Feel the beat, own the floor! Whether solo or with your crew, showcase your moves, unleash your energy and dance your way to victory. One stage, endless moves!",
+    date: "Fiestron 2026",
+    time: "TBD",
+    duration: "60–90s (Solo) · 2–3m (Crew)",
+    venue: "Quadrangle",
+    teamSize: "Solo or 2–6 Members",
+    fee: 0,
+    prizePool: "TBD",
+    registerUrl: REGISTRATION_URL,
+    rulesUrl: RULES_URL,
+    images: [
+      "/images/events/Loop the Beat/loop the beat1.jpg",
+      "/images/events/Loop the Beat/loop the beat2.jpg",
+      "/images/events/Loop the Beat/loop the beat3.jpeg",
+    ],
+  },
+
+  {
+    id: "fashion-show",
+    number: "13",
     name: "Fashion Show",
     category: "NON-TECHNICAL",
     categoryPill: "NON-TECHNICAL EVENT",
@@ -343,13 +369,13 @@ export const EVENTS: FestEvent[] = [
     ],
   },
 
-  // ==========================================
+  
   // GAMING EVENTS
-  // ==========================================
+  
 
   {
     id: "bgmi",
-    number: "13",
+    number: "14",
     name: "BGMI",
     category: "GAMING",
     categoryPill: "GAMING EVENT",
@@ -375,7 +401,7 @@ export const EVENTS: FestEvent[] = [
 
   {
     id: "real-cricket",
-    number: "14",
+    number: "15",
     name: "Real Cricket",
     category: "GAMING",
     categoryPill: "GAMING EVENT",
@@ -401,7 +427,7 @@ export const EVENTS: FestEvent[] = [
 
   {
     id: "fifa",
-    number: "15",
+    number: "16",
     name: "FIFA",
     category: "GAMING",
     categoryPill: "GAMING EVENT",
@@ -425,13 +451,13 @@ export const EVENTS: FestEvent[] = [
     ],
   },
 
-  // ==========================================
+  
   // SPORTS EVENTS
-  // ==========================================
+  
 
   {
     id: "box-cricket",
-    number: "16",
+    number: "17",
     name: "Box Cricket",
     category: "SPORTS",
     categoryPill: "SPORTS EVENT",
@@ -457,7 +483,7 @@ export const EVENTS: FestEvent[] = [
 
   {
     id: "chess",
-    number: "17",
+    number: "18",
     name: "Chess",
     category: "SPORTS",
     categoryPill: "SPORTS EVENT",
@@ -483,7 +509,7 @@ export const EVENTS: FestEvent[] = [
 
   {
     id: "carrom",
-    number: "18",
+    number: "19",
     name: "Carrom",
     category: "SPORTS",
     categoryPill: "SPORTS EVENT",
@@ -509,7 +535,7 @@ export const EVENTS: FestEvent[] = [
 
   {
     id: "table-tennis",
-    number: "19",
+    number: "20",
     name: "Table Tennis",
     category: "SPORTS",
     categoryPill: "SPORTS EVENT",
@@ -534,7 +560,7 @@ export const EVENTS: FestEvent[] = [
   },
   {
     id: "tug-of-war",
-    number: "20",
+    number: "21",
     name: "Tug of War",
     category: "SPORTS",
     categoryPill: "SPORTS EVENT",

@@ -71,9 +71,10 @@ const eventFeePlaceholders: Record<string, string> = {
   "Memory Reboot": "FREE",
   "Design Disaster": "FREE",
   "Rewind the Scene": "FREE",
+  "Loop the Beat": "FREE",
   "Fiestron’s Got Latent": "₹50",
   "Reality.exe": "₹50",
-  "Fashion Show":"FREE",
+  "Fashion Show": "FREE",
 
   //gaming and sports events
   "BGMI": "FREE",
@@ -83,7 +84,6 @@ const eventFeePlaceholders: Record<string, string> = {
   "Carrom": "₹50",
   "Table Tennis": "₹50",
   "Tug of War": "₹200",
-
 };
 
 const DEFAULT_FEE_PLACEHOLDER = "FEE TBA";
@@ -168,7 +168,8 @@ function getEventIcon(
   if (
     name.includes("dj") ||
     name.includes("music") ||
-    name.includes("night")
+    name.includes("night") ||
+    name.includes("loop the beat")
   )
     return Music;
 
@@ -387,7 +388,6 @@ export default function RegistrationModal({
       return;
     }
 
-
     if (normalizedName.includes("tug of war")) {
       onClose();
       navigate("/register/tug-of-war");
@@ -447,6 +447,12 @@ export default function RegistrationModal({
     if (normalizedName.includes("rewind the scene")) {
       onClose();
       navigate("/register/rewind-the-scene");
+      return;
+    }
+
+    if (normalizedName.includes("loop the beat")) {
+      onClose();
+      navigate("/register/loop-the-beat");
       return;
     }
 
