@@ -60,13 +60,30 @@ interface EventCategoryGroup {
 
 // Placeholder fee labels per event name
 const eventFeePlaceholders: Record<string, string> = {
+  //technical events
+  "Escape the Logic Timeline": "FREE",
+  "LensVerse": "FREE",
+  "Ai or Human ?": "FREE",
+  "Prompt Heist": "FREE",
+  "Time Loop Hackathon": "₹100",
+
+  //non technical events
   "Memory Reboot": "FREE",
   "Design Disaster": "FREE",
   "Rewind the Scene": "FREE",
   "Fiestron’s Got Latent": "₹50",
   "Reality.exe": "₹50",
+  "Fashion Show":"FREE",
+
+  //gaming and sports events
   "BGMI": "FREE",
   "Real Cricket": "FREE",
+  "Box Cricket": "₹200",
+  "Chess": "₹50",
+  "Carrom": "₹50",
+  "Table Tennis": "₹50",
+  "Tug of War": "₹200",
+
 };
 
 const DEFAULT_FEE_PLACEHOLDER = "FEE TBA";
