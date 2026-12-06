@@ -55,6 +55,7 @@ import TimeLoopHackathonRegistration from "./pages/Registration/TimeLoopHackatho
 import MemoryRebootRegistration from "./pages/Registration/MemoryRebootRegistration";
 import DesignDisasterRegistration from "./pages/Registration/DesignDisasterRegistration";
 import RewindTheSceneRegistration from "./pages/Registration/RewindTheSceneRegistration";
+import LoopTheBeatRegistration from "./pages/Registration/LoopTheBeatRegistration";
 import FiestronGotLatentRegistration from "./pages/Registration/FiestronGotLatentRegistration";
 import RealityExeRegistration from "./pages/Registration/RealityExeRegistration";
 import FashionShowRegistration from "./pages/Registration/FashionShowRegistration";
@@ -71,6 +72,7 @@ import FashionShow from "./pages/EventDetails/FashionShow.tsx";
 import FiestronsGotLatent from "./pages/EventDetails/FiestronsGotLatent.tsx";
 import Fifa from "./pages/EventDetails/Fifa.tsx";
 import LensVerse from "./pages/EventDetails/LensVerse.tsx";
+import LoopTheBeat from "./pages/EventDetails/LoopTheBeat.tsx";
 import MemoryReboot from "./pages/EventDetails/MemoryReboot.tsx";
 import PromptHeist from "./pages/EventDetails/PromptHeist.tsx";
 import RealCricket from "./pages/EventDetails/RealCricket.tsx";
@@ -193,6 +195,7 @@ export default function App() {
         />
         <Route path="/events/fifa" element={<Fifa />} />
         <Route path="/events/lensverse" element={<LensVerse />} />
+        <Route path="/events/loop-the-beat" element={<LoopTheBeat />} />
         <Route path="/events/memory-reboot" element={<MemoryReboot />} />
         <Route path="/events/prompt-heist" element={<PromptHeist />} />
         <Route path="/events/real-cricket" element={<RealCricket />} />
@@ -269,6 +272,10 @@ export default function App() {
         <Route
           path="/register/rewind-the-scene"
           element={<RewindTheSceneRegistration />}
+        />
+        <Route
+          path="/register/loop-the-beat"
+          element={<LoopTheBeatRegistration />}
         />
         <Route
           path="/register/fiestron-got-latent"
