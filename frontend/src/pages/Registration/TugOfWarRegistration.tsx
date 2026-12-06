@@ -17,46 +17,77 @@ import {
   X,
 } from "lucide-react";
 
-type RegistrationData = {
-  teamName: string;
+type MemberEntry = {
   name: string;
   email: string;
-  contingentCollegeName: string;
-  prncName: string;
   mobileNumber: string;
-  player1: string;
-  player2: string;
-  player3: string;
-  player4: string;
-  player5: string;
-  player6: string;
-  substitutePlayer: string;
   collegeId: File | null;
   govtId: File | null;
 };
 
-type FileField = "collegeId" | "govtId";
+type MemberKey =
+  | "player1"
+  | "player2"
+  | "player3"
+  | "player4"
+  | "player5"
+  | "player6"
+  | "substitutePlayer";
+
+type MemberTextField = "name" | "email" | "mobileNumber";
+type MemberFileField = "collegeId" | "govtId";
+
+type RegistrationData = {
+  teamName: string;
+  captainName: string;
+  captainEmail: string;
+  captainMobileNumber: string;
+  contingentCollegeName: string;
+  prncName: string;
+  player1: MemberEntry;
+  player2: MemberEntry;
+  player3: MemberEntry;
+  player4: MemberEntry;
+  player5: MemberEntry;
+  player6: MemberEntry;
+  substitutePlayer: MemberEntry;
+};
 
 const ENTRY_FEE = "₹200";
 const QR_IMAGE_SRC = "/payment.jpeg";
 
-const initialData: RegistrationData = {
-  teamName: "",
+const createEmptyMember = (): MemberEntry => ({
   name: "",
   email: "",
-  contingentCollegeName: "",
-  prncName: "",
   mobileNumber: "",
-  player1: "",
-  player2: "",
-  player3: "",
-  player4: "",
-  player5: "",
-  player6: "",
-  substitutePlayer: "",
   collegeId: null,
   govtId: null,
-};
+});
+
+const createInitialData = (): RegistrationData => ({
+  teamName: "",
+  captainName: "",
+  captainEmail: "",
+  captainMobileNumber: "",
+  contingentCollegeName: "",
+  prncName: "",
+  player1: createEmptyMember(),
+  player2: createEmptyMember(),
+  player3: createEmptyMember(),
+  player4: createEmptyMember(),
+  player5: createEmptyMember(),
+  player6: createEmptyMember(),
+  substitutePlayer: createEmptyMember(),
+});
+
+const MAIN_PLAYERS: { key: MemberKey; label: string }[] = [
+  { key: "player1", label: "Player 1" },
+  { key: "player2", label: "Player 2" },
+  { key: "player3", label: "Player 3" },
+  { key: "player4", label: "Player 4" },
+  { key: "player5", label: "Player 5" },
+  { key: "player6", label: "Player 6" },
+];
 
 const inputClass =
   "w-full rounded-xl border border-[#AF69FF]/25 bg-[#080510]/70 px-4 py-3 font-['Space_Grotesk',sans-serif] text-sm text-white outline-none transition-all placeholder:text-[#8A819B] focus:border-[#AF69FF] focus:ring-2 focus:ring-[#AF69FF]/15";
@@ -94,9 +125,19 @@ function convertFileToBase64(file: File | null) {
   });
 }
 
+async function serializeMember(member: MemberEntry) {
+  return {
+    name: member.name.trim(),
+    email: member.email.trim(),
+    mobileNumber: member.mobileNumber.trim(),
+    collegeId: await convertFileToBase64(member.collegeId),
+    govtId: await convertFileToBase64(member.govtId),
+  };
+}
+
 export default function TugOfWarRegistration() {
   const [formData, setFormData] =
-    useState<RegistrationData>(initialData);
+    useState<RegistrationData>(createInitialData);
   const [paymentProof, setPaymentProof] = useState<File | null>(null);
   const [transactionId, setTransactionId] = useState("");
   const [qrModalOpen, setQrModalOpen] = useState(false);
@@ -117,7 +158,7 @@ export default function TugOfWarRegistration() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [qrModalOpen]);
 
-  function handleChange(
+  function handleMetaChange(
     e: ChangeEvent<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
     >
@@ -130,9 +171,24 @@ export default function TugOfWarRegistration() {
     }));
   }
 
-  function handleFileChange(
+  function handleMemberTextChange(
+    memberKey: MemberKey,
+    field: MemberTextField,
+    value: string
+  ) {
+    setFormData((prev) => ({
+      ...prev,
+      [memberKey]: {
+        ...prev[memberKey],
+        [field]: value,
+      },
+    }));
+  }
+
+  function handleMemberFileChange(
     e: ChangeEvent<HTMLInputElement>,
-    field: FileField
+    memberKey: MemberKey,
+    field: MemberFileField
   ) {
     const file = e.target.files?.[0] ?? null;
     if (!file) return;
@@ -165,7 +221,10 @@ export default function TugOfWarRegistration() {
 
     setFormData((prev) => ({
       ...prev,
-      [field]: file,
+      [memberKey]: {
+        ...prev[memberKey],
+        [field]: file,
+      },
     }));
   }
 
@@ -197,80 +256,148 @@ export default function TugOfWarRegistration() {
     setPaymentProof(file);
   }
 
-  function renderFileUpload(
-    label: string,
-    field: FileField,
-    accept: string,
-    helperText: string
+  function renderMemberBlock(
+    memberKey: MemberKey,
+    heading: string,
+    required: boolean
   ) {
-    return (
-      <div>
-        <label className={labelClass}>
-          {label}
-          <span className="ml-1 text-[#AF69FF]">*</span>
-        </label>
+    const member = formData[memberKey];
 
-        <label className="group flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#AF69FF]/30 bg-[#080510]/60 p-4 transition-all hover:border-[#AF69FF] hover:bg-[#AF69FF]/5">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#AF69FF]/20 bg-[#AF69FF]/10">
-            <Upload
-              size={18}
-              className="text-[#D9B8FF] transition group-hover:text-white"
+    return (
+      <div className="rounded-2xl border border-[#D9B8FF]/15 bg-[#080510]/55 p-5 sm:p-6">
+        <h3 className="mb-4 font-['Orbitron',sans-serif] text-sm font-bold tracking-wide text-[#E3CCFF]">
+          {heading}
+          {!required && (
+            <span className="ml-2 font-['Space_Grotesk',sans-serif] text-xs font-normal text-[#8A819B]">
+              (Optional)
+            </span>
+          )}
+        </h3>
+
+        <div className="space-y-4">
+          <div>
+            <label className={labelClass}>
+              Full Name
+              {required && <span className="ml-1 text-[#AF69FF]">*</span>}
+            </label>
+            <input
+              type="text"
+              value={member.name}
+              onChange={(e) =>
+                handleMemberTextChange(memberKey, "name", e.target.value)
+              }
+              placeholder="Enter full name"
+              className={inputClass}
+              required={required}
             />
           </div>
 
-          <div className="min-w-0">
-            <p className="truncate font-['Space_Grotesk',sans-serif] text-sm text-white">
-              {formData[field]?.name || "Choose a file"}
-            </p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label className={labelClass}>
+                Email ID
+                {required && <span className="ml-1 text-[#AF69FF]">*</span>}
+              </label>
+              <input
+                type="email"
+                value={member.email}
+                onChange={(e) =>
+                  handleMemberTextChange(memberKey, "email", e.target.value)
+                }
+                placeholder="Enter email ID"
+                className={inputClass}
+                required={required}
+              />
+            </div>
 
-            <p className="mt-1 font-['Space_Grotesk',sans-serif] text-xs text-white/40">
-              {helperText} · Max 4 MB
-            </p>
+            <div>
+              <label className={labelClass}>
+                Mobile Number
+                {required && <span className="ml-1 text-[#AF69FF]">*</span>}
+              </label>
+              <input
+                type="tel"
+                value={member.mobileNumber}
+                onChange={(e) =>
+                  handleMemberTextChange(
+                    memberKey,
+                    "mobileNumber",
+                    e.target.value
+                  )
+                }
+                placeholder="Enter mobile number"
+                className={inputClass}
+                required={required}
+              />
+            </div>
           </div>
 
-          <input
-            type="file"
-            accept={accept}
-            className="hidden"
-            required
-            onChange={(e) => handleFileChange(e, field)}
-          />
-        </label>
-      </div>
-    );
-  }
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label className={labelClass}>
+                College ID Card
+                {required && <span className="ml-1 text-[#AF69FF]">*</span>}
+              </label>
+              <label className="group flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#AF69FF]/30 bg-[#080510]/60 p-4 transition-all hover:border-[#AF69FF] hover:bg-[#AF69FF]/5">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#AF69FF]/20 bg-[#AF69FF]/10">
+                  <Upload
+                    size={18}
+                    className="text-[#D9B8FF] transition group-hover:text-white"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <p className="truncate font-['Space_Grotesk',sans-serif] text-sm text-white">
+                    {member.collegeId?.name || "Choose a file"}
+                  </p>
+                  <p className="mt-1 font-['Space_Grotesk',sans-serif] text-xs text-white/40">
+                    JPG, PNG or WEBP · Max 4 MB
+                  </p>
+                </div>
+                <input
+                  type="file"
+                  accept=".jpg,.jpeg,.png,.webp"
+                  className="hidden"
+                  required={required}
+                  onChange={(e) =>
+                    handleMemberFileChange(e, memberKey, "collegeId")
+                  }
+                />
+              </label>
+            </div>
 
-  function renderTextField({
-    label,
-    name,
-    type = "text",
-    placeholder,
-    required = true,
-  }: {
-    label: string;
-    name: keyof RegistrationData;
-    type?: string;
-    placeholder?: string;
-    required?: boolean;
-  }) {
-    return (
-      <div>
-        <label className={labelClass}>
-          {label}
-          {required && (
-            <span className="ml-1 text-[#AF69FF]">*</span>
-          )}
-        </label>
-
-        <input
-          type={type}
-          name={name}
-          value={(formData[name] as string) ?? ""}
-          onChange={handleChange}
-          placeholder={placeholder || `Enter ${label.toLowerCase()}`}
-          className={inputClass}
-          required={required}
-        />
+            <div>
+              <label className={labelClass}>
+                Any Government ID
+                {required && <span className="ml-1 text-[#AF69FF]">*</span>}
+              </label>
+              <label className="group flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#AF69FF]/30 bg-[#080510]/60 p-4 transition-all hover:border-[#AF69FF] hover:bg-[#AF69FF]/5">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#AF69FF]/20 bg-[#AF69FF]/10">
+                  <Upload
+                    size={18}
+                    className="text-[#D9B8FF] transition group-hover:text-white"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <p className="truncate font-['Space_Grotesk',sans-serif] text-sm text-white">
+                    {member.govtId?.name || "Choose a file"}
+                  </p>
+                  <p className="mt-1 font-['Space_Grotesk',sans-serif] text-xs text-white/40">
+                    PDF, JPG, PNG or WEBP · Max 4 MB
+                  </p>
+                </div>
+                <input
+                  type="file"
+                  accept=".pdf,.jpg,.jpeg,.png,.webp"
+                  className="hidden"
+                  required={required}
+                  onChange={(e) =>
+                    handleMemberFileChange(e, memberKey, "govtId")
+                  }
+                />
+              </label>
+            </div>
+          </div>
+        </div>
       </div>
     );
   }
@@ -288,35 +415,31 @@ export default function TugOfWarRegistration() {
     try {
       setSubmitting(true);
 
+      const serializedPlayers = await Promise.all(
+        MAIN_PLAYERS.map((p) => serializeMember(formData[p.key]))
+      );
+      const serializedSub = await serializeMember(formData.substitutePlayer);
+
       const payload = {
         eventName: "Tug of War",
         participationType: "6 Players + 1 Substitute",
         entryFee: ENTRY_FEE,
         transactionId: transactionId.trim(),
         paymentProof: await convertFileToBase64(paymentProof),
-        teamName: formData.teamName,
-        name: formData.name,
-        email: formData.email,
-        contingentCollegeName: formData.contingentCollegeName,
-        prncName: formData.prncName,
-        mobileNumber: formData.mobileNumber,
-        players: [
-          formData.player1,
-          formData.player2,
-          formData.player3,
-          formData.player4,
-          formData.player5,
-          formData.player6,
-        ],
-        player1: formData.player1,
-        player2: formData.player2,
-        player3: formData.player3,
-        player4: formData.player4,
-        player5: formData.player5,
-        player6: formData.player6,
-        substitutePlayer: formData.substitutePlayer,
-        collegeId: await convertFileToBase64(formData.collegeId),
-        govtId: await convertFileToBase64(formData.govtId),
+        teamName: formData.teamName.trim(),
+        captainName: formData.captainName.trim(),
+        captainEmail: formData.captainEmail.trim(),
+        captainMobileNumber: formData.captainMobileNumber.trim(),
+        contingentCollegeName: formData.contingentCollegeName.trim(),
+        prncName: formData.prncName.trim(),
+        players: serializedPlayers,
+        player1: serializedPlayers[0],
+        player2: serializedPlayers[1],
+        player3: serializedPlayers[2],
+        player4: serializedPlayers[3],
+        player5: serializedPlayers[4],
+        player6: serializedPlayers[5],
+        substitutePlayer: serializedSub,
       };
 
       await fetch(API_URL, {
@@ -329,7 +452,7 @@ export default function TugOfWarRegistration() {
       });
 
       setSubmitted(true);
-      setFormData(initialData);
+      setFormData(createInitialData());
       setTransactionId("");
       setPaymentProof(null);
     } catch (error) {
@@ -416,149 +539,142 @@ export default function TugOfWarRegistration() {
           onSubmit={handleSubmit}
           className="overflow-hidden rounded-[20px] border border-[#D9B8FF]/25 bg-gradient-to-br from-[#2A1350]/78 via-[#180D2B]/82 to-[#0F0818]/88 shadow-[0_24px_70px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-[22px]"
         >
+          {/* TEAM & CAPTAIN INFORMATION */}
           <section className="p-6 sm:p-9">
             <h2 className="mb-1.5 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
               Team & Captain Information
             </h2>
 
             <p className="mb-6 text-xs text-[#BCB3CB]">
-              6 players + 1 substitute per team · Entry Fee:{" "}
+              6 players + 1 optional substitute per team · Entry Fee:{" "}
               <strong>₹200</strong>.
             </p>
 
             <div className="space-y-5">
-              {renderTextField({
-                label: "Team Name",
-                name: "teamName",
-                placeholder: "Enter team name",
-              })}
+              <div>
+                <label className={labelClass}>
+                  Team Name<span className="ml-1 text-[#AF69FF]">*</span>
+                </label>
+                <input
+                  type="text"
+                  name="teamName"
+                  value={formData.teamName}
+                  onChange={handleMetaChange}
+                  placeholder="Enter team name"
+                  className={inputClass}
+                  required
+                />
+              </div>
 
-              {renderTextField({
-                label: "Captain / Lead Name",
-                name: "name",
-                placeholder: "Enter captain / lead name",
-              })}
+              <div>
+                <label className={labelClass}>
+                  Captain / Lead Name
+                  <span className="ml-1 text-[#AF69FF]">*</span>
+                </label>
+                <input
+                  type="text"
+                  name="captainName"
+                  value={formData.captainName}
+                  onChange={handleMetaChange}
+                  placeholder="Enter captain / lead name"
+                  className={inputClass}
+                  required
+                />
+              </div>
 
-              {renderTextField({
-                label: "Email ID",
-                name: "email",
-                type: "email",
-                placeholder: "Enter email ID",
-              })}
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label className={labelClass}>
+                    Email ID
+                    <span className="ml-1 text-[#AF69FF]">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    name="captainEmail"
+                    value={formData.captainEmail}
+                    onChange={handleMetaChange}
+                    placeholder="Enter email ID"
+                    className={inputClass}
+                    required
+                  />
+                </div>
 
-              {renderTextField({
-                label: "Contingent College Name (CC)",
-                name: "contingentCollegeName",
-                placeholder: "Enter contingent college name",
-                required: false,
-              })}
+                <div>
+                  <label className={labelClass}>
+                    Mobile Number
+                    <span className="ml-1 text-[#AF69FF]">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    name="captainMobileNumber"
+                    value={formData.captainMobileNumber}
+                    onChange={handleMetaChange}
+                    placeholder="Enter mobile number"
+                    className={inputClass}
+                    required
+                  />
+                </div>
+              </div>
 
-              {renderTextField({
-                label: "Prnc Name (Optional)",
-                name: "prncName",
-                placeholder: "Enter prnc name",
-                required: false,
-              })}
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label className={labelClass}>
+                    Contingent College Name (CC)
+                  </label>
+                  <input
+                    type="text"
+                    name="contingentCollegeName"
+                    value={formData.contingentCollegeName}
+                    onChange={handleMetaChange}
+                    placeholder="Enter contingent college name"
+                    className={inputClass}
+                  />
+                </div>
 
-              {renderTextField({
-                label: "Mobile Number",
-                name: "mobileNumber",
-                type: "tel",
-                placeholder: "Enter mobile number",
-              })}
-            </div>
-          </section>
-
-          <div className="mx-6 border-t border-[#D9B8FF]/15 sm:mx-9" />
-
-          <section className="p-6 sm:p-9">
-            <h2 className="mb-1.5 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
-              Squad Lineup (6 Players + 1 Substitute)
-            </h2>
-
-            <p className="mb-6 text-xs text-[#BCB3CB]">
-              Enter full names for all 6 main players. Substitute is optional.
-            </p>
-
-            <div className="grid gap-5 sm:grid-cols-2">
-              {renderTextField({
-                label: "Player 1",
-                name: "player1",
-                placeholder: "Enter player 1 name",
-              })}
-
-              {renderTextField({
-                label: "Player 2",
-                name: "player2",
-                placeholder: "Enter player 2 name",
-              })}
-
-              {renderTextField({
-                label: "Player 3",
-                name: "player3",
-                placeholder: "Enter player 3 name",
-              })}
-
-              {renderTextField({
-                label: "Player 4",
-                name: "player4",
-                placeholder: "Enter player 4 name",
-              })}
-
-              {renderTextField({
-                label: "Player 5",
-                name: "player5",
-                placeholder: "Enter player 5 name",
-              })}
-
-              {renderTextField({
-                label: "Player 6",
-                name: "player6",
-                placeholder: "Enter player 6 name",
-              })}
-
-              <div className="sm:col-span-2">
-                {renderTextField({
-                  label: "Substitute Player (Optional)",
-                  name: "substitutePlayer",
-                  placeholder: "Enter substitute player name",
-                  required: false,
-                })}
+                <div>
+                  <label className={labelClass}>Prnc Name (Optional)</label>
+                  <input
+                    type="text"
+                    name="prncName"
+                    value={formData.prncName}
+                    onChange={handleMetaChange}
+                    placeholder="Enter prnc name"
+                    className={inputClass}
+                  />
+                </div>
               </div>
             </div>
           </section>
 
           <div className="mx-6 border-t border-[#D9B8FF]/15 sm:mx-9" />
 
+          {/* EACH PARTICIPANT DETAILS & IDs */}
           <section className="p-6 sm:p-9">
-            <h2 className="mb-2 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
-              Document Uploads
+            <h2 className="mb-1.5 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
+              Participants Details & IDs (6 Players + 1 Substitute)
             </h2>
 
-            <p className="mb-6 text-sm leading-7 text-[#BCB3CB]">
-              Upload the Captain&apos;s College ID Card and any valid Government
-              ID. Both documents are mandatory.
+            <p className="mb-6 text-xs text-[#BCB3CB]">
+              Enter details and upload College ID & Government ID for each of
+              the 6 players (and substitute if applicable).
             </p>
 
-            <div className="grid gap-5 sm:grid-cols-2">
-              {renderFileUpload(
-                "College ID Card",
-                "collegeId",
-                ".jpg,.jpeg,.png,.webp",
-                "JPG, PNG or WEBP"
+            <div className="space-y-5">
+              {MAIN_PLAYERS.map((player) =>
+                renderMemberBlock(player.key, player.label, true)
               )}
 
-              {renderFileUpload(
-                "Any Government ID",
-                "govtId",
-                ".pdf,.jpg,.jpeg,.png,.webp",
-                "PDF, JPG, PNG or WEBP"
+              {renderMemberBlock(
+                "substitutePlayer",
+                "Substitute Player",
+                false
               )}
             </div>
           </section>
 
           <div className="mx-6 border-t border-[#D9B8FF]/15 sm:mx-9" />
 
+          {/* PAYMENT */}
           <section className="p-6 sm:p-9">
             <h2 className="mb-1.5 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
               Entry Fee Payment (₹200)
@@ -658,8 +774,8 @@ export default function TugOfWarRegistration() {
 
           <div className="p-6 text-center sm:p-9">
             <p className="mb-5 text-xs text-white/40">
-              Entry Fee: ₹200 · 6 players + 1 substitute. Please review your
-              details and payment proof before submitting.
+              Entry Fee: ₹200 · 6 players + 1 optional substitute. Please review
+              all participant details, IDs, and payment proof before submitting.
             </p>
 
             <button
