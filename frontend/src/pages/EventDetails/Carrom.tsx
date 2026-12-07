@@ -89,7 +89,12 @@ const RULES = [
     label: "Fouls & No Physical Contact",
     text: "No physical contact with pieces on the board except via the striker. Standard foul penalties apply (return of pocketed piece).",
   },
+  {
+  label: "Coin Order",
+  text: "White carrom men play first, followed by black.",
+},
 ];
+
 
 export default function Carrom() {
   return (
