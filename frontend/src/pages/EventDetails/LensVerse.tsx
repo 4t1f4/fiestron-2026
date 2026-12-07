@@ -28,12 +28,12 @@ const EVENT_SPECS = [
   {
     icon: Clock,
     label: "TIME",
-    value: "10:00 AM To 1:00 PM",
+    value: "10:00 AM To 12:00 PM",
   },
   {
     icon: MapPin,
     label: "VENUE",
-    value: "CS Lab (Outer)",
+    value: "CS Lab (Inner)",
   },
   {
     icon: Users,
@@ -43,7 +43,7 @@ const EVENT_SPECS = [
   {
     icon: Ticket,
     label: "ENTRY",
-    value: "FREE",
+    value: "Free",
   },
   {
     icon: Trophy,

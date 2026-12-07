@@ -21,7 +21,7 @@ const EVENT_SPECS = [
   {
     icon: CalendarDays,
     label: "DATE",
-    value: "TBA · Fiestron 2026",
+    value: "15 Dec 2026",
   },
   {
     icon: Clock,
@@ -93,10 +93,11 @@ const RULES = [
     text: "The decisions of the organisers and judges will be final.",
   },
   {
-    label: "Schedule & Venue Note",
-    text: "Event time and location are tentative and subject to change depending on requirements and convenience. Terms and conditions apply.",
-  },
+  label: "Organisers' and Judges' Decisions",
+  text: "Organisers' and judges' decisions are final.",
+},
 ];
+
 
 export default function MemoryReboot() {
   return (

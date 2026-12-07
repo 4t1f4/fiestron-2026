@@ -36,7 +36,7 @@ const EVENT_SPECS = [
   {
     icon: Users,
     label: "PARTICIPATION",
-    value: "Team (4–6 Participants)",
+    value: "Team (3–6 Participants)",
   },
   {
     icon: Ticket,

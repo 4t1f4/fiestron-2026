@@ -27,7 +27,7 @@ const EVENT_SPECS = [
   {
     icon: Clock,
     label: "TIME",
-    value: "1.30 AM To 3.30 PM",
+    value: "3.00 PM To 5.00 PM",
   },
   {
     icon: MapPin,
@@ -74,8 +74,8 @@ const ROUNDS = [
 
 const RULES = [
   {
-    label: "Team Size & Fee",
-    text: "Participants can compete individually or in teams of maximum 2 members. Registration fee is ₹50.",
+    label: "Team & Size ",
+    text: "Participants can compete individually or in teams of maximum 2 members.",
   },
   {
     label: "Topic Assignment",
