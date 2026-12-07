@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { createPortal } from "react-dom";
 import type { ComponentType, MouseEvent } from "react";
@@ -60,14 +60,15 @@ interface EventCategoryGroup {
 
 // Placeholder fee labels per event name
 const eventFeePlaceholders: Record<string, string> = {
-  //technical events
+  // technical events
   "Escape the Logic Timeline": "FREE",
   "LensVerse": "FREE",
   "Ai or Human ?": "FREE",
   "Prompt Heist": "FREE",
   "Time Loop Hackathon": "₹100",
+  "TechVerse": "₹50",
 
-  //non technical events
+  // non technical events
   "Memory Reboot": "FREE",
   "Design Disaster": "FREE",
   "Rewind the Scene": "FREE",
@@ -76,7 +77,7 @@ const eventFeePlaceholders: Record<string, string> = {
   "Reality.exe": "₹50",
   "Fashion Show": "FREE",
 
-  //gaming and sports events
+  // gaming and sports events
   "BGMI": "FREE",
   "Real Cricket": "FREE",
   "Box Cricket": "₹200",
@@ -303,30 +304,48 @@ export default function RegistrationModal({
   onClose,
 }: RegistrationModalProps) {
   const navigate = useNavigate();
+  const [externalOpen, setExternalOpen] = useState<boolean>(false);
+
+  const visible = isOpen || externalOpen;
+
+  // Listen for custom open event from AnnouncementBar
+  useEffect(() => {
+    function handleExternalOpen() {
+      setExternalOpen(true);
+    }
+
+    window.addEventListener("fiestron:open-registration", handleExternalOpen);
+    return () =>
+      window.removeEventListener("fiestron:open-registration", handleExternalOpen);
+  }, []);
 
   // Handle body scroll and Escape key
   useEffect(() => {
-    if (!isOpen) return;
+    if (!visible) return;
 
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
+        setExternalOpen(false);
         onClose();
       }
     }
 
     const prevOverflow = document.body.style.overflow;
-
     document.body.style.overflow = "hidden";
-
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isOpen, onClose]);
+  }, [visible, onClose]);
 
-  if (!isOpen) return null;
+  function handleModalClose() {
+    setExternalOpen(false);
+    onClose();
+  }
+
+  if (!visible) return null;
 
   // Handle event registration clicks
   function handleEventClick(
@@ -337,9 +356,8 @@ export default function RegistrationModal({
     const normalizedName = event.name.toLowerCase();
 
     // Gaming & Sports Events
-
     if (normalizedName.includes("real cricket")) {
-      onClose();
+      handleModalClose();
       window.open(
         "https://docs.google.com/forms/d/e/1FAIpQLScsTjt44Kqy07n41qrZLtf0-gB-1iIKa3TliZqcylG2uEcH4g/viewform?usp=publish-editor",
         "_blank",
@@ -349,7 +367,7 @@ export default function RegistrationModal({
     }
 
     if (normalizedName.includes("bgmi")) {
-      onClose();
+      handleModalClose();
       window.open(
         "https://docs.google.com/forms/d/e/1FAIpQLSciYQy_vk8tOLB9JjrIZR3AM7JB0XGNcpFHWydrI6t_X7gRgg/viewform?usp=header",
         "_blank",
@@ -359,105 +377,105 @@ export default function RegistrationModal({
     }
 
     if (normalizedName.includes("box cricket")) {
-      onClose();
+      handleModalClose();
       navigate("/register/box-cricket");
       return;
     }
 
     if (normalizedName.includes("chess")) {
-      onClose();
+      handleModalClose();
       navigate("/register/chess");
       return;
     }
 
     if (normalizedName.includes("carrom")) {
-      onClose();
+      handleModalClose();
       navigate("/register/carrom");
       return;
     }
 
     if (normalizedName.includes("table tennis")) {
-      onClose();
+      handleModalClose();
       navigate("/register/table-tennis");
       return;
     }
 
     if (normalizedName.includes("fifa")) {
-      onClose();
+      handleModalClose();
       navigate("/register/fifa");
       return;
     }
 
     if (normalizedName.includes("tug of war")) {
-      onClose();
+      handleModalClose();
       navigate("/register/tug-of-war");
       return;
     }
 
     // Technical Events
     if (normalizedName.includes("escape the logic timeline")) {
-      onClose();
+      handleModalClose();
       navigate("/register/escape-the-logic-timeline");
       return;
     }
 
     if (normalizedName.includes("lensverse")) {
-      onClose();
+      handleModalClose();
       navigate("/register/lensverse");
       return;
     }
 
     if (normalizedName.includes("ai or human")) {
-      onClose();
+      handleModalClose();
       navigate("/register/ai-or-human");
       return;
     }
 
     if (normalizedName.includes("prompt heist")) {
-      onClose();
+      handleModalClose();
       navigate("/register/prompt-heist");
       return;
     }
 
     if (normalizedName.includes("techverse")) {
-      onClose();
+      handleModalClose();
       navigate("/register/techverse");
       return;
     }
 
     if (normalizedName.includes("time loop hackathon")) {
-      onClose();
+      handleModalClose();
       navigate("/register/time-loop-hackathon");
       return;
     }
 
     // Non-Technical Events
     if (normalizedName.includes("memory reboot")) {
-      onClose();
+      handleModalClose();
       navigate("/register/memory-reboot");
       return;
     }
 
     if (normalizedName.includes("design disaster")) {
-      onClose();
+      handleModalClose();
       navigate("/register/design-disaster");
       return;
     }
 
     if (normalizedName.includes("rewind the scene")) {
-      onClose();
+      handleModalClose();
       navigate("/register/rewind-the-scene");
       return;
     }
 
     if (normalizedName.includes("loop the beat")) {
-      onClose();
+      handleModalClose();
       navigate("/register/loop-the-beat");
       return;
     }
 
     if (normalizedName.includes("latent")) {
-      onClose();
+      handleModalClose();
       navigate("/register/fiestron-got-latent");
       return;
     }
@@ -466,13 +484,13 @@ export default function RegistrationModal({
       normalizedName.includes("reality.exe") ||
       normalizedName.includes("reality exe")
     ) {
-      onClose();
+      handleModalClose();
       navigate("/register/reality-exe");
       return;
     }
 
     if (normalizedName.includes("fashion show")) {
-      onClose();
+      handleModalClose();
       navigate("/register/fashion-show");
       return;
     }
@@ -486,7 +504,7 @@ export default function RegistrationModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="reg-modal-heading"
-      onClick={onClose}
+      onClick={handleModalClose}
     >
       <div
         className="reg-modal-shell"
@@ -520,7 +538,7 @@ export default function RegistrationModal({
 
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleModalClose}
             aria-label="Close registration modal"
             className="reg-close-btn"
           >

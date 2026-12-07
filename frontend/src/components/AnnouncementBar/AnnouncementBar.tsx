@@ -4,7 +4,7 @@ import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import {
   ArrowUpRight,
   FileText,
-  Users,
+  Ticket,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -13,10 +13,15 @@ import "./announcementBar.css";
 interface AnnouncementAction {
   id: string;
   label: string;
-  href: string;
+  href?: string;
+  onClick?: () => void;
   icon: LucideIcon;
   primary?: boolean;
   download?: boolean;
+}
+
+interface AnnouncementBarProps {
+  onOpenRegister?: () => void;
 }
 
 // Seconds before the bar leaves on its own (5 to 8 works well).
@@ -35,7 +40,6 @@ function readFlag(key: string) {
   try {
     return sessionStorage.getItem(key) === "1";
   } catch {
-    // Storage blocked (private mode, etc.)
     return false;
   }
 }
@@ -44,38 +48,17 @@ function writeFlag(key: string) {
   try {
     sessionStorage.setItem(key, "1");
   } catch {
-    // Ignore: worst case the bar shows again later.
+    // Ignore
   }
 }
 
-// Show only when the visitor came through the intro tunnel
-// and has not already seen the bar in this visit.
 function shouldShowAnnouncement() {
   return readFlag(FROM_INTRO_KEY) && !readFlag(SEEN_KEY);
 }
 
-const ANNOUNCEMENT_CONFIG = {
-  badge: "LIVE UPDATE",
-  message: "Contingent Leader (CL) registrations for FIESTRON '26 are now open!",
-  actions: [
-    {
-      id: "cl-registration",
-      label: "CL REGISTRATION",
-      href: "/cl-registration",
-      icon: Users,
-      primary: true,
-    },
-    {
-      id: "brochure",
-      label: "BROCHURE",
-      href: "/FIESTRON-2026-BROCHURE.pdf",
-      icon: FileText,
-      download: true,
-    },
-  ] as AnnouncementAction[],
-};
-
-export default function AnnouncementBar() {
+export default function AnnouncementBar({
+  onOpenRegister,
+}: AnnouncementBarProps) {
   const [visible, setVisible] = useState(shouldShowAnnouncement);
 
   const dismiss = () => {
@@ -88,8 +71,36 @@ export default function AnnouncementBar() {
     setVisible(false);
   };
 
-  // Mark as seen if they navigate away (e.g., clicking Council in Navbar)
-  // without manually closing the bar first.
+  const announcementConfig: {
+    badge: string;
+    message: string;
+    actions: AnnouncementAction[];
+  } = {
+    badge: "REGISTRATIONS OPEN",
+    message:
+      "Registrations for FIESTRON '26 are now live — click here to pick your event and register!",
+    actions: [
+      {
+        id: "event-registration",
+        label: "REGISTER",
+        icon: Ticket,
+        primary: true,
+        onClick: () => {
+          dismiss();
+          onOpenRegister?.();
+          window.dispatchEvent(new CustomEvent("fiestron:open-registration"));
+        },
+      },
+      {
+        id: "brochure",
+        label: "BROCHURE",
+        href: "/FIESTRON-2026-BROCHURE.pdf",
+        icon: FileText,
+        download: true,
+      },
+    ],
+  };
+
   useEffect(() => {
     return () => {
       if (visible) {
@@ -113,7 +124,6 @@ export default function AnnouncementBar() {
     <AnimatePresence>
       {visible && (
         <motion.div
-          // One direction only: in from the right, out to the right.
           initial={{ x: "110%", opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
           exit={{ x: "110%", opacity: 0 }}
@@ -130,27 +140,44 @@ export default function AnnouncementBar() {
             <div className="flash-announcement-content">
               <span className="flash-badge">
                 <span className="flash-pulse-dot" />
-                {ANNOUNCEMENT_CONFIG.badge}
+                {announcementConfig.badge}
               </span>
 
-              <p className="flash-message">{ANNOUNCEMENT_CONFIG.message}</p>
+              <p className="flash-message">{announcementConfig.message}</p>
 
               <div className="flash-actions">
-                {ANNOUNCEMENT_CONFIG.actions.map((action) => {
+                {announcementConfig.actions.map((action) => {
                   const Icon = action.icon;
                   const pillClass = `flash-pill ${
                     action.primary
                       ? "flash-pill-primary"
                       : "flash-pill-secondary"
                   }`;
+
+                  if (action.onClick) {
+                    return (
+                      <button
+                        key={action.id}
+                        type="button"
+                        onClick={action.onClick}
+                        className={pillClass}
+                      >
+                        <Icon size={14} />
+                        <span>{action.label}</span>
+                        <ArrowUpRight size={14} />
+                      </button>
+                    );
+                  }
+
+                  const href = action.href ?? "#";
                   const isInternalRoute =
-                    action.href.startsWith("/") && !action.download;
+                    href.startsWith("/") && !action.download;
 
                   if (isInternalRoute) {
                     return (
                       <Link
                         key={action.id}
-                        to={action.href}
+                        to={href}
                         className={pillClass}
                       >
                         <Icon size={14} />
@@ -163,7 +190,7 @@ export default function AnnouncementBar() {
                   return (
                     <a
                       key={action.id}
-                      href={action.href}
+                      href={href}
                       target={action.download ? undefined : "_blank"}
                       rel={action.download ? undefined : "noopener noreferrer"}
                       download={action.download}
@@ -186,18 +213,17 @@ export default function AnnouncementBar() {
 
           <button
             type="button"
-            onClick={() => setVisible(false)}
+            onClick={dismiss}
             aria-label="Dismiss announcement"
             className="flash-close-btn"
           >
             <X size={16} />
           </button>
 
-          {/* Countdown bar: leaving is triggered when it finishes. */}
           <span
             className="flash-timer"
             style={{ animationDuration: `${AUTO_DISMISS_SECONDS}s` }}
-            onAnimationEnd={() => setVisible(false)}
+            onAnimationEnd={dismiss}
             aria-hidden="true"
           />
         </motion.div>
