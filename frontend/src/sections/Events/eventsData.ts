@@ -569,7 +569,7 @@ export const EVENTS: FestEvent[] = [
     description:
       "A high-energy team competition where two teams battle it out by pulling opposite ends of a rope, testing strength, coordination, and teamwork.",
     date: "16 Dec 2026 · Fiestron 2026",
-    time: "12:00 PM Onwards",
+    time: "10:00am to 1:00pm",
     duration: "TBD",
     venue: "Quadrangle",
     teamSize: "Team",

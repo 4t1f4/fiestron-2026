@@ -26,7 +26,7 @@ const EVENT_SPECS = [
   {
     icon: Clock,
     label: "TIME",
-    value: "11:00 AM onwords",
+    value: "12:00 AM onwords",
   },
   {
     icon: MapPin,
@@ -46,7 +46,7 @@ const EVENT_SPECS = [
   {
     icon: Trophy,
     label: "PRIZE",
-    value: "NA",
+    value: "₹4500*",
   },
 ];
 
@@ -71,29 +71,45 @@ const ROUNDS = [
   },
 ];
 
+
 const RULES = [
   {
-    label: "Squad Size & Fee",
-    text: "Each team consists of 6 active players plus 1 optional substitute. Registration fee is ₹200 per team.",
+    label: "Match Format",
+    text: "Each match will be played for 3 overs per team.",
+  },
+  {
+    label: "Team Limit & Registration",
+    text: "A maximum of 20 teams will be allowed on a First Come, First Served basis.",
+  },
+  {
+    label: "College ID",
+    text: "A college ID card is mandatory for all participants.",
+  },
+  {
+    label: "Equipment",
+    text: "Balls will be provided by the organisers. Teams must bring their own bats.",
   },
   {
     label: "Reporting & Schedule",
-    text: "Teams must report 15 minutes before their scheduled match time. Matches follow a strict schedule—delays lead to forfeit.",
+    text: "Teams must report at least 15 minutes before their scheduled match time. Matches will follow a fixed schedule. Delays caused by teams may lead to forfeiture of the match.",
   },
   {
-    label: "Box Rules & Extras",
-    text: "Standard box cricket rules apply using a tennis ball. Overstepping, wides, and no-balls are penalized as per tournament format.",
+    label: "Match Rules",
+    text: "Overstepping, wides and no-balls will be penalised as per the match format.",
   },
   {
-    label: "Footwear Requirement",
-    text: "All players must wear sports shoes (spikes are strictly not allowed).",
+    label: "Footwear",
+    text: "All players must wear sports shoes. Spikes are strictly prohibited.",
   },
   {
-    label: "Conduct & Umpire Verdict",
-    text: "Any misconduct or argument with the umpire results in immediate disqualification. Umpires' decisions are final and binding.",
+    label: "Conduct & Umpire Decisions",
+    text: "Umpires' decisions will be final and binding. Any misconduct, indiscipline or argument with the umpire may result in disqualification.",
+  },
+  {
+    label: "Rules on Match Day",
+    text: "All rules and regulations will be explained by the organisers on the day of the match.",
   },
 ];
-
 export default function BoxCricket() {
   return (
     <main className="flex min-h-screen flex-col overflow-x-hidden bg-[#06040A] text-white">

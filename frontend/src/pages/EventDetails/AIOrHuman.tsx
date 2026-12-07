@@ -21,7 +21,7 @@ const EVENT_SPECS = [
   {
     icon: CalendarDays,
     label: "DATE",
-    value: "16 Dec 2026",
+    value: "15 Dec 2026",
   },
   {
     icon: Clock3,
