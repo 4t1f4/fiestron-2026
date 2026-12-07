@@ -26,7 +26,7 @@ const EVENT_SPECS = [
   {
     icon: Clock3,
     label: "TIME",
-    value: "TBD",
+    value: "1:30PM To 3:30PM",
   },
   {
     icon: MapPin,
