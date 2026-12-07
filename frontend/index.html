@@ -1,69 +1,117 @@
 <!doctype html>
+
 <html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link id="dynamic-favicon" rel="icon" type="image/png" href="/FiestronLogo2.png" />
-    <link rel="apple-touch-icon" href="/FiestronLogo2.png" />
+<!-- Primary SEO -->
+<title>Fiestron 2026 | KC Tech Club</title>
 
-    <meta name="theme-color" content="#080609" />
-    <meta
-      name="description"
-      content="Expanding Tech Horizons. Fiestron 2026 is the Annual Technical Symposium of Kishinchand Chellaram (K.C.) College, presented by the Department of Computer Science & KC Tech Club."
-    />
+<meta
+  name="description"
+  content="FIESTRON 2026 – The Annual Technical Symposium of K.C. College, Mumbai, presented by the Department of Computer Science and KC Tech Club. Expanding Tech Horizons."
+/>
 
-    <title>Fiestron | KC Tech Club</title>
+<meta name="author" content="KC Tech Club, K.C. College Mumbai" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#080609" />
 
-    <script>
-      (function () {
-        const img = new Image();
-        img.src = "/FiestronLogo2.png";
-        img.onload = function () {
-          const size = 192;
-          const padding = 24;
-          const canvas = document.createElement("canvas");
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext("2d");
-          if (!ctx) return;
+<link rel="canonical" href="https://www.fiestron.in/" />
 
-          ctx.fillStyle = "#080609";
-          ctx.fillRect(0, 0, size, size);
-          ctx.drawImage(img, padding, padding, size - padding * 2, size - padding * 2);
+<!-- Favicon -->
+<link
+  rel="icon"
+  type="image/png"
+  sizes="512x512"
+  href="/FiestronLogo2.png"
+/>
 
-          const link = document.getElementById("dynamic-favicon");
-          if (link) {
-            link.href = canvas.toDataURL("image/png");
-          }
-        };
-      })();
-    </script>
+<link
+  rel="apple-touch-icon"
+  href="/FiestronLogo2.png"
+/>
 
-    <!-- Site Name Structured Data for Google Search -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "Fiestron | KC Tech Club",
-        "alternateName": ["FIESTRON 2026", "Fiestron"],
-        "url": "https://www.fiestron.in/"
-      }
-    </script>
+<!-- Open Graph / Social Media -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Fiestron | KC Tech Club" />
+<meta property="og:url" content="https://www.fiestron.in/" />
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<meta
+  property="og:title"
+  content="Fiestron 2026 | KC Tech Club"
+/>
 
-    <link
-      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+<meta
+  property="og:description"
+  content="Expanding Tech Horizons. FIESTRON 2026 is the Annual Technical Symposium of K.C. College, Mumbai, presented by the Department of Computer Science and KC Tech Club."
+/>
+
+<meta
+  property="og:image"
+  content="https://www.fiestron.in/FiestronLogo2.png"
+/>
+
+<meta property="og:image:width" content="512" />
+<meta property="og:image:height" content="512" />
+<meta property="og:image:alt" content="FIESTRON 2026 Logo" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+
+<meta
+  name="twitter:title"
+  content="Fiestron 2026 | KC Tech Club"
+/>
+
+<meta
+  name="twitter:description"
+  content="Expanding Tech Horizons. The Annual Technical Symposium of K.C. College, Mumbai."
+/>
+
+<meta
+  name="twitter:image"
+  content="https://www.fiestron.in/FiestronLogo2.png"
+/>
+
+<!-- Site Name Structured Data -->
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Fiestron | KC Tech Club",
+    "alternateName": [
+      "FIESTRON 2026",
+      "Fiestron"
+    ],
+    "url": "https://www.fiestron.in/"
+  }
+</script>
+
+<!-- Organization Structured Data -->
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "KC Tech Club",
+    "url": "https://www.fiestron.in/",
+    "logo": "https://www.fiestron.in/FiestronLogo2.png"
+  }
+</script>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+<link
+  href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+  rel="stylesheet"
+/>
+
   </head>
 
-  <body class="bg-[#080609] text-white selection:bg-[#FF2E93] selection:text-white">
-    <div id="root"></div>
+  <body class="bg-[#080609] text-white selection:bg-[#FF2E93] selection:text-white">     <div id="root"></div>
 
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<script type="module" src="/src/main.tsx"></script>
+
+  </body> </html>
