@@ -257,6 +257,49 @@ export default function RealCricket() {
             ))}
           </div>
         </section>
+        {/* Prize distribution */}
+<section className="mb-14">
+  <h3 className="mb-6 flex items-center gap-2.5 font-['Orbitron'] text-sm font-bold tracking-[0.2em] text-white">
+    <span className="inline-block h-4 w-[3px] rounded-full bg-[#AF69FF]" />
+    PRIZE DISTRIBUTION
+  </h3>
+
+  <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0F0B17]">
+    <table className="w-full text-left">
+      <thead className="border-b border-white/10 bg-[#AF69FF]/10">
+        <tr>
+          <th className="px-5 py-4 font-mono text-xs tracking-[0.2em] text-[#D9B8FF]">
+            POSITION
+          </th>
+          <th className="px-5 py-4 text-right font-mono text-xs tracking-[0.2em] text-[#D9B8FF]">
+            PRIZE
+          </th>
+        </tr>
+      </thead>
+
+      <tbody className="divide-y divide-white/10">
+        {[
+          { position: "1st", prize: "₹2,000" },
+          { position: "2nd", prize: "₹1,200" },
+          { position: "3rd", prize: "₹700" },
+          { position: "4th", prize: "₹500" },
+          { position: "5th", prize: "₹300" },
+          { position: "6th", prize: "₹300" },
+        ].map((item) => (
+          <tr key={item.position}>
+            <td className="px-5 py-4 text-sm font-semibold text-white">
+              {item.position}
+            </td>
+            <td className="px-5 py-4 text-right font-['Orbitron'] text-sm font-bold text-[#D9B8FF]">
+              {item.prize}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+
 
         {/* Registration button */}
         <div id="register">
