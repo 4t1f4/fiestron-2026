@@ -28,7 +28,7 @@ type MemberData = {
 
 type FileField = "collegeId" | "govtId";
 
-const MIN_TEAM_SIZE = 4;
+const MIN_TEAM_SIZE = 3;
 const MAX_TEAM_SIZE = 6;
 
 function createEmptyMember(): MemberData {
@@ -115,7 +115,7 @@ export default function FashionShowRegistration() {
 
     if (parsed < MIN_TEAM_SIZE) {
       alert(
-        `Fashion Show requires at least ${MIN_TEAM_SIZE} participants per team.`
+        `Era Unleashed requires at least ${MIN_TEAM_SIZE} participants per team.`
       );
       setTeamSize(MIN_TEAM_SIZE);
       return;
@@ -123,7 +123,7 @@ export default function FashionShowRegistration() {
 
     if (parsed > MAX_TEAM_SIZE) {
       alert(
-        `Fashion Show allows a maximum of ${MAX_TEAM_SIZE} participants per team.`
+        `Era Unleashed allows a maximum of ${MAX_TEAM_SIZE} participants per team.`
       );
       setTeamSize(MAX_TEAM_SIZE);
       return;
@@ -135,7 +135,7 @@ export default function FashionShowRegistration() {
   function handleAddMember() {
     if (members.length >= MAX_TEAM_SIZE) {
       alert(
-        `Maximum ${MAX_TEAM_SIZE} participants are allowed per team in Fashion Show.`
+        `Maximum ${MAX_TEAM_SIZE} participants are allowed per team in Era Unleashed.`
       );
       return;
     }
@@ -145,7 +145,7 @@ export default function FashionShowRegistration() {
   function handleRemoveMember(index: number) {
     if (members.length <= MIN_TEAM_SIZE) {
       alert(
-        `Minimum ${MIN_TEAM_SIZE} participants are required per team in Fashion Show.`
+        `Minimum ${MIN_TEAM_SIZE} participants are required per team in Era Unleashed.`
       );
       return;
     }
@@ -296,7 +296,7 @@ export default function FashionShowRegistration() {
 
     if (members.length < MIN_TEAM_SIZE || members.length > MAX_TEAM_SIZE) {
       alert(
-        `Fashion Show requires ${MIN_TEAM_SIZE} to ${MAX_TEAM_SIZE} participants per team.`
+        `Era Unleashed requires ${MIN_TEAM_SIZE} to ${MAX_TEAM_SIZE} participants per team.`
       );
       return;
     }
@@ -325,9 +325,9 @@ export default function FashionShowRegistration() {
       );
 
       const payload = {
-        eventName: "Fashion Show",
+        eventName: "Era Unleashed",
         participationMode: "Team",
-        participationType: `Team (${members.length} Members · 4–6 per team)`,
+        participationType: `Team (${members.length} Members · 3–6 per team)`,
         entryFee: "FREE",
         teamName: teamName.trim(),
         teamSize: members.length,
@@ -376,7 +376,7 @@ export default function FashionShowRegistration() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-sm text-sm leading-7 text-[#BCB3CB]">
-            Your Fashion Show team registration has been submitted.
+            Your Era Unleashed team registration has been submitted.
             Thank you for registering for FIESTRON 2026!
           </p>
 
@@ -415,18 +415,18 @@ export default function FashionShowRegistration() {
           </span>
 
           <h1 className="font-['Orbitron',sans-serif] text-[clamp(2rem,5vw,3.1rem)] font-black leading-[1.2] tracking-[0.015em] text-white">
-            FASHION
+            ERA
             <span className="text-[#AF69FF] [text-shadow:0_0_25px_rgba(175,105,255,0.35)]">
-              {" "}SHOW
+              {" "}UNLEASHED
             </span>
           </h1>
 
           <p className="mx-auto mt-4 max-w-xl text-[0.95rem] leading-[1.7] text-[#BCB3CB]">
-            Register your team for Fashion Show at FIESTRON 2026.
+            Register your team for Era Unleashed at FIESTRON 2026.
           </p>
 
           <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#AF69FF]/30 bg-[#AF69FF]/10 px-4 py-2 font-['IBM_Plex_Mono',monospace] text-xs font-medium tracking-[0.08em] text-[#D9B8FF] shadow-[0_0_20px_rgba(175,105,255,0.12)]">
-            4–6 PARTICIPANTS PER TEAM · NO ENTRY FEE
+            3–6 PARTICIPANTS PER TEAM · NO ENTRY FEE
           </div>
         </div>
 
@@ -440,7 +440,7 @@ export default function FashionShowRegistration() {
             </h2>
 
             <p className="mb-6 text-xs text-[#BCB3CB]">
-              4–6 participants per team · No entry fee required. Select between 4
+              3–6 participants per team · No entry fee required. Select between 3
               and 6 members or use <strong>+ Add</strong> below.
             </p>
 
@@ -463,7 +463,7 @@ export default function FashionShowRegistration() {
 
               <div>
                 <label className={labelClass}>
-                  Number of Team Members (4–6)
+                  Number of Team Members (3–6)
                   <span className="ml-1 text-[#AF69FF]">*</span>
                 </label>
 
@@ -615,7 +615,7 @@ export default function FashionShowRegistration() {
 
           <div className="p-6 text-center sm:p-9">
             <p className="mb-5 text-xs text-white/40">
-              No entry fee · {members.length} participants in team (4–6 allowed).
+              No entry fee · {members.length} participants in team (3–6 allowed).
               Please review all details before submitting.
             </p>
 

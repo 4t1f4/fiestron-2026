@@ -130,7 +130,7 @@ export default function FashionShow() {
           </p>
 
           <h1 className="mb-3 font-['Orbitron'] text-4xl font-extrabold uppercase tracking-wide text-white sm:text-6xl">
-            FASHION SHOW
+            ERA UNLEASHED
           </h1>
 
           <p className="max-w-2xl text-base text-[#D4CEDE] sm:text-lg">
@@ -201,7 +201,7 @@ export default function FashionShow() {
             </h3>
 
             <p className="text-base leading-8 text-[#C5C1CF]">
-              Fashion Show is a runway journey through different generations of
+              Era Unleashed is a runway journey through different generations of
               style, bringing iconic fashion eras from the past into the present
               and future. Each team of 4–6 participants showcases 4 to 6
               clearly distinguishable fashion themes through curated outfits,

@@ -346,7 +346,7 @@ export const EVENTS: FestEvent[] = [
   {
     id: "fashion-show",
     number: "13",
-    name: "Fashion Show",
+    name: "Era Unleashed",
     category: "NON-TECHNICAL",
     categoryPill: "NON-TECHNICAL EVENT",
     format: "TEAM · RUNWAY & ERA SHOWCASE",
