@@ -434,6 +434,13 @@ export default function AIOrHumanRegistration() {
               <ArrowRight size={17} />
             </button>
 
+            {submitting && (
+              <p className="mt-4 animate-pulse font-['IBM_Plex_Mono',monospace] text-xs font-medium text-[#D9B8FF]">
+                Please wait a few seconds while we upload your IDs and save your
+                registration — do not close or refresh this page.
+              </p>
+            )}
+
             <p className="mt-4 text-xs text-white/35">
               <span className="text-[#AF69FF]">*</span> Required fields
             </p>

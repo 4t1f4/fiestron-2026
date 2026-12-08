@@ -631,6 +631,15 @@ export default function FashionShowRegistration() {
               <ArrowRight size={17} />
             </button>
 
+            {submitting && (
+              <p className="mt-4 animate-pulse font-['IBM_Plex_Mono',monospace] text-xs font-medium text-[#D9B8FF]">
+                Please wait a moment — uploading IDs and details for{" "}
+                {members.length} team members takes a little time, your
+                registration will go through. Please do not close or refresh
+                this page.
+              </p>
+            )}
+
             <p className="mt-4 text-xs text-white/35">
               <span className="text-[#AF69FF]">*</span> Required fields
             </p>

@@ -751,6 +751,14 @@ export default function RealityExeRegistration() {
               <ArrowRight size={17} />
             </button>
 
+            {submitting && (
+              <p className="mt-4 animate-pulse font-['IBM_Plex_Mono',monospace] text-xs font-medium text-[#D9B8FF]">
+                {members.length === 1
+                  ? "Uploading your IDs and payment proof — hang on for a few seconds and don't refresh this page."
+                  : `Please wait a moment — uploading IDs and payment proof for ${members.length} team members takes a little time, your registration will go through. Please do not close or refresh this page.`}
+              </p>
+            )}
+
             <p className="mt-4 text-xs text-white/35">
               <span className="text-[#AF69FF]">*</span> Required fields
             </p>
