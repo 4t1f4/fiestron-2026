@@ -43,12 +43,12 @@ const EVENT_SPECS = [
   {
     icon: Ticket,
     label: "ENTRY",
-    value: "₹50",
+    value: "₹100(per team registration fee",
   },
   {
     icon: Trophy,
     label: "PRIZE",
-    value: "NA",
+    value: "Trophy & Certificates",
   },
 ];
 

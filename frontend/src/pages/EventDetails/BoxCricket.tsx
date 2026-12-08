@@ -110,6 +110,7 @@ const RULES = [
     text: "All rules and regulations will be explained by the organisers on the day of the match.",
   },
 ];
+
 export default function BoxCricket() {
   return (
     <main className="flex min-h-screen flex-col overflow-x-hidden bg-[#06040A] text-white">
