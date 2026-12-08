@@ -298,7 +298,7 @@ export const timelineEvents: TimelineEvent[] = [
   },
   {
     id: "16-dec-fashion-show",
-    name: "Fashion Show",
+    name: "Era Unleashed",
     kind: "event",
     category: "Non-Technical",
     date: "16 DEC",

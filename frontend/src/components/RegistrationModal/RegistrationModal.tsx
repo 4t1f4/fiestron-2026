@@ -75,7 +75,7 @@ const eventFeePlaceholders: Record<string, string> = {
   "Loop the Beat": "FREE",
   "Fiestron’s Got Latent": "₹50",
   "Reality.exe": "₹50",
-  "Fashion Show": "FREE",
+  "Era Unleashed": "FREE",
 
   // gaming and sports events
   "BGMI": "FREE",
@@ -103,7 +103,8 @@ function getEventIcon(
 ): IconComponent {
   const name = eventName.toLowerCase();
 
-  if (name.includes("fashion show")) return Shirt;
+  if (name.includes("fashion show") || name.includes("era unleashed"))
+    return Shirt;
 
   if (name.includes("coin drop")) return Coins;
   if (name.includes("stack attack")) return Layers;
@@ -489,7 +490,10 @@ export default function RegistrationModal({
       return;
     }
 
-    if (normalizedName.includes("fashion show")) {
+    if (
+      normalizedName.includes("fashion show") ||
+      normalizedName.includes("era unleashed")
+    ) {
       handleModalClose();
       navigate("/register/fashion-show");
       return;
