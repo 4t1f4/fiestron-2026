@@ -647,6 +647,14 @@ export default function CarromRegistration() {
               <ArrowRight size={17} />
             </button>
 
+            {submitting && (
+              <p className="mt-4 animate-pulse font-['IBM_Plex_Mono',monospace] text-xs font-medium text-[#D9B8FF]">
+                Hang tight — uploading both players&apos; IDs and payment proof
+                takes a few moments. Your registration is going through, so
+                please don&apos;t close or refresh this tab.
+              </p>
+            )}
+
             <p className="mt-4 text-xs text-white/35">
               <span className="text-[#AF69FF]">*</span> Required fields
             </p>

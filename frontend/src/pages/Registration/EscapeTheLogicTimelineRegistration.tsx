@@ -540,6 +540,13 @@ export default function EscapeTheLogicTimelineRegistration() {
               <ArrowRight size={17} />
             </button>
 
+            {submitting && (
+              <p className="mt-4 animate-pulse font-['IBM_Plex_Mono',monospace] text-xs font-medium text-[#D9B8FF]">
+                Uploading IDs for both teammates and saving your team — give it
+                a few moments and don&apos;t close or refresh this page.
+              </p>
+            )}
+
             <p className="mt-4 text-xs text-white/35">
               <span className="text-[#AF69FF]">*</span> Required fields
             </p>
