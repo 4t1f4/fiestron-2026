@@ -41,7 +41,7 @@ const EVENT_SPECS = [
   {
     icon: Ticket,
     label: "ENTRY",
-    value: "₹200",
+    value: "₹400",
   },
   {
     icon: Trophy,
