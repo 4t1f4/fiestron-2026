@@ -35,7 +35,7 @@ const EVENT_SPECS = [
   {
     icon: Users,
     label: "PARTICIPATION",
-    value: "Team(6 participants per team",
+    value: "Team(8 participants per team",
   },
   {
     icon: Ticket,
@@ -45,7 +45,7 @@ const EVENT_SPECS = [
   {
     icon: Trophy,
     label: "PRIZE",
-    value: "NA",
+    value: "Trophy prize pool",
   },
 ];
 
@@ -54,7 +54,7 @@ const ROUNDS = [
     step: "STAGE 01",
     title: "Line Up & Grip",
     description:
-      "Two teams of 6 line up on opposite sides of the rope, align with the centre mark, and get ready. Each team must stay within the 500 kg combined weight limit.",
+      "Two teams of 8 line up on opposite sides of the rope, align with the centre mark, and get ready. Each team must stay within the 500 kg combined weight limit.",
   },
   {
     step: "STAGE 02",
@@ -74,7 +74,7 @@ const ROUNDS = [
 const RULES = [
   {
     label: "Team Size & Weight",
-    text: "Each team must have 6 participants. The team's combined weight must not exceed 500 kg.",
+    text: "Each team must have 8 participants. The team's combined weight must not exceed 500 kg.",
   },
   {
     label: "Round Time",
