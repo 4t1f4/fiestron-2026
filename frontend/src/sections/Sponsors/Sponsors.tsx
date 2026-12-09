@@ -69,6 +69,45 @@ export default function Sponsors() {
             <span className="sponsor-corner sponsor-corner-br" />
           </article>
 
+          {/* MONSTER ENERGY */}
+          <article
+            className="sponsor-card"
+            tabIndex={0}
+            aria-label="Monster Energy"
+          >
+            <div className="sponsor-logo-wrapper">
+              <img
+                src="/monster-spons2.png"
+                alt="Monster Energy logo"
+                className="sponsor-logo"
+                loading="lazy"
+              />
+            </div>
+
+            <span className="sponsor-cover sponsor-cover-top" aria-hidden="true" />
+            <span className="sponsor-cover sponsor-cover-bottom" aria-hidden="true" />
+
+            <div className="sponsor-info">
+              <span className="sponsor-number">PARTNER // 02</span>
+
+              <h3>MONSTER ENERGY</h3>
+
+              <span className="sponsor-role">
+                ENERGY & LIFESTYLE PARTNER
+              </span>
+
+              <p>
+                Driven by energy, individuality and the spirit of pushing
+                limits. Monster Energy celebrates bold creativity,
+                competitive passion and those who dare to go beyond the ordinary.
+              </p>
+            </div>
+
+            <span className="sponsor-corner sponsor-corner-tl" />
+            <span className="sponsor-corner sponsor-corner-tr" />
+            <span className="sponsor-corner sponsor-corner-bl" />
+            <span className="sponsor-corner sponsor-corner-br" />
+          </article>
 
 
         </div>
