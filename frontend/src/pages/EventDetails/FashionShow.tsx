@@ -46,55 +46,65 @@ const EVENT_SPECS = [
   {
     icon: Trophy,
     label: "PRIZE",
-    value: "NA",
+  value: "Trophy prize pool",
   },
 ];
 
 const ROUNDS = [
   {
     step: "STEP 01",
-    title: "Curate 4–6 Fashion Eras",
-    description:
-      "Form a team of 4–6 participants and prepare 4 to 6 clearly distinguishable fashion themes spanning past, present, and future eras with your own costumes and accessories.",
+    title: "Form Your Team",
+    description: "Participate as a team of 3–6 members.",
   },
   {
     step: "STEP 02",
-    title: "Backstage & Track Check-In",
-    description:
-      "Submit your music tracks to the organisers in advance and report backstage prior to your scheduled performance slot.",
+    title: "Choose a Fashion Theme",
+    description: "Each team represents a selected fashion theme.",
   },
   {
     step: "STEP 03",
-    title: "Runway Showcase (5–6 Mins)",
-    description:
-      "Bring each era to life on stage within 5–6 minutes through coordinated outfits, music, choreography, and transitions with active participation from every member.",
+    title: "Team Showcase (3-4 Mins)",
+    description: "Present your fashion theme in a 3–4 minute performance.",
+  },
+  {
+    step: "STEP 04",
+    title: "Grand Finale",
+    description: "All participating teams come together for the grand finale.",
   },
 ];
 
-const RULES = [
+  const RULES = [
   {
-    label: "Team Size & Duration",
-    text: "Each group must consist of 4–6 participants and perform for 5–6 minutes. Exceeding the allotted time may result in deduction of marks.",
+    label: "Participation",
+    text: "All team members must participate in the runway.",
   },
   {
-    label: "Distinguishable Themes",
-    text: "Each group must showcase 4–6 different, clearly distinguishable fashion themes with all participants actively participating.",
+    label: "Outfits, Makeup & Accessories",
+    text: "Participants must arrange their own outfits, makeup and accessories.",
   },
   {
-    label: "Dress Code & Outfits",
-    text: "Outfits must be college-appropriate. Knee-length outfits and slits up to knee length are permitted (shorter outfits are not); off-shoulder outfits are allowed.",
+    label: "Music Tracks",
+    text: "Music tracks must be submitted before the deadline.",
   },
   {
-    label: "Costumes & Music Tracks",
-    text: "Groups must arrange their own costumes and accessories, and submit music tracks to the organisers in advance.",
+    label: "Props",
+    text: "Props require prior approval from the organisers.",
   },
   {
-    label: "Content & Prop Restrictions",
-    text: "Vulgar gestures, inappropriate lyrics, and offensive content are strictly prohibited. Dangerous, sharp, or fire-related props are not allowed.",
+    label: "Conduct & Safety",
+    text: "Inappropriate outfits, gestures and dangerous stunts are prohibited.",
   },
   {
-    label: "Backstage Reporting",
-    text: "Groups must report backstage before their scheduled performance. Judges' decision is final.",
+    label: "Discipline",
+    text: "Participants must maintain discipline and follow instructions.",
+  },
+  {
+    label: "Judges' Decisions",
+    text: "Judges' decisions will be final and binding.",
+  },
+  {
+    label: "Winner Selection",
+    text: "Judges will select the winning team based on their outfits, creativity, runway walk and overall presentation.",
   },
 ];
 
@@ -130,7 +140,7 @@ export default function FashionShow() {
           </p>
 
           <h1 className="mb-3 font-['Orbitron'] text-4xl font-extrabold uppercase tracking-wide text-white sm:text-6xl">
-            ERA UNLEASHED
+            FASHION SHOW
           </h1>
 
           <p className="max-w-2xl text-base text-[#D4CEDE] sm:text-lg">
@@ -201,7 +211,7 @@ export default function FashionShow() {
             </h3>
 
             <p className="text-base leading-8 text-[#C5C1CF]">
-              Era Unleashed is a runway journey through different generations of
+              Fashion Show is a runway journey through different generations of
               style, bringing iconic fashion eras from the past into the present
               and future. Each team of 4–6 participants showcases 4 to 6
               clearly distinguishable fashion themes through curated outfits,
