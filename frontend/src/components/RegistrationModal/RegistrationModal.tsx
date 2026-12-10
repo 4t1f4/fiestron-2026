@@ -80,7 +80,7 @@ const eventFeePlaceholders: Record<string, string> = {
   // gaming and sports events
   "BGMI": "FREE",
   "Real Cricket": "FREE",
-  "Box Cricket": "₹200",
+  "Box Cricket": "₹400",
   "Chess": "₹50",
   "Carrom": "₹50",
   "Table Tennis": "₹50",
