@@ -17,41 +17,30 @@ import {
   X,
 } from "lucide-react";
 
-type PlayerData = {
+type RegistrationData = {
   name: string;
   email: string;
+  contingentCollegeName: string;
+  prncName: string;
   mobileNumber: string;
   collegeId: File | null;
   govtId: File | null;
 };
 
-type DuoRegistrationData = {
-  contingentCollegeName: string;
-  prncName: string;
-  player1: PlayerData;
-  player2: PlayerData;
-};
-
-type PlayerKey = "player1" | "player2";
-type PlayerFileField = "collegeId" | "govtId";
+type FileField = "collegeId" | "govtId";
 
 const ENTRY_FEE = "₹50";
 const QR_IMAGE_SRC = "/payment.jpeg";
 
-const createEmptyPlayer = (): PlayerData => ({
+const initialData: RegistrationData = {
   name: "",
   email: "",
+  contingentCollegeName: "",
+  prncName: "",
   mobileNumber: "",
   collegeId: null,
   govtId: null,
-});
-
-const createInitialData = (): DuoRegistrationData => ({
-  contingentCollegeName: "",
-  prncName: "",
-  player1: createEmptyPlayer(),
-  player2: createEmptyPlayer(),
-});
+};
 
 const inputClass =
   "w-full rounded-xl border border-[#AF69FF]/25 bg-[#080510]/70 px-4 py-3 font-['Space_Grotesk',sans-serif] text-sm text-white outline-none transition-all placeholder:text-[#8A819B] focus:border-[#AF69FF] focus:ring-2 focus:ring-[#AF69FF]/15";
@@ -90,9 +79,8 @@ function convertFileToBase64(file: File | null) {
 }
 
 export default function CarromRegistration() {
-  const [formData, setFormData] = useState<DuoRegistrationData>(
-    createInitialData
-  );
+  const [formData, setFormData] =
+    useState<RegistrationData>(initialData);
   const [paymentProof, setPaymentProof] = useState<File | null>(null);
   const [transactionId, setTransactionId] = useState("");
   const [qrModalOpen, setQrModalOpen] = useState(false);
@@ -113,34 +101,25 @@ export default function CarromRegistration() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [qrModalOpen]);
 
-  function handleTeamMetaChange(e: ChangeEvent<HTMLInputElement>) {
+  function handleChange(
+    e: ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >
+  ) {
     const { name, value } = e.target;
+
     setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
   }
 
-  function handlePlayerChange(
-    playerKey: PlayerKey,
-    field: "name" | "email" | "mobileNumber",
-    value: string
-  ) {
-    setFormData((prev) => ({
-      ...prev,
-      [playerKey]: {
-        ...prev[playerKey],
-        [field]: value,
-      },
-    }));
-  }
-
-  function handlePlayerFileChange(
+  function handleFileChange(
     e: ChangeEvent<HTMLInputElement>,
-    playerKey: PlayerKey,
-    field: PlayerFileField
+    field: FileField
   ) {
     const file = e.target.files?.[0] ?? null;
+
     if (!file) return;
 
     const allowedTypes =
@@ -154,6 +133,7 @@ export default function CarromRegistration() {
           ? "Only JPG, PNG and WEBP images are allowed for the College ID Card."
           : "Only PDF, JPG, PNG and WEBP files are allowed for the Government ID."
       );
+
       e.target.value = "";
       return;
     }
@@ -166,15 +146,13 @@ export default function CarromRegistration() {
 
     setFormData((prev) => ({
       ...prev,
-      [playerKey]: {
-        ...prev[playerKey],
-        [field]: file,
-      },
+      [field]: file,
     }));
   }
 
   function handlePaymentProofChange(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0] ?? null;
+
     if (!file) return;
 
     const allowedTypes = [
@@ -188,6 +166,7 @@ export default function CarromRegistration() {
       alert(
         "Only PDF, JPG, PNG and WEBP files are allowed for the Payment Proof."
       );
+
       e.target.value = "";
       return;
     }
@@ -201,137 +180,80 @@ export default function CarromRegistration() {
     setPaymentProof(file);
   }
 
-  function renderPlayerSection(playerKey: PlayerKey, title: string, subtitle: string) {
-    const player = formData[playerKey];
-
+  function renderFileUpload(
+    label: string,
+    field: FileField,
+    accept: string,
+    helperText: string
+  ) {
     return (
-      <section className="p-6 sm:p-9">
-        <h2 className="mb-1.5 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
-          {title}
-        </h2>
-        <p className="mb-6 text-xs text-[#BCB3CB]">{subtitle}</p>
+      <div>
+        <label className={labelClass}>
+          {label}
+          <span className="ml-1 text-[#AF69FF]">*</span>
+        </label>
 
-        <div className="space-y-5">
-          <div>
-            <label className={labelClass}>
-              Full Name
-              <span className="ml-1 text-[#AF69FF]">*</span>
-            </label>
-            <input
-              type="text"
-              value={player.name}
-              onChange={(e) =>
-                handlePlayerChange(playerKey, "name", e.target.value)
-              }
-              placeholder="Enter full name"
-              className={inputClass}
-              required
+        <label className="group flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#AF69FF]/30 bg-[#080510]/60 p-4 transition-all hover:border-[#AF69FF] hover:bg-[#AF69FF]/5">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#AF69FF]/20 bg-[#AF69FF]/10">
+            <Upload
+              size={18}
+              className="text-[#D9B8FF] transition group-hover:text-white"
             />
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2">
-            <div>
-              <label className={labelClass}>
-                Email ID
-                <span className="ml-1 text-[#AF69FF]">*</span>
-              </label>
-              <input
-                type="email"
-                value={player.email}
-                onChange={(e) =>
-                  handlePlayerChange(playerKey, "email", e.target.value)
-                }
-                placeholder="Enter email ID"
-                className={inputClass}
-                required
-              />
-            </div>
+          <div className="min-w-0">
+            <p className="truncate font-['Space_Grotesk',sans-serif] text-sm text-white">
+              {formData[field]?.name || "Choose a file"}
+            </p>
 
-            <div>
-              <label className={labelClass}>
-                Mobile Number
-                <span className="ml-1 text-[#AF69FF]">*</span>
-              </label>
-              <input
-                type="tel"
-                value={player.mobileNumber}
-                onChange={(e) =>
-                  handlePlayerChange(playerKey, "mobileNumber", e.target.value)
-                }
-                placeholder="Enter mobile number"
-                className={inputClass}
-                required
-              />
-            </div>
+            <p className="mt-1 font-['Space_Grotesk',sans-serif] text-xs text-white/40">
+              {helperText} · Max 4 MB
+            </p>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2">
-            <div>
-              <label className={labelClass}>
-                College ID Card
-                <span className="ml-1 text-[#AF69FF]">*</span>
-              </label>
-              <label className="group flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#AF69FF]/30 bg-[#080510]/60 p-4 transition-all hover:border-[#AF69FF] hover:bg-[#AF69FF]/5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#AF69FF]/20 bg-[#AF69FF]/10">
-                  <Upload
-                    size={18}
-                    className="text-[#D9B8FF] transition group-hover:text-white"
-                  />
-                </div>
-                <div className="min-w-0">
-                  <p className="truncate font-['Space_Grotesk',sans-serif] text-sm text-white">
-                    {player.collegeId?.name || "Choose a file"}
-                  </p>
-                  <p className="mt-1 font-['Space_Grotesk',sans-serif] text-xs text-white/40">
-                    JPG, PNG or WEBP · Max 4 MB
-                  </p>
-                </div>
-                <input
-                  type="file"
-                  accept=".jpg,.jpeg,.png,.webp"
-                  className="hidden"
-                  required
-                  onChange={(e) =>
-                    handlePlayerFileChange(e, playerKey, "collegeId")
-                  }
-                />
-              </label>
-            </div>
+          <input
+            type="file"
+            accept={accept}
+            className="hidden"
+            required
+            onChange={(e) => handleFileChange(e, field)}
+          />
+        </label>
+      </div>
+    );
+  }
 
-            <div>
-              <label className={labelClass}>
-                Any Government ID
-                <span className="ml-1 text-[#AF69FF]">*</span>
-              </label>
-              <label className="group flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#AF69FF]/30 bg-[#080510]/60 p-4 transition-all hover:border-[#AF69FF] hover:bg-[#AF69FF]/5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#AF69FF]/20 bg-[#AF69FF]/10">
-                  <Upload
-                    size={18}
-                    className="text-[#D9B8FF] transition group-hover:text-white"
-                  />
-                </div>
-                <div className="min-w-0">
-                  <p className="truncate font-['Space_Grotesk',sans-serif] text-sm text-white">
-                    {player.govtId?.name || "Choose a file"}
-                  </p>
-                  <p className="mt-1 font-['Space_Grotesk',sans-serif] text-xs text-white/40">
-                    PDF, JPG, PNG or WEBP · Max 4 MB
-                  </p>
-                </div>
-                <input
-                  type="file"
-                  accept=".pdf,.jpg,.jpeg,.png,.webp"
-                  className="hidden"
-                  required
-                  onChange={(e) =>
-                    handlePlayerFileChange(e, playerKey, "govtId")
-                  }
-                />
-              </label>
-            </div>
-          </div>
-        </div>
-      </section>
+  function renderTextField({
+    label,
+    name,
+    type = "text",
+    placeholder,
+    required = true,
+  }: {
+    label: string;
+    name: keyof RegistrationData;
+    type?: string;
+    placeholder?: string;
+    required?: boolean;
+  }) {
+    return (
+      <div>
+        <label className={labelClass}>
+          {label}
+
+          {required && <span className="ml-1 text-[#AF69FF]">*</span>}
+        </label>
+
+        <input
+          type={type}
+          name={name}
+          value={(formData[name] as string) ?? ""}
+          onChange={handleChange}
+          placeholder={placeholder || `Enter ${label.toLowerCase()}`}
+          className={inputClass}
+          required={required}
+        />
+      </div>
     );
   }
 
@@ -350,26 +272,17 @@ export default function CarromRegistration() {
 
       const payload = {
         eventName: "Carrom",
-        participationType: "Duo (2 Participants)",
+        participationType: "1 Participant (Solo)",
         entryFee: ENTRY_FEE,
-        contingentCollegeName: formData.contingentCollegeName,
-        prncName: formData.prncName,
         transactionId: transactionId.trim(),
         paymentProof: await convertFileToBase64(paymentProof),
-        player1: {
-          name: formData.player1.name,
-          email: formData.player1.email,
-          mobileNumber: formData.player1.mobileNumber,
-          collegeId: await convertFileToBase64(formData.player1.collegeId),
-          govtId: await convertFileToBase64(formData.player1.govtId),
-        },
-        player2: {
-          name: formData.player2.name,
-          email: formData.player2.email,
-          mobileNumber: formData.player2.mobileNumber,
-          collegeId: await convertFileToBase64(formData.player2.collegeId),
-          govtId: await convertFileToBase64(formData.player2.govtId),
-        },
+        name: formData.name,
+        email: formData.email,
+        contingentCollegeName: formData.contingentCollegeName,
+        prncName: formData.prncName,
+        mobileNumber: formData.mobileNumber,
+        collegeId: await convertFileToBase64(formData.collegeId),
+        govtId: await convertFileToBase64(formData.govtId),
       };
 
       await fetch(API_URL, {
@@ -382,7 +295,7 @@ export default function CarromRegistration() {
       });
 
       setSubmitted(true);
-      setFormData(createInitialData());
+      setFormData(initialData);
       setTransactionId("");
       setPaymentProof(null);
     } catch (error) {
@@ -413,9 +326,24 @@ export default function CarromRegistration() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-sm text-sm leading-7 text-[#BCB3CB]">
-            Your Carrom duo registration and payment proof have been submitted.
+            Your Carrom registration and payment proof have been submitted.
             Thank you for registering for FIESTRON 2026!
           </p>
+
+          <div className="mt-6 rounded-xl border border-[#AF69FF]/25 bg-[#080510]/65 p-4">
+            <p className="text-xs font-medium text-[#E3CCFF]">
+              Join the official Carrom WhatsApp group for updates:
+            </p>
+            <a
+              href="https://chat.whatsapp.com/FjxJnsaGxXwDEizGcuDOCq?s=sh&p=a&iam=2"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#25D366]/40 bg-[#25D366]/15 px-5 py-2.5 font-['Orbitron',sans-serif] text-xs font-bold tracking-wider text-[#6BFF9C] transition hover:bg-[#25D366]/25"
+            >
+              JOIN WHATSAPP GROUP
+              <ArrowRight size={15} />
+            </a>
+          </div>
 
           <Link
             to="/home"
@@ -448,7 +376,7 @@ export default function CarromRegistration() {
         <div className="mx-auto mb-11 max-w-2xl text-center">
           <span className="mb-4 inline-flex items-center justify-center gap-3 font-['IBM_Plex_Mono',monospace] text-[0.7rem] font-semibold tracking-[0.28em] text-[#C9A6FF]">
             <span className="h-px w-[26px] bg-gradient-to-r from-transparent to-[#AF69FF]" />
-            GAMING & SPORTS · DUO
+            GAMING & SPORTS · 1 PARTICIPANT
             <span className="h-px w-[26px] bg-gradient-to-l from-transparent to-[#AF69FF]" />
           </span>
 
@@ -459,11 +387,11 @@ export default function CarromRegistration() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-xl text-[0.95rem] leading-[1.7] text-[#BCB3CB]">
-            Register your duo (2 participants) for Carrom at FIESTRON 2026.
+            Register as a single participant for Carrom at FIESTRON 2026.
           </p>
 
           <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#AF69FF]/30 bg-[#AF69FF]/10 px-4 py-2 font-['IBM_Plex_Mono',monospace] text-xs font-medium tracking-[0.08em] text-[#D9B8FF] shadow-[0_0_20px_rgba(175,105,255,0.12)]">
-            DUO REGISTRATION (2 PARTICIPANTS) · ENTRY FEE: ₹50
+            1 PARTICIPANT · ENTRY FEE: ₹50
           </div>
         </div>
 
@@ -472,64 +400,84 @@ export default function CarromRegistration() {
           onSubmit={handleSubmit}
           className="overflow-hidden rounded-[20px] border border-[#D9B8FF]/25 bg-gradient-to-br from-[#2A1350]/78 via-[#180D2B]/82 to-[#0F0818]/88 shadow-[0_24px_70px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-[22px]"
         >
-          {/* COLLEGE / CONTINGENT DETAILS */}
+          {/* PARTICIPANT INFORMATION */}
           <section className="p-6 sm:p-9">
             <h2 className="mb-1.5 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
-              College & Contingent Details
+              Participant Information
             </h2>
 
             <p className="mb-6 text-xs text-[#BCB3CB]">
-              Duo event (2 participants per team) · Team Entry Fee:{" "}
-              <strong>₹50</strong>.
+              1 participant only · Entry Fee: <strong>₹50</strong>.
             </p>
 
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div>
-                <label className={labelClass}>
-                  Contingent College Name (CC)
-                </label>
-                <input
-                  type="text"
-                  name="contingentCollegeName"
-                  value={formData.contingentCollegeName}
-                  onChange={handleTeamMetaChange}
-                  placeholder="Enter contingent college name"
-                  className={inputClass}
-                />
-              </div>
+            <div className="space-y-5">
+              {renderTextField({
+                label: "Name",
+                name: "name",
+              })}
 
-              <div>
-                <label className={labelClass}>Prnc Name (Optional)</label>
-                <input
-                  type="text"
-                  name="prncName"
-                  value={formData.prncName}
-                  onChange={handleTeamMetaChange}
-                  placeholder="Enter prnc name"
-                  className={inputClass}
-                />
-              </div>
+              {renderTextField({
+                label: "Email ID",
+                name: "email",
+                type: "email",
+                placeholder: "Enter email ID",
+              })}
+
+              {renderTextField({
+                label: "Contingent College Name (CC)",
+                name: "contingentCollegeName",
+                placeholder: "Enter contingent college name",
+                required: false,
+              })}
+
+              {renderTextField({
+                label: "Prnc Name (Optional)",
+                name: "prncName",
+                placeholder: "Enter prnc name",
+                required: false,
+              })}
+
+              {renderTextField({
+                label: "Mobile Number",
+                name: "mobileNumber",
+                type: "tel",
+                placeholder: "Enter mobile number",
+              })}
             </div>
           </section>
 
+          {/* DIVIDER */}
           <div className="mx-6 border-t border-[#D9B8FF]/15 sm:mx-9" />
 
-          {/* PLAYER 1 */}
-          {renderPlayerSection(
-            "player1",
-            "Participant 1 (Team Lead)",
-            "Enter details and upload College ID & Government ID for Participant 1."
-          )}
+          {/* DOCUMENT UPLOADS */}
+          <section className="p-6 sm:p-9">
+            <h2 className="mb-2 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
+              Document Uploads
+            </h2>
 
-          <div className="mx-6 border-t border-[#D9B8FF]/15 sm:mx-9" />
+            <p className="mb-6 text-sm leading-7 text-[#BCB3CB]">
+              Upload your College ID Card and any valid Government ID. Both
+              documents are mandatory.
+            </p>
 
-          {/* PLAYER 2 */}
-          {renderPlayerSection(
-            "player2",
-            "Participant 2 (Partner)",
-            "Enter details and upload College ID & Government ID for Participant 2."
-          )}
+            <div className="grid gap-5 sm:grid-cols-2">
+              {renderFileUpload(
+                "College ID Card",
+                "collegeId",
+                ".jpg,.jpeg,.png,.webp",
+                "JPG, PNG or WEBP"
+              )}
 
+              {renderFileUpload(
+                "Any Government ID",
+                "govtId",
+                ".pdf,.jpg,.jpeg,.png,.webp",
+                "PDF, JPG, PNG or WEBP"
+              )}
+            </div>
+          </section>
+
+          {/* DIVIDER */}
           <div className="mx-6 border-t border-[#D9B8FF]/15 sm:mx-9" />
 
           {/* PAYMENT QR CODE & PROOF SECTION */}
@@ -540,7 +488,7 @@ export default function CarromRegistration() {
 
             <p className="mb-6 text-sm leading-7 text-[#BCB3CB]">
               Tap the QR code to view it large and scan to pay the{" "}
-              <strong>₹50</strong> team entry fee, then upload your payment
+              <strong>₹50</strong> entry fee, then upload your payment
               screenshot/receipt.
             </p>
 
@@ -634,8 +582,8 @@ export default function CarromRegistration() {
           {/* SUBMIT */}
           <div className="p-6 text-center sm:p-9">
             <p className="mb-5 text-xs text-white/40">
-              Entry Fee: ₹50 · Duo registration (2 participants). Please review
-              both participants&apos; details and payment proof before submitting.
+              Entry Fee: ₹50 · 1 participant. Please review your details and
+              payment proof before submitting.
             </p>
 
             <button
@@ -644,14 +592,14 @@ export default function CarromRegistration() {
               className="inline-flex w-full items-center justify-center gap-3 rounded-[10px] border border-[#D9B8FF]/32 bg-gradient-to-r from-[#7A2FD6] to-[#AF69FF] px-8 py-4 font-['Orbitron',sans-serif] text-[0.85rem] font-bold tracking-[0.06em] text-white shadow-[0_8px_30px_rgba(145,71,255,0.2)] transition hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_10px_28px_rgba(145,71,255,0.38)] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
             >
               {submitting ? "SUBMITTING..." : "SUBMIT REGISTRATION"}
+
               <ArrowRight size={17} />
             </button>
 
             {submitting && (
               <p className="mt-4 animate-pulse font-['IBM_Plex_Mono',monospace] text-xs font-medium text-[#D9B8FF]">
-                Hang tight — uploading both players&apos; IDs and payment proof
-                takes a few moments. Your registration is going through, so
-                please don&apos;t close or refresh this tab.
+                Uploading your IDs and payment proof — hang on for a few
+                seconds and don&apos;t refresh this page.
               </p>
             )}
 
@@ -692,7 +640,7 @@ export default function CarromRegistration() {
             </button>
 
             <p className="font-['IBM_Plex_Mono',monospace] text-xs font-semibold tracking-[0.22em] text-[#C9A6FF]">
-              CARROM · DUO
+              CARROM
             </p>
             <h3 className="mt-1 font-['Orbitron',sans-serif] text-lg font-bold text-white">
               SCAN TO PAY ₹50
