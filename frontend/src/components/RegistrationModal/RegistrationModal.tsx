@@ -85,6 +85,7 @@ const eventFeePlaceholders: Record<string, string> = {
   "Carrom": "₹50",
   "Table Tennis": "₹50",
   "Tug of War": "₹200",
+  "FIFA": "₹50"
 };
 
 const DEFAULT_FEE_PLACEHOLDER = "FEE TBA";
