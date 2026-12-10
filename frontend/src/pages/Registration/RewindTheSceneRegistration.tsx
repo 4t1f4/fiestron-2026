@@ -332,6 +332,22 @@ export default function RewindTheSceneRegistration() {
             Thank you for registering for FIESTRON 2026!
           </p>
 
+
+          <div className="mt-6 rounded-xl border border-[#AF69FF]/25 bg-[#080510]/65 p-4">
+            <p className="text-xs font-medium text-[#E3CCFF]">
+              Join the official Rewind the Scene WhatsApp group for updates:
+            </p>
+            <a
+              href="https://chat.whatsapp.com/I9k8VL6D8Kq4RcBJZg2Fw0?s=sw&p=a&iam=2"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#25D366]/40 bg-[#25D366]/15 px-5 py-2.5 font-['Orbitron',sans-serif] text-xs font-bold tracking-wider text-[#6BFF9C] transition hover:bg-[#25D366]/25"
+            >
+              JOIN WHATSAPP GROUP
+              <ArrowRight size={15} />
+            </a>
+          </div>
+
           <Link
             to="/home"
             className="mt-9 inline-flex items-center gap-2 rounded-xl border border-[#D9B8FF]/30 bg-gradient-to-r from-[#7A2FD6] to-[#AF69FF] px-7 py-3 font-['Orbitron',sans-serif] text-xs font-bold tracking-wider text-white transition hover:brightness-110 hover:shadow-[0_0_25px_rgba(175,105,255,0.25)]"
