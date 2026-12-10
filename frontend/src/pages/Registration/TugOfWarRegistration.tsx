@@ -17,15 +17,11 @@ import {
   X,
 } from "lucide-react";
 
-type MemberEntry = {
+type PlayerEntry = {
   name: string;
-  email: string;
-  mobileNumber: string;
-  collegeId: File | null;
-  govtId: File | null;
 };
 
-type MemberKey =
+type PlayerKey =
   | "player1"
   | "player2"
   | "player3"
@@ -34,8 +30,7 @@ type MemberKey =
   | "player6"
   | "substitutePlayer";
 
-type MemberTextField = "name" | "email" | "mobileNumber";
-type MemberFileField = "collegeId" | "govtId";
+type FileField = "collegeId" | "govtId";
 
 type RegistrationData = {
   teamName: string;
@@ -44,24 +39,22 @@ type RegistrationData = {
   captainMobileNumber: string;
   contingentCollegeName: string;
   prncName: string;
-  player1: MemberEntry;
-  player2: MemberEntry;
-  player3: MemberEntry;
-  player4: MemberEntry;
-  player5: MemberEntry;
-  player6: MemberEntry;
-  substitutePlayer: MemberEntry;
+  captainCollegeId: File | null;
+  captainGovtId: File | null;
+  player1: PlayerEntry;
+  player2: PlayerEntry;
+  player3: PlayerEntry;
+  player4: PlayerEntry;
+  player5: PlayerEntry;
+  player6: PlayerEntry;
+  substitutePlayer: PlayerEntry;
 };
 
 const ENTRY_FEE = "₹200";
 const QR_IMAGE_SRC = "/payment.jpeg";
 
-const createEmptyMember = (): MemberEntry => ({
+const createEmptyPlayer = (): PlayerEntry => ({
   name: "",
-  email: "",
-  mobileNumber: "",
-  collegeId: null,
-  govtId: null,
 });
 
 const createInitialData = (): RegistrationData => ({
@@ -71,16 +64,18 @@ const createInitialData = (): RegistrationData => ({
   captainMobileNumber: "",
   contingentCollegeName: "",
   prncName: "",
-  player1: createEmptyMember(),
-  player2: createEmptyMember(),
-  player3: createEmptyMember(),
-  player4: createEmptyMember(),
-  player5: createEmptyMember(),
-  player6: createEmptyMember(),
-  substitutePlayer: createEmptyMember(),
+  captainCollegeId: null,
+  captainGovtId: null,
+  player1: createEmptyPlayer(),
+  player2: createEmptyPlayer(),
+  player3: createEmptyPlayer(),
+  player4: createEmptyPlayer(),
+  player5: createEmptyPlayer(),
+  player6: createEmptyPlayer(),
+  substitutePlayer: createEmptyPlayer(),
 });
 
-const MAIN_PLAYERS: { key: MemberKey; label: string }[] = [
+const MAIN_PLAYERS: { key: PlayerKey; label: string }[] = [
   { key: "player1", label: "Player 1" },
   { key: "player2", label: "Player 2" },
   { key: "player3", label: "Player 3" },
@@ -125,16 +120,6 @@ function convertFileToBase64(file: File | null) {
   });
 }
 
-async function serializeMember(member: MemberEntry) {
-  return {
-    name: member.name.trim(),
-    email: member.email.trim(),
-    mobileNumber: member.mobileNumber.trim(),
-    collegeId: await convertFileToBase64(member.collegeId),
-    govtId: await convertFileToBase64(member.govtId),
-  };
-}
-
 export default function TugOfWarRegistration() {
   const [formData, setFormData] =
     useState<RegistrationData>(createInitialData);
@@ -171,29 +156,14 @@ export default function TugOfWarRegistration() {
     }));
   }
 
-  function handleMemberTextChange(
-    memberKey: MemberKey,
-    field: MemberTextField,
-    value: string
-  ) {
-    setFormData((prev) => ({
-      ...prev,
-      [memberKey]: {
-        ...prev[memberKey],
-        [field]: value,
-      },
-    }));
-  }
-
-  function handleMemberFileChange(
+  function handleCaptainFileChange(
     e: ChangeEvent<HTMLInputElement>,
-    memberKey: MemberKey,
-    field: MemberFileField
+    field: FileField
   ) {
     const file = e.target.files?.[0] ?? null;
     if (!file) return;
 
-    const allowedTypes =
+    const validMimeTypes =
       field === "collegeId"
         ? ["image/jpeg", "image/png", "image/webp"]
         : [
@@ -203,7 +173,7 @@ export default function TugOfWarRegistration() {
             "image/webp",
           ];
 
-    if (!allowedTypes.includes(file.type)) {
+    if (!validMimeTypes.includes(file.type)) {
       alert(
         field === "collegeId"
           ? "Only JPG, PNG and WEBP images are allowed for the College ID Card."
@@ -219,11 +189,20 @@ export default function TugOfWarRegistration() {
       return;
     }
 
+    const stateKey =
+      field === "collegeId" ? "captainCollegeId" : "captainGovtId";
+
     setFormData((prev) => ({
       ...prev,
-      [memberKey]: {
-        ...prev[memberKey],
-        [field]: file,
+      [stateKey]: file,
+    }));
+  }
+
+  function handlePlayerNameChange(playerKey: PlayerKey, value: string) {
+    setFormData((prev) => ({
+      ...prev,
+      [playerKey]: {
+        name: value,
       },
     }));
   }
@@ -256,148 +235,34 @@ export default function TugOfWarRegistration() {
     setPaymentProof(file);
   }
 
-  function renderMemberBlock(
-    memberKey: MemberKey,
+  function renderPlayerNameBlock(
+    playerKey: PlayerKey,
     heading: string,
     required: boolean
   ) {
-    const member = formData[memberKey];
+    const player = formData[playerKey];
 
     return (
-      <div className="rounded-2xl border border-[#D9B8FF]/15 bg-[#080510]/55 p-5 sm:p-6">
-        <h3 className="mb-4 font-['Orbitron',sans-serif] text-sm font-bold tracking-wide text-[#E3CCFF]">
-          {heading}
+      <div className="rounded-2xl border border-[#D9B8FF]/15 bg-[#080510]/55 p-4 sm:p-5">
+        <label className={labelClass}>
+          {heading} — Full Name
           {!required && (
             <span className="ml-2 font-['Space_Grotesk',sans-serif] text-xs font-normal text-[#8A819B]">
               (Optional)
             </span>
           )}
-        </h3>
-
-        <div className="space-y-4">
-          <div>
-            <label className={labelClass}>
-              Full Name
-              {required && <span className="ml-1 text-[#AF69FF]">*</span>}
-            </label>
-            <input
-              type="text"
-              value={member.name}
-              onChange={(e) =>
-                handleMemberTextChange(memberKey, "name", e.target.value)
-              }
-              placeholder="Enter full name"
-              className={inputClass}
-              required={required}
-            />
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label className={labelClass}>
-                Email ID
-                {required && <span className="ml-1 text-[#AF69FF]">*</span>}
-              </label>
-              <input
-                type="email"
-                value={member.email}
-                onChange={(e) =>
-                  handleMemberTextChange(memberKey, "email", e.target.value)
-                }
-                placeholder="Enter email ID"
-                className={inputClass}
-                required={required}
-              />
-            </div>
-
-            <div>
-              <label className={labelClass}>
-                Mobile Number
-                {required && <span className="ml-1 text-[#AF69FF]">*</span>}
-              </label>
-              <input
-                type="tel"
-                value={member.mobileNumber}
-                onChange={(e) =>
-                  handleMemberTextChange(
-                    memberKey,
-                    "mobileNumber",
-                    e.target.value
-                  )
-                }
-                placeholder="Enter mobile number"
-                className={inputClass}
-                required={required}
-              />
-            </div>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label className={labelClass}>
-                College ID Card
-                {required && <span className="ml-1 text-[#AF69FF]">*</span>}
-              </label>
-              <label className="group flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#AF69FF]/30 bg-[#080510]/60 p-4 transition-all hover:border-[#AF69FF] hover:bg-[#AF69FF]/5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#AF69FF]/20 bg-[#AF69FF]/10">
-                  <Upload
-                    size={18}
-                    className="text-[#D9B8FF] transition group-hover:text-white"
-                  />
-                </div>
-                <div className="min-w-0">
-                  <p className="truncate font-['Space_Grotesk',sans-serif] text-sm text-white">
-                    {member.collegeId?.name || "Choose a file"}
-                  </p>
-                  <p className="mt-1 font-['Space_Grotesk',sans-serif] text-xs text-white/40">
-                    JPG, PNG or WEBP · Max 4 MB
-                  </p>
-                </div>
-                <input
-                  type="file"
-                  accept=".jpg,.jpeg,.png,.webp"
-                  className="hidden"
-                  required={required}
-                  onChange={(e) =>
-                    handleMemberFileChange(e, memberKey, "collegeId")
-                  }
-                />
-              </label>
-            </div>
-
-            <div>
-              <label className={labelClass}>
-                Any Government ID
-                {required && <span className="ml-1 text-[#AF69FF]">*</span>}
-              </label>
-              <label className="group flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#AF69FF]/30 bg-[#080510]/60 p-4 transition-all hover:border-[#AF69FF] hover:bg-[#AF69FF]/5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#AF69FF]/20 bg-[#AF69FF]/10">
-                  <Upload
-                    size={18}
-                    className="text-[#D9B8FF] transition group-hover:text-white"
-                  />
-                </div>
-                <div className="min-w-0">
-                  <p className="truncate font-['Space_Grotesk',sans-serif] text-sm text-white">
-                    {member.govtId?.name || "Choose a file"}
-                  </p>
-                  <p className="mt-1 font-['Space_Grotesk',sans-serif] text-xs text-white/40">
-                    PDF, JPG, PNG or WEBP · Max 4 MB
-                  </p>
-                </div>
-                <input
-                  type="file"
-                  accept=".pdf,.jpg,.jpeg,.png,.webp"
-                  className="hidden"
-                  required={required}
-                  onChange={(e) =>
-                    handleMemberFileChange(e, memberKey, "govtId")
-                  }
-                />
-              </label>
-            </div>
-          </div>
-        </div>
+          {required && <span className="ml-1 text-[#AF69FF]">*</span>}
+        </label>
+        <input
+          type="text"
+          value={player.name}
+          onChange={(e) =>
+            handlePlayerNameChange(playerKey, e.target.value)
+          }
+          placeholder={`Enter ${heading.toLowerCase()} full name`}
+          className={inputClass}
+          required={required}
+        />
       </div>
     );
   }
@@ -415,10 +280,12 @@ export default function TugOfWarRegistration() {
     try {
       setSubmitting(true);
 
-      const serializedPlayers = await Promise.all(
-        MAIN_PLAYERS.map((p) => serializeMember(formData[p.key]))
-      );
-      const serializedSub = await serializeMember(formData.substitutePlayer);
+      const serializedPlayers = MAIN_PLAYERS.map((p) => ({
+        name: formData[p.key].name.trim(),
+      }));
+      const serializedSub = {
+        name: formData.substitutePlayer.name.trim(),
+      };
 
       const payload = {
         eventName: "Tug of War",
@@ -432,6 +299,10 @@ export default function TugOfWarRegistration() {
         captainMobileNumber: formData.captainMobileNumber.trim(),
         contingentCollegeName: formData.contingentCollegeName.trim(),
         prncName: formData.prncName.trim(),
+        captainCollegeId: await convertFileToBase64(
+          formData.captainCollegeId
+        ),
+        captainGovtId: await convertFileToBase64(formData.captainGovtId),
         players: serializedPlayers,
         player1: serializedPlayers[0],
         player2: serializedPlayers[1],
@@ -485,6 +356,21 @@ export default function TugOfWarRegistration() {
             Your Tug of War team registration and payment proof have been
             submitted. Thank you for registering for FIESTRON 2026!
           </p>
+
+          <div className="mt-6 rounded-xl border border-[#AF69FF]/25 bg-[#080510]/65 p-4">
+            <p className="text-xs font-medium text-[#E3CCFF]">
+              Join the official Tug of War WhatsApp group for match updates:
+            </p>
+            <a
+              href="https://chat.whatsapp.com/FCXdKuNlFo53Jze758331S?s=sw&p=a&iam=2"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#25D366]/40 bg-[#25D366]/15 px-5 py-2.5 font-['Orbitron',sans-serif] text-xs font-bold tracking-wider text-[#6BFF9C] transition hover:bg-[#25D366]/25"
+            >
+              JOIN WHATSAPP GROUP
+              <ArrowRight size={15} />
+            </a>
+          </div>
 
           <Link
             to="/home"
@@ -546,8 +432,8 @@ export default function TugOfWarRegistration() {
             </h2>
 
             <p className="mb-6 text-xs text-[#BCB3CB]">
-              6 players + 1 optional substitute per team · Entry Fee:{" "}
-              <strong>₹200</strong>.
+              Full contact details & IDs are required for the Captain · Entry
+              Fee: <strong>₹200</strong>.
             </p>
 
             <div className="space-y-5">
@@ -585,7 +471,7 @@ export default function TugOfWarRegistration() {
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label className={labelClass}>
-                    Email ID
+                    Captain Email ID
                     <span className="ml-1 text-[#AF69FF]">*</span>
                   </label>
                   <input
@@ -601,7 +487,7 @@ export default function TugOfWarRegistration() {
 
                 <div>
                   <label className={labelClass}>
-                    Mobile Number
+                    Captain Mobile Number
                     <span className="ml-1 text-[#AF69FF]">*</span>
                   </label>
                   <input
@@ -643,28 +529,94 @@ export default function TugOfWarRegistration() {
                   />
                 </div>
               </div>
+
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label className={labelClass}>
+                    Captain College ID Card
+                    <span className="ml-1 text-[#AF69FF]">*</span>
+                  </label>
+                  <label className="group flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#AF69FF]/30 bg-[#080510]/60 p-4 transition-all hover:border-[#AF69FF] hover:bg-[#AF69FF]/5">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#AF69FF]/20 bg-[#AF69FF]/10">
+                      <Upload
+                        size={18}
+                        className="text-[#D9B8FF] transition group-hover:text-white"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="truncate font-['Space_Grotesk',sans-serif] text-sm text-white">
+                        {formData.captainCollegeId?.name || "Choose a file"}
+                      </p>
+                      <p className="mt-1 font-['Space_Grotesk',sans-serif] text-xs text-white/40">
+                        JPG, PNG or WEBP · Max 4 MB
+                      </p>
+                    </div>
+                    <input
+                      type="file"
+                      accept=".jpg,.jpeg,.png,.webp"
+                      className="hidden"
+                      required
+                      onChange={(e) =>
+                        handleCaptainFileChange(e, "collegeId")
+                      }
+                    />
+                  </label>
+                </div>
+
+                <div>
+                  <label className={labelClass}>
+                    Captain Any Government ID
+                    <span className="ml-1 text-[#AF69FF]">*</span>
+                  </label>
+                  <label className="group flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#AF69FF]/30 bg-[#080510]/60 p-4 transition-all hover:border-[#AF69FF] hover:bg-[#AF69FF]/5">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#AF69FF]/20 bg-[#AF69FF]/10">
+                      <Upload
+                        size={18}
+                        className="text-[#D9B8FF] transition group-hover:text-white"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="truncate font-['Space_Grotesk',sans-serif] text-sm text-white">
+                        {formData.captainGovtId?.name || "Choose a file"}
+                      </p>
+                      <p className="mt-1 font-['Space_Grotesk',sans-serif] text-xs text-white/40">
+                        PDF, JPG, PNG or WEBP · Max 4 MB
+                      </p>
+                    </div>
+                    <input
+                      type="file"
+                      accept=".pdf,.jpg,.jpeg,.png,.webp"
+                      className="hidden"
+                      required
+                      onChange={(e) =>
+                        handleCaptainFileChange(e, "govtId")
+                      }
+                    />
+                  </label>
+                </div>
+              </div>
             </div>
           </section>
 
           <div className="mx-6 border-t border-[#D9B8FF]/15 sm:mx-9" />
 
-          {/* EACH PARTICIPANT DETAILS & IDs */}
+          {/* PLAYERS NAMES ONLY */}
           <section className="p-6 sm:p-9">
             <h2 className="mb-1.5 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
-              Participants Details & IDs (6 Players + 1 Substitute)
+              Squad Names (6 Players + 1 Substitute)
             </h2>
 
             <p className="mb-6 text-xs text-[#BCB3CB]">
-              Enter details and upload College ID & Government ID for each of
-              the 6 players (and substitute if applicable).
+              Only full names are required for the remaining players (and
+              optional substitute).
             </p>
 
-            <div className="space-y-5">
+            <div className="grid gap-4 sm:grid-cols-2">
               {MAIN_PLAYERS.map((player) =>
-                renderMemberBlock(player.key, player.label, true)
+                renderPlayerNameBlock(player.key, player.label, true)
               )}
 
-              {renderMemberBlock(
+              {renderPlayerNameBlock(
                 "substitutePlayer",
                 "Substitute Player",
                 false
@@ -774,8 +726,8 @@ export default function TugOfWarRegistration() {
 
           <div className="p-6 text-center sm:p-9">
             <p className="mb-5 text-xs text-white/40">
-              Entry Fee: ₹200 · 6 players + 1 optional substitute. Please review
-              all participant details, IDs, and payment proof before submitting.
+              Entry Fee: ₹200 · Captain details & IDs + squad names. Please
+              review everything before submitting.
             </p>
 
             <button
@@ -789,9 +741,9 @@ export default function TugOfWarRegistration() {
 
             {submitting && (
               <p className="mt-4 animate-pulse font-['IBM_Plex_Mono',monospace] text-xs font-medium text-[#D9B8FF]">
-                Please wait a moment — uploading IDs and payment proof for the
-                full squad takes a little time, your registration will go
-                through. Please do not close or refresh this page.
+                Please wait a moment — uploading Captain IDs and payment proof
+                takes a little time, your registration will go through. Please do
+                not close or refresh this page.
               </p>
             )}
 
