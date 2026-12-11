@@ -35,7 +35,7 @@ const EVENT_SPECS = [
   {
     icon: Users,
     label: "PARTICIPATION",
-    value: "Team(8 participants per team",
+    value: "6 Players (+1 Sub)",
   },
   {
     icon: Ticket,
@@ -45,7 +45,7 @@ const EVENT_SPECS = [
   {
     icon: Trophy,
     label: "PRIZE",
-    value: "Trophy prize pool",
+    value: "₹1000 & Certificate",
   },
 ];
 
@@ -269,6 +269,7 @@ export default function TugOfWar() {
             ))}
           </div>
         </section>
+                
 
         {/* Registration button */}
         <div id="register">
