@@ -1,5 +1,6 @@
 import {
   useState,
+  useEffect,
   type FormEvent,
   type ChangeEvent,
 } from "react";
@@ -14,7 +15,12 @@ import {
   Plus,
   Trash2,
   Users,
+  QrCode,
+  Maximize2,
+  X,
 } from "lucide-react";
+
+type RegistrationMode = "solo" | "team";
 
 type MemberData = {
   name: string;
@@ -28,8 +34,15 @@ type MemberData = {
 
 type FileField = "collegeId" | "govtId";
 
+const SOLO_ENTRY_FEE = "₹50";
+const TEAM_ENTRY_FEE = "₹100";
+const QR_IMAGE_SRC = "/payment.jpeg";
 const MIN_TEAM_SIZE = 3;
 const MAX_TEAM_SIZE = 6;
+
+function getEntryFee(mode: RegistrationMode) {
+  return mode === "solo" ? SOLO_ENTRY_FEE : TEAM_ENTRY_FEE;
+}
 
 function createEmptyMember(): MemberData {
   return {
@@ -43,8 +56,9 @@ function createEmptyMember(): MemberData {
   };
 }
 
-function createInitialMembers(): MemberData[] {
-  return Array.from({ length: MIN_TEAM_SIZE }, () => createEmptyMember());
+function createInitialMembers(mode: RegistrationMode): MemberData[] {
+  const count = mode === "solo" ? 1 : MIN_TEAM_SIZE;
+  return Array.from({ length: count }, () => createEmptyMember());
 }
 
 const inputClass =
@@ -84,11 +98,46 @@ function convertFileToBase64(file: File | null) {
 }
 
 export default function FashionShowRegistration() {
+  const [mode, setMode] = useState<RegistrationMode>("team");
   const [teamName, setTeamName] = useState("");
-  const [members, setMembers] = useState<MemberData[]>(createInitialMembers);
+  const [members, setMembers] = useState<MemberData[]>(() =>
+    createInitialMembers("team")
+  );
+  const [paymentProof, setPaymentProof] = useState<File | null>(null);
+  const [transactionId, setTransactionId] = useState("");
+  const [qrModalOpen, setQrModalOpen] = useState(false);
 
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+
+  const activeEntryFee = getEntryFee(mode);
+
+  useEffect(() => {
+    if (!qrModalOpen) return;
+
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setQrModalOpen(false);
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [qrModalOpen]);
+
+  function handleModeChange(nextMode: RegistrationMode) {
+    setMode(nextMode);
+    if (nextMode === "solo") {
+      setTeamName("");
+      setMembers([createEmptyMember()]);
+    } else {
+      setMembers((prev) =>
+        prev.length >= MIN_TEAM_SIZE
+          ? prev.slice(0, MAX_TEAM_SIZE)
+          : Array.from({ length: MIN_TEAM_SIZE }, () => createEmptyMember())
+      );
+    }
+  }
 
   function setTeamSize(nextSize: number) {
     const clamped = Math.min(MAX_TEAM_SIZE, Math.max(MIN_TEAM_SIZE, nextSize));
@@ -208,6 +257,34 @@ export default function FashionShowRegistration() {
     );
   }
 
+  function handlePaymentProofChange(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0] ?? null;
+    if (!file) return;
+
+    const allowedTypes = [
+      "application/pdf",
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+      alert(
+        "Only PDF, JPG, PNG and WEBP files are allowed for the Payment Proof."
+      );
+      e.target.value = "";
+      return;
+    }
+
+    if (file.size > 4 * 1024 * 1024) {
+      alert("File size must not exceed 4 MB.");
+      e.target.value = "";
+      return;
+    }
+
+    setPaymentProof(file);
+  }
+
   function renderFileUpload(
     index: number,
     label: string,
@@ -294,7 +371,10 @@ export default function FashionShowRegistration() {
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
-    if (members.length < MIN_TEAM_SIZE || members.length > MAX_TEAM_SIZE) {
+    if (
+      mode === "team" &&
+      (members.length < MIN_TEAM_SIZE || members.length > MAX_TEAM_SIZE)
+    ) {
       alert(
         `Era Unleashed requires ${MIN_TEAM_SIZE} to ${MAX_TEAM_SIZE} participants per team.`
       );
@@ -324,13 +404,38 @@ export default function FashionShowRegistration() {
         }))
       );
 
+      const lead = serializedMembers[0] || {
+        name: "",
+        email: "",
+        contingentCollegeName: "",
+        prncName: "",
+        mobileNumber: "",
+        collegeId: null,
+        govtId: null,
+      };
+
+      const participationType =
+        mode === "solo"
+          ? "1 Participant (Solo)"
+          : `Team (${serializedMembers.length} Members · 3–6 per team)`;
+
       const payload = {
         eventName: "Era Unleashed",
-        participationMode: "Team",
-        participationType: `Team (${members.length} Members · 3–6 per team)`,
-        entryFee: "FREE",
-        teamName: teamName.trim(),
-        teamSize: members.length,
+        participationMode: mode === "solo" ? "Solo" : "Team",
+        participationType,
+        entryFee: getEntryFee(mode),
+        mode,
+        teamName: mode === "team" ? teamName.trim() : "",
+        teamSize: mode === "team" ? serializedMembers.length : 1,
+        name: lead.name,
+        email: lead.email,
+        contingentCollegeName: lead.contingentCollegeName,
+        prncName: lead.prncName,
+        mobileNumber: lead.mobileNumber,
+        collegeId: lead.collegeId,
+        govtId: lead.govtId,
+        transactionId: transactionId.trim(),
+        paymentProof: await convertFileToBase64(paymentProof),
         members: serializedMembers,
       };
 
@@ -344,8 +449,11 @@ export default function FashionShowRegistration() {
       });
 
       setSubmitted(true);
+      setMode("team");
       setTeamName("");
-      setMembers(createInitialMembers());
+      setTransactionId("");
+      setPaymentProof(null);
+      setMembers(createInitialMembers("team"));
     } catch (error) {
       console.error("Registration error:", error);
       alert("Unable to submit your registration. Please try again.");
@@ -376,8 +484,8 @@ export default function FashionShowRegistration() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-sm text-sm leading-7 text-[#BCB3CB]">
-            Your Era Unleashed team registration has been submitted.
-            Thank you for registering for FIESTRON 2026!
+            Your Era Unleashed registration and payment proof have been
+            submitted. Thank you for registering for FIESTRON 2026!
           </p>
 
           <div className="mt-6 rounded-xl border border-[#AF69FF]/25 bg-[#080510]/65 p-4">
@@ -424,7 +532,7 @@ export default function FashionShowRegistration() {
           <span className="mb-4 inline-flex items-center justify-center gap-3 font-['IBM_Plex_Mono',monospace] text-[0.7rem] font-semibold tracking-[0.28em] text-[#C9A6FF]">
             <span className="h-px w-[26px] bg-gradient-to-r from-transparent to-[#AF69FF]" />
 
-            NON-TECHNICAL EVENT · TEAM
+            NON-TECHNICAL EVENT · SOLO OR 3–6 MEMBERS
 
             <span className="h-px w-[26px] bg-gradient-to-l from-transparent to-[#AF69FF]" />
           </span>
@@ -437,11 +545,12 @@ export default function FashionShowRegistration() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-xl text-[0.95rem] leading-[1.7] text-[#BCB3CB]">
-            Register your team for Era Unleashed at FIESTRON 2026.
+            Register solo or with a team of 3–6 members for Era Unleashed
+            at FIESTRON 2026.
           </p>
 
           <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#AF69FF]/30 bg-[#AF69FF]/10 px-4 py-2 font-['IBM_Plex_Mono',monospace] text-xs font-medium tracking-[0.08em] text-[#D9B8FF] shadow-[0_0_20px_rgba(175,105,255,0.12)]">
-            3–6 PARTICIPANTS PER TEAM · NO ENTRY FEE
+            SOLO: {SOLO_ENTRY_FEE} · TEAM (3–6): {TEAM_ENTRY_FEE}
           </div>
         </div>
 
@@ -451,61 +560,99 @@ export default function FashionShowRegistration() {
         >
           <section className="p-6 sm:p-9">
             <h2 className="mb-1.5 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
-              Team Details
+              Participation Details
             </h2>
 
             <p className="mb-6 text-xs text-[#BCB3CB]">
-              3–6 participants per team · No entry fee required. Select between 3
-              and 6 members or use <strong>+ Add</strong> below.
+              Solo entry fee: <strong>{SOLO_ENTRY_FEE}</strong> · Team (3–6
+              members) entry fee: <strong>{TEAM_ENTRY_FEE}</strong>.
             </p>
 
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div>
-                <label className={labelClass}>
-                  Team Name
-                  <span className="ml-1 text-[#AF69FF]">*</span>
-                </label>
+            <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <button
+                type="button"
+                onClick={() => handleModeChange("solo")}
+                className={`rounded-xl border px-4 py-3 text-left transition-all ${
+                  mode === "solo"
+                    ? "border-[#AF69FF] bg-[#AF69FF]/15 shadow-[0_0_20px_rgba(175,105,255,0.2)]"
+                    : "border-[#AF69FF]/25 bg-[#080510]/60 hover:border-[#AF69FF]/50"
+                }`}
+              >
+                <span className="block font-['Orbitron',sans-serif] text-xs font-bold tracking-wider text-white">
+                  SOLO
+                </span>
+                <span className="mt-1 block text-xs text-[#BCB3CB]">
+                  1 participant · Entry fee: {SOLO_ENTRY_FEE}
+                </span>
+              </button>
 
-                <input
-                  type="text"
-                  value={teamName}
-                  onChange={(e) => setTeamName(e.target.value)}
-                  placeholder="Enter team name"
-                  className={inputClass}
-                  required
-                />
-              </div>
+              <button
+                type="button"
+                onClick={() => handleModeChange("team")}
+                className={`rounded-xl border px-4 py-3 text-left transition-all ${
+                  mode === "team"
+                    ? "border-[#AF69FF] bg-[#AF69FF]/15 shadow-[0_0_20px_rgba(175,105,255,0.2)]"
+                    : "border-[#AF69FF]/25 bg-[#080510]/60 hover:border-[#AF69FF]/50"
+                }`}
+              >
+                <span className="block font-['Orbitron',sans-serif] text-xs font-bold tracking-wider text-white">
+                  TEAM (3–6 MEMBERS)
+                </span>
+                <span className="mt-1 block text-xs text-[#BCB3CB]">
+                  3 to 6 participants · Entry fee: {TEAM_ENTRY_FEE}
+                </span>
+              </button>
+            </div>
 
-              <div>
-                <label className={labelClass}>
-                  Number of Team Members (3–6)
-                  <span className="ml-1 text-[#AF69FF]">*</span>
-                </label>
+            {mode === "team" && (
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label className={labelClass}>
+                    Team Name
+                    <span className="ml-1 text-[#AF69FF]">*</span>
+                  </label>
 
-                <div className="flex items-center gap-2.5">
                   <input
-                    type="number"
-                    min={MIN_TEAM_SIZE}
-                    max={MAX_TEAM_SIZE}
-                    value={members.length}
-                    onChange={handleMemberCountChange}
+                    type="text"
+                    value={teamName}
+                    onChange={(e) => setTeamName(e.target.value)}
+                    placeholder="Enter team name"
                     className={inputClass}
                     required
                   />
+                </div>
 
-                  <button
-                    type="button"
-                    onClick={handleAddMember}
-                    disabled={members.length >= MAX_TEAM_SIZE}
-                    title="Add another team member (max 6)"
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#AF69FF]/40 bg-[#AF69FF]/15 px-4 py-3 font-['IBM_Plex_Mono',monospace] text-xs font-semibold text-[#E3CCFF] transition hover:border-[#AF69FF] hover:bg-[#AF69FF]/25 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
-                  >
-                    <Plus size={16} />
-                    <span>ADD</span>
-                  </button>
+                <div>
+                  <label className={labelClass}>
+                    Number of Team Members (3–6)
+                    <span className="ml-1 text-[#AF69FF]">*</span>
+                  </label>
+
+                  <div className="flex items-center gap-2.5">
+                    <input
+                      type="number"
+                      min={MIN_TEAM_SIZE}
+                      max={MAX_TEAM_SIZE}
+                      value={members.length}
+                      onChange={handleMemberCountChange}
+                      className={inputClass}
+                      required
+                    />
+
+                    <button
+                      type="button"
+                      onClick={handleAddMember}
+                      disabled={members.length >= MAX_TEAM_SIZE}
+                      title="Add another team member (max 6)"
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#AF69FF]/40 bg-[#AF69FF]/15 px-4 py-3 font-['IBM_Plex_Mono',monospace] text-xs font-semibold text-[#E3CCFF] transition hover:border-[#AF69FF] hover:bg-[#AF69FF]/25 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                      <Plus size={16} />
+                      <span>ADD</span>
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
           </section>
 
           {members.map((_, index) => (
@@ -521,17 +668,21 @@ export default function FashionShowRegistration() {
 
                     <div>
                       <h2 className="font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
-                        Participant {index + 1} Information
+                        {mode === "solo"
+                          ? "Participant Information"
+                          : `Participant ${index + 1} Information`}
                       </h2>
                       <p className="text-xs text-[#BCB3CB]">
-                        {index === 0
-                          ? "Team Lead / Member 1 · All uploaded documents are mandatory."
-                          : `Team Member ${index + 1} · All uploaded documents are mandatory.`}
+                        {mode === "solo"
+                          ? "1 participant only · All uploaded documents are mandatory."
+                          : index === 0
+                            ? "Team Lead / Member 1 · All uploaded documents are mandatory."
+                            : `Team Member ${index + 1} · All uploaded documents are mandatory.`}
                       </p>
                     </div>
                   </div>
 
-                  {members.length > MIN_TEAM_SIZE && (
+                  {mode === "team" && members.length > MIN_TEAM_SIZE && (
                     <button
                       type="button"
                       onClick={() => handleRemoveMember(index)}
@@ -585,7 +736,9 @@ export default function FashionShowRegistration() {
 
                 <div className="mt-7">
                   <h3 className="mb-4 font-['Orbitron',sans-serif] text-xs font-semibold tracking-wider text-[#D9B8FF]">
-                    PARTICIPANT {index + 1} DOCUMENT UPLOADS
+                    {mode === "solo"
+                      ? "DOCUMENT UPLOADS"
+                      : `PARTICIPANT ${index + 1} DOCUMENT UPLOADS`}
                   </h3>
 
                   <div className="grid gap-5 sm:grid-cols-2">
@@ -610,28 +763,133 @@ export default function FashionShowRegistration() {
             </div>
           ))}
 
-          <div className="mx-6 border-t border-[#D9B8FF]/15 sm:mx-9" />
+          {mode === "team" && (
+            <>
+              <div className="mx-6 border-t border-[#D9B8FF]/15 sm:mx-9" />
 
-          <div className="px-6 pt-6 sm:px-9">
-            <button
-              type="button"
-              onClick={handleAddMember}
-              disabled={members.length >= MAX_TEAM_SIZE}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[#AF69FF]/45 bg-[#AF69FF]/10 py-3.5 font-['Orbitron',sans-serif] text-xs font-bold tracking-wider text-[#E3CCFF] transition hover:border-[#AF69FF] hover:bg-[#AF69FF]/20 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              <Plus size={17} />
-              <span>
-                ADD ANOTHER PARTICIPANT ({members.length} / {MAX_TEAM_SIZE})
-              </span>
-            </button>
-          </div>
+              <div className="px-6 pt-6 sm:px-9">
+                <button
+                  type="button"
+                  onClick={handleAddMember}
+                  disabled={members.length >= MAX_TEAM_SIZE}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[#AF69FF]/45 bg-[#AF69FF]/10 py-3.5 font-['Orbitron',sans-serif] text-xs font-bold tracking-wider text-[#E3CCFF] transition hover:border-[#AF69FF] hover:bg-[#AF69FF]/20 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <Plus size={17} />
+                  <span>
+                    ADD ANOTHER PARTICIPANT ({members.length} / {MAX_TEAM_SIZE})
+                  </span>
+                </button>
+              </div>
+            </>
+          )}
 
-          <div className="mt-6 border-t border-[#D9B8FF]/15" />
+          {/* Payment QR Code & Proof Section */}
+          <div className="mx-6 mt-6 border-t border-[#D9B8FF]/15 sm:mx-9" />
+
+          <section className="p-6 sm:p-9">
+            <h2 className="mb-1.5 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
+              Entry Fee Payment ({activeEntryFee})
+            </h2>
+
+            <p className="mb-6 text-sm leading-7 text-[#BCB3CB]">
+              Tap the QR code to view it large and scan to pay the{" "}
+              <strong>{activeEntryFee}</strong> entry fee, then upload your
+              payment screenshot/receipt.
+            </p>
+
+            <div className="grid items-center gap-6 md:grid-cols-[220px_1fr]">
+              <div className="flex flex-col items-center justify-center rounded-2xl border border-[#AF69FF]/30 bg-[#080510]/80 p-4 text-center">
+                <button
+                  type="button"
+                  onClick={() => setQrModalOpen(true)}
+                  aria-label="Enlarge payment QR code to scan"
+                  className="group relative flex h-44 w-44 cursor-pointer items-center justify-center overflow-hidden rounded-xl border border-[#D9B8FF]/20 bg-white p-2 transition hover:border-[#AF69FF] hover:shadow-[0_0_24px_rgba(175,105,255,0.3)]"
+                >
+                  <img
+                    src={QR_IMAGE_SRC}
+                    alt={`Era Unleashed ${activeEntryFee} Payment QR Code`}
+                    className="h-full w-full object-contain"
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                    }}
+                  />
+                  <div className="pointer-events-none absolute inset-0 -z-10 flex flex-col items-center justify-center text-xs text-gray-500">
+                    <QrCode size={32} className="mb-1 text-[#7A2FD6]" />
+                    <span>QR Code</span>
+                  </div>
+
+                  <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-lg bg-[#080510]/85 px-2 py-1 font-['IBM_Plex_Mono',monospace] text-[10px] font-semibold text-[#E3CCFF] opacity-90 transition group-hover:opacity-100">
+                    <Maximize2 size={11} />
+                    ZOOM
+                  </span>
+                </button>
+
+                <span className="mt-3 font-['IBM_Plex_Mono',monospace] text-xs font-semibold tracking-wider text-[#D9B8FF]">
+                  TAP QR TO SCAN · {activeEntryFee}
+                </span>
+              </div>
+
+              <div className="space-y-5">
+                <div>
+                  <label className={labelClass}>
+                    UPI Transaction ID / Reference No. (Optional)
+                  </label>
+
+                  <input
+                    type="text"
+                    value={transactionId}
+                    onChange={(e) => setTransactionId(e.target.value)}
+                    placeholder="Enter 12-digit UPI UTR / transaction ID"
+                    className={inputClass}
+                  />
+                </div>
+
+                <div>
+                  <label className={labelClass}>
+                    Payment Proof Screenshot / Receipt
+                    <span className="ml-1 text-[#AF69FF]">*</span>
+                  </label>
+
+                  <label className="group flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#AF69FF]/30 bg-[#080510]/60 p-4 transition-all hover:border-[#AF69FF] hover:bg-[#AF69FF]/5">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#AF69FF]/20 bg-[#AF69FF]/10">
+                      <Upload
+                        size={18}
+                        className="text-[#D9B8FF] transition group-hover:text-white"
+                      />
+                    </div>
+
+                    <div className="min-w-0">
+                      <p className="truncate font-['Space_Grotesk',sans-serif] text-sm text-white">
+                        {paymentProof?.name || "Upload payment proof"}
+                      </p>
+
+                      <p className="mt-1 font-['Space_Grotesk',sans-serif] text-xs text-white/40">
+                        PDF, JPG, PNG or WEBP · Max 4 MB
+                      </p>
+                    </div>
+
+                    <input
+                      type="file"
+                      accept=".pdf,.jpg,.jpeg,.png,.webp"
+                      className="hidden"
+                      required
+                      onChange={handlePaymentProofChange}
+                    />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div className="border-t border-[#D9B8FF]/15" />
 
           <div className="p-6 text-center sm:p-9">
             <p className="mb-5 text-xs text-white/40">
-              No entry fee · {members.length} participants in team (3–6 allowed).
-              Please review all details before submitting.
+              Entry fee: {activeEntryFee} ·{" "}
+              {mode === "solo"
+                ? "1 participant (solo)"
+                : `${members.length} participants in team (3–6 allowed)`}
+              . Please review all details and payment proof before submitting.
             </p>
 
             <button
@@ -648,10 +906,9 @@ export default function FashionShowRegistration() {
 
             {submitting && (
               <p className="mt-4 animate-pulse font-['IBM_Plex_Mono',monospace] text-xs font-medium text-[#D9B8FF]">
-                Please wait a moment — uploading IDs and details for{" "}
-                {members.length} team members takes a little time, your
-                registration will go through. Please do not close or refresh
-                this page.
+                {mode === "solo"
+                  ? "Uploading your IDs and payment proof — give it a few seconds and don't refresh this page."
+                  : `Please wait a moment — uploading IDs and payment proof for ${members.length} team members takes a little time, your registration will go through. Please do not close or refresh this page.`}
               </p>
             )}
 
@@ -667,6 +924,51 @@ export default function FashionShowRegistration() {
           K.C. COLLEGE, MUMBAI
         </p>
       </div>
+
+      {/* Enlarged QR Code Modal */}
+      {qrModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Enlarged Payment QR Code"
+          onClick={() => setQrModalOpen(false)}
+        >
+          <div
+            className="relative w-full max-w-sm rounded-2xl border border-[#D9B8FF]/30 bg-gradient-to-br from-[#2A1350]/95 to-[#0F0818]/95 p-6 text-center shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setQrModalOpen(false)}
+              aria-label="Close QR code preview"
+              className="absolute right-3.5 top-3.5 flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[#AF69FF]/30 bg-[#080510]/80 text-[#E3CCFF] transition hover:border-[#AF69FF] hover:text-white"
+            >
+              <X size={18} />
+            </button>
+
+            <p className="font-['IBM_Plex_Mono',monospace] text-xs font-semibold tracking-[0.22em] text-[#C9A6FF]">
+              ERA UNLEASHED
+            </p>
+            <h3 className="mt-1 font-['Orbitron',sans-serif] text-lg font-bold text-white">
+              SCAN TO PAY {activeEntryFee}
+            </h3>
+
+            <div className="mx-auto mt-5 flex aspect-square w-full max-w-[270px] items-center justify-center overflow-hidden rounded-xl border border-[#D9B8FF]/25 bg-white p-3">
+              <img
+                src={QR_IMAGE_SRC}
+                alt={`Era Unleashed ${activeEntryFee} Payment QR Code Large View`}
+                className="h-full w-full object-contain"
+              />
+            </div>
+
+            <p className="mt-4 text-xs text-[#BCB3CB]">
+              Take a screenshot of your payment confirmation and upload it
+              under <strong>Payment Proof</strong>.
+            </p>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

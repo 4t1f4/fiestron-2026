@@ -15,6 +15,8 @@ import {
   QrCode,
   Maximize2,
   X,
+  Plus,
+  Trash2,
 } from "lucide-react";
 
 type MemberDetails = {
@@ -30,8 +32,7 @@ type RegistrationData = {
   teamName: string;
   contingentCollegeName: string;
   prncName: string;
-  teamSize: string;
-  members: [MemberDetails, MemberDetails, MemberDetails, MemberDetails];
+  members: MemberDetails[];
 };
 
 type MemberTextField = "name" | "email" | "mobileNumber";
@@ -57,13 +58,7 @@ function createInitialData(): RegistrationData {
     teamName: "",
     contingentCollegeName: "",
     prncName: "",
-    teamSize: "1",
-    members: [
-      createEmptyMember(),
-      createEmptyMember(),
-      createEmptyMember(),
-      createEmptyMember(),
-    ],
+    members: [createEmptyMember()],
   };
 }
 
@@ -114,9 +109,10 @@ export default function TechVerseRegistration() {
   const [submitted, setSubmitted] = useState(false);
 
   const isIndividual = formData.participationMode === "Individual";
-  const selectedTeamSize = isIndividual
-    ? 1
-    : Math.min(4, Math.max(2, Number(formData.teamSize) || 2));
+  const activeMembers = isIndividual
+    ? formData.members.slice(0, 1)
+    : formData.members;
+  const selectedTeamSize = activeMembers.length;
 
   useEffect(() => {
     if (!qrModalOpen) return;
@@ -135,14 +131,34 @@ export default function TechVerseRegistration() {
     setFormData((prev) => ({
       ...prev,
       participationMode: mode,
-      teamSize:
-        mode === "Individual"
-          ? "1"
-          : prev.teamSize === "1"
-          ? "2"
-          : prev.teamSize,
       teamName: mode === "Individual" ? "" : prev.teamName,
+      members:
+        mode === "Individual"
+          ? [prev.members[0] ?? createEmptyMember()]
+          : prev.members.length >= 2
+          ? prev.members
+          : [
+              prev.members[0] ?? createEmptyMember(),
+              createEmptyMember(),
+            ],
     }));
+  }
+
+  function handleAddMember() {
+    setFormData((prev) => ({
+      ...prev,
+      members: [...prev.members, createEmptyMember()],
+    }));
+  }
+
+  function handleRemoveMember(memberIndex: number) {
+    setFormData((prev) => {
+      if (prev.members.length <= 2) return prev;
+      return {
+        ...prev,
+        members: prev.members.filter((_, idx) => idx !== memberIndex),
+      };
+    });
   }
 
   function handleTopChange(
@@ -164,7 +180,7 @@ export default function TechVerseRegistration() {
     value: string
   ) {
     setFormData((prev) => {
-      const nextMembers = [...prev.members] as RegistrationData["members"];
+      const nextMembers = [...prev.members];
       nextMembers[memberIndex] = {
         ...nextMembers[memberIndex],
         [field]: value,
@@ -213,7 +229,7 @@ export default function TechVerseRegistration() {
     }
 
     setFormData((prev) => {
-      const nextMembers = [...prev.members] as RegistrationData["members"];
+      const nextMembers = [...prev.members];
       nextMembers[memberIndex] = {
         ...nextMembers[memberIndex],
         [field]: file,
@@ -289,9 +305,8 @@ export default function TechVerseRegistration() {
     );
   }
 
-  function renderMemberSection(memberIndex: number) {
+  function renderMemberSection(member: MemberDetails, memberIndex: number) {
     const memberNum = memberIndex + 1;
-    const member = formData.members[memberIndex];
     const heading = isIndividual
       ? "Participant Details"
       : memberNum === 1
@@ -305,9 +320,22 @@ export default function TechVerseRegistration() {
         )}
 
         <section className="p-6 sm:p-9">
-          <h2 className="mb-1.5 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
-            {heading}
-          </h2>
+          <div className="mb-1.5 flex items-center justify-between gap-3">
+            <h2 className="font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
+              {heading}
+            </h2>
+
+            {!isIndividual && formData.members.length > 2 && memberIndex > 0 && (
+              <button
+                type="button"
+                onClick={() => handleRemoveMember(memberIndex)}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-red-400/30 bg-red-500/10 px-3 py-1.5 font-['Space_Grotesk',sans-serif] text-xs font-medium text-red-300 transition hover:border-red-400/60 hover:bg-red-500/20 hover:text-white"
+              >
+                <Trash2 size={13} />
+                Remove
+              </button>
+            )}
+          </div>
 
           <p className="mb-6 text-xs text-[#BCB3CB]">
             Complete details and mandatory ID uploads for{" "}
@@ -487,8 +515,6 @@ export default function TechVerseRegistration() {
     try {
       setSubmitting(true);
 
-      const activeMembers = formData.members.slice(0, selectedTeamSize);
-
       const serializedMembers = await Promise.all(
         activeMembers.map(async (m, idx) => ({
           memberNumber: idx + 1,
@@ -510,7 +536,9 @@ export default function TechVerseRegistration() {
 
       const participationType = isIndividual
         ? "Individual (1 Member)"
-        : `Team (${selectedTeamSize} Members · Max 4 per team)`;
+        : `Team (${selectedTeamSize} ${
+            selectedTeamSize === 1 ? "Member" : "Members"
+          } · No Limit)`;
 
       const payload = {
         eventName: "TechVerse",
@@ -636,9 +664,8 @@ export default function TechVerseRegistration() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-xl text-[0.95rem] leading-[1.7] text-[#BCB3CB]">
-            Register individually or as a team (up to 4 members) for TechVerse
-            at FIESTRON 2026. Complete details and IDs are required for every
-            participant.
+            Register individually or as a team for TechVerse at FIESTRON 2026.
+            Complete details and IDs are required for every participant.
           </p>
 
           <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#AF69FF]/30 bg-[#AF69FF]/10 px-4 py-2 font-['IBM_Plex_Mono',monospace] text-xs font-medium tracking-[0.08em] text-[#D9B8FF] shadow-[0_0_20px_rgba(175,105,255,0.12)]">
@@ -657,8 +684,8 @@ export default function TechVerseRegistration() {
             </h2>
 
             <p className="mb-6 text-xs text-[#BCB3CB]">
-              Participate individually or as a team (up to 4 members) · Entry
-              Fee: <strong>₹50</strong>.
+              Participate individually or as a team · Entry Fee:{" "}
+              <strong>₹50</strong>.
             </p>
 
             <div className="space-y-5">
@@ -690,32 +717,13 @@ export default function TechVerseRegistration() {
               </div>
 
               {!isIndividual && (
-                <div className="grid gap-5 sm:grid-cols-2">
+                <div>
                   {renderTopTextField({
                     label: "Team Name",
                     name: "teamName",
                     placeholder: "Enter team name",
                     required: true,
                   })}
-
-                  <div>
-                    <label className={labelClass}>
-                      Team Size (2 to 4 Members)
-                      <span className="ml-1 text-[#AF69FF]">*</span>
-                    </label>
-
-                    <select
-                      name="teamSize"
-                      value={String(selectedTeamSize)}
-                      onChange={handleTopChange}
-                      className={inputClass}
-                      required
-                    >
-                      <option value="2">2 Members</option>
-                      <option value="3">3 Members</option>
-                      <option value="4">4 Members</option>
-                    </select>
-                  </div>
                 </div>
               )}
 
@@ -740,8 +748,19 @@ export default function TechVerseRegistration() {
           <div className="mx-6 border-t border-[#D9B8FF]/15 sm:mx-9" />
 
           {/* INDIVIDUAL OR EACH TEAM MEMBER SECTION */}
-          {Array.from({ length: selectedTeamSize }, (_, idx) =>
-            renderMemberSection(idx)
+          {activeMembers.map((member, idx) => renderMemberSection(member, idx))}
+
+          {!isIndividual && (
+            <div className="px-6 pb-8 sm:px-9">
+              <button
+                type="button"
+                onClick={handleAddMember}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#AF69FF]/40 bg-[#AF69FF]/12 px-5 py-3 font-['Space_Grotesk',sans-serif] text-sm font-medium text-[#E3CCFF] transition hover:border-[#AF69FF] hover:bg-[#AF69FF]/22 hover:text-white"
+              >
+                <Plus size={16} />
+                Add Another Member
+              </button>
+            </div>
           )}
 
           <div className="mx-6 border-t border-[#D9B8FF]/15 sm:mx-9" />
@@ -846,8 +865,8 @@ export default function TechVerseRegistration() {
 
           <div className="p-6 text-center sm:p-9">
             <p className="mb-5 text-xs text-white/40">
-              Entry Fee: ₹50 · Individual or Team (up to 4). Please review all
-              details and payment proof before submitting.
+              Entry Fee: ₹50 · Individual or Team. Please review all details and
+              payment proof before submitting.
             </p>
 
             <button

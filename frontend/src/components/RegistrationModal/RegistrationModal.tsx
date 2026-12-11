@@ -72,11 +72,10 @@ const eventFeePlaceholders: Record<string, string> = {
   "Memory Reboot": "FREE",
   "Design Disaster": "FREE",
   "Rewind the Scene": "FREE",
-  "Loop the Beat": "FREE",
-  "Fiestron’s Got Latent": "₹50",
-  "Reality.exe": "₹50",
-  "Era Unleashed": "FREE",
-
+  "Loop the Beat": "₹50 Solo · ₹100 Team",
+  "Fiestron’s Got Latent": "₹50 Solo · ₹100 Team",
+  "Reality.exe": "₹100",
+  "Era Unleashed": "₹50 Solo · ₹100 Team",
   // gaming and sports events
   "BGMI": "FREE",
   "Real Cricket": "FREE",

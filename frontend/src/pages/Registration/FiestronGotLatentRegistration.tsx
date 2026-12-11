@@ -45,8 +45,12 @@ function createEmptyMember(): MemberData {
 }
 
 const MAX_TEAM_SIZE = 2;
-const ENTRY_FEE = "₹50";
+const PER_PERSON_FEE = 50;
 const QR_IMAGE_SRC = "/payment.jpeg";
+
+function formatFee(memberCount: number) {
+  return `₹${PER_PERSON_FEE * memberCount}`;
+}
 
 const inputClass =
   "w-full rounded-xl border border-[#AF69FF]/25 bg-[#080510]/70 px-4 py-3 font-['Space_Grotesk',sans-serif] text-sm text-white outline-none transition-all placeholder:text-[#8A819B] focus:border-[#AF69FF] focus:ring-2 focus:ring-[#AF69FF]/15";
@@ -97,6 +101,7 @@ export default function FiestronGotLatentRegistration() {
   const [submitted, setSubmitted] = useState(false);
 
   const isDuo = members.length === 2;
+  const totalEntryFee = formatFee(members.length);
 
   useEffect(() => {
     if (!qrModalOpen) return;
@@ -328,7 +333,8 @@ export default function FiestronGotLatentRegistration() {
         participationType: isDuo ? "Duo (2 Members)" : "Individual (Solo)",
         teamName: isDuo ? teamName.trim() : "Individual",
         teamSize: members.length,
-        entryFee: ENTRY_FEE,
+        entryFee: formatFee(members.length),
+        perPersonFee: `₹${PER_PERSON_FEE}`,
         transactionId: transactionId.trim(),
         paymentProof: await convertFileToBase64(paymentProof),
         members: serializedMembers,
@@ -382,7 +388,6 @@ export default function FiestronGotLatentRegistration() {
             been submitted. Thank you for registering for FIESTRON 2026!
           </p>
 
-
           <div className="mt-6 rounded-xl border border-[#AF69FF]/25 bg-[#080510]/65 p-4">
             <p className="text-xs font-medium text-[#E3CCFF]">
               Join the official Fiestron&apos;s Got Latent WhatsApp group for updates:
@@ -397,7 +402,6 @@ export default function FiestronGotLatentRegistration() {
               <ArrowRight size={15} />
             </a>
           </div>
-          
 
           <Link
             to="/home"
@@ -446,7 +450,7 @@ export default function FiestronGotLatentRegistration() {
           </p>
 
           <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#AF69FF]/30 bg-[#AF69FF]/10 px-4 py-2 font-['IBM_Plex_Mono',monospace] text-xs font-medium tracking-[0.08em] text-[#D9B8FF] shadow-[0_0_20px_rgba(175,105,255,0.12)]">
-            SOLO OR MAX 2 IN TEAM · ENTRY FEE: ₹50
+            SOLO OR MAX 2 IN TEAM · ₹50 PER PERSON
           </div>
         </div>
 
@@ -461,8 +465,9 @@ export default function FiestronGotLatentRegistration() {
             </h2>
 
             <p className="mb-6 text-xs text-[#BCB3CB]">
-              Choose Individual (1 participant) or Duo (2 participants) ·
-              Entry Fee: <strong>₹50</strong>.
+              Choose Individual (1 participant · <strong>₹50</strong>) or Duo
+              (2 participants · <strong>₹100</strong>) ·{" "}
+              <strong>₹50 per person</strong>.
             </p>
 
             <div className="grid gap-5 sm:grid-cols-2">
@@ -482,7 +487,7 @@ export default function FiestronGotLatentRegistration() {
                         : "border-[#AF69FF]/25 bg-[#080510]/70 text-[#BCB3CB] hover:border-[#AF69FF]/50"
                     }`}
                   >
-                    INDIVIDUAL (1)
+                    INDIVIDUAL (1 · ₹50)
                   </button>
 
                   <button
@@ -494,7 +499,7 @@ export default function FiestronGotLatentRegistration() {
                         : "border-[#AF69FF]/25 bg-[#080510]/70 text-[#BCB3CB] hover:border-[#AF69FF]/50"
                     }`}
                   >
-                    TEAM / DUO (2)
+                    TEAM / DUO (2 · ₹100)
                   </button>
                 </div>
               </div>
@@ -636,7 +641,7 @@ export default function FiestronGotLatentRegistration() {
                   className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[#AF69FF]/45 bg-[#AF69FF]/10 py-3.5 font-['Orbitron',sans-serif] text-xs font-bold tracking-wider text-[#E3CCFF] transition hover:border-[#AF69FF] hover:bg-[#AF69FF]/20 hover:text-white"
                 >
                   <Plus size={17} />
-                  <span>ADD 2ND TEAM MEMBER (MAX 2 ALLOWED)</span>
+                  <span>ADD 2ND TEAM MEMBER (+₹50 · MAX 2 ALLOWED)</span>
                 </button>
               </div>
             </>
@@ -647,13 +652,15 @@ export default function FiestronGotLatentRegistration() {
 
           <section className="p-6 sm:p-9">
             <h2 className="mb-1.5 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
-              Entry Fee Payment (₹50)
+              Entry Fee Payment ({totalEntryFee})
             </h2>
 
             <p className="mb-6 text-sm leading-7 text-[#BCB3CB]">
               Tap the QR code to view it large and scan to pay the{" "}
-              <strong>₹50</strong> entry fee, then upload your payment
-              screenshot/receipt.
+              <strong>{totalEntryFee}</strong> entry fee (₹50 per person ·{" "}
+              {members.length}{" "}
+              {members.length === 1 ? "participant" : "participants"}), then
+              upload your payment screenshot/receipt.
             </p>
 
             <div className="grid items-center gap-6 md:grid-cols-[220px_1fr]">
@@ -667,7 +674,7 @@ export default function FiestronGotLatentRegistration() {
                 >
                   <img
                     src={QR_IMAGE_SRC}
-                    alt="Fiestron Got Latent ₹50 Payment QR Code"
+                    alt={`Fiestron Got Latent ${totalEntryFee} Payment QR Code`}
                     className="h-full w-full object-contain"
                     onError={(e) => {
                       e.currentTarget.style.display = "none";
@@ -685,7 +692,7 @@ export default function FiestronGotLatentRegistration() {
                 </button>
 
                 <span className="mt-3 font-['IBM_Plex_Mono',monospace] text-xs font-semibold tracking-wider text-[#D9B8FF]">
-                  TAP QR TO SCAN · ₹50
+                  TAP QR TO SCAN · {totalEntryFee}
                 </span>
               </div>
 
@@ -746,7 +753,8 @@ export default function FiestronGotLatentRegistration() {
 
           <div className="p-6 text-center sm:p-9">
             <p className="mb-5 text-xs text-white/40">
-              Entry Fee: ₹50 · {isDuo ? "Duo (2 participants)" : "Individual (1 participant)"}.
+              Entry Fee: {totalEntryFee} (₹50 per person) ·{" "}
+              {isDuo ? "Duo (2 participants)" : "Individual (1 participant)"}.
               Please review your details and payment proof before submitting.
             </p>
 
@@ -809,13 +817,13 @@ export default function FiestronGotLatentRegistration() {
               FIESTRON GOT LATENT
             </p>
             <h3 className="mt-1 font-['Orbitron',sans-serif] text-lg font-bold text-white">
-              SCAN TO PAY ₹50
+              SCAN TO PAY {totalEntryFee}
             </h3>
 
             <div className="mx-auto mt-5 flex aspect-square w-full max-w-[270px] items-center justify-center overflow-hidden rounded-xl border border-[#D9B8FF]/25 bg-white p-3">
               <img
                 src={QR_IMAGE_SRC}
-                alt="Fiestron Got Latent ₹50 Payment QR Code Large View"
+                alt={`Fiestron Got Latent ${totalEntryFee} Payment QR Code Large View`}
                 className="h-full w-full object-contain"
               />
             </div>
