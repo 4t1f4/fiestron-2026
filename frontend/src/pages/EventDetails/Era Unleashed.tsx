@@ -13,7 +13,7 @@ import {
 
 import { Link } from "react-router-dom";
 
-const REGISTER_LINK = "/register/fashion-show";
+const REGISTER_LINK = "/register/era-unleashed";
 
 const HERO_BG_IMAGE = "/images/events/fashion street/fashion1.jpg";
 
@@ -41,7 +41,8 @@ const EVENT_SPECS = [
   {
     icon: Ticket,
     label: "ENTRY",
-    value: "FREE",
+    value: "₹50(solo) , ₹100(team)",
+
   },
   {
     icon: Trophy,
@@ -53,30 +54,57 @@ const EVENT_SPECS = [
 const ROUNDS = [
   {
     step: "STEP 01",
-    title: "Form Your Team",
-    description: "Participate as a team of 3–6 members.",
+    title: "Choose Solo or Group",
+    description:
+      "Participate solo or as a team of 3–6 members.",
   },
   {
     step: "STEP 02",
     title: "Choose a Fashion Theme",
-    description: "Each team represents a selected fashion theme.",
+    description:
+      "Each participant or team represents a selected fashion theme.",
   },
   {
     step: "STEP 03",
-    title: "Team Showcase (3-4 Mins)",
-    description: "Present your fashion theme in a 3–4 minute performance.",
+    title: "Runway Showcase (3–4 Mins)",
+    description:
+      "Each participant or team gets 3–4 minutes for their showcase.",
   },
   {
     step: "STEP 04",
     title: "Grand Finale",
-    description: "All participating teams come together for the grand finale.",
+    description:
+      "All participants and teams come together for the grand finale.",
   },
 ];
 
-  const RULES = [
+const THEMES = [
+  {
+    step: "THEME 01",
+    title: "RETRO REWIND",
+    description: "Vintage fashion from the 70s, 80s and 90s.",
+  },
+  {
+    step: "THEME 02",
+    title: "PRESENT MODE",
+    description: "Contemporary fashion, streetwear and modern trends.",
+  },
+  {
+    step: "THEME 03",
+    title: "FUTURE UNLOCKED",
+    description: "Futuristic outfits, metallic styling and experimental fashion.",
+  },
+  {
+    step: "THEME 04",
+    title: "THE DEJA VU FINALE",
+    description: "All teams return for a grand runway finale.",
+  },
+];
+
+ const RULES = [
   {
     label: "Participation",
-    text: "All team members must participate in the runway.",
+    text: "Open to both Solo and Group participation. All participants, including every team member, must participate in the runway.",
   },
   {
     label: "Outfits, Makeup & Accessories",
@@ -99,14 +127,11 @@ const ROUNDS = [
     text: "Participants must maintain discipline and follow instructions.",
   },
   {
-    label: "Judges' Decisions",
-    text: "Judges' decisions will be final and binding.",
-  },
-  {
     label: "Winner Selection",
-    text: "Judges will select the winning team based on their outfits, creativity, runway walk and overall presentation.",
+    text: "Judges will select separate winners for Solo and Group categories based on outfits, creativity, runway walk and overall presentation.",
   },
 ];
+
 
 export default function FashionShow() {
   return (
@@ -140,7 +165,7 @@ export default function FashionShow() {
           </p>
 
           <h1 className="mb-3 font-['Orbitron'] text-4xl font-extrabold uppercase tracking-wide text-white sm:text-6xl">
-            FASHION SHOW
+            ERA UNLEASHED
           </h1>
 
           <p className="max-w-2xl text-base text-[#D4CEDE] sm:text-lg">
@@ -246,6 +271,34 @@ export default function FashionShow() {
             ))}
           </div>
         </section>
+
+                {/* Themes and sequence */}
+        <section className="mb-16">
+          <h3 className="mb-6 flex items-center gap-2.5 font-['Orbitron'] text-sm font-bold tracking-[0.2em] text-white">
+            <span className="inline-block h-4 w-[3px] rounded-full bg-[#AF69FF]" />
+            THEMES / SEQUENCE
+          </h3>
+
+          <div className="grid gap-5 sm:grid-cols-2">
+            {THEMES.map((theme) => (
+              <div
+                key={theme.step}
+                className="rounded-2xl border border-white/10 bg-[#0F0B17] p-6"
+              >
+                <p className="mb-2 font-mono text-xs tracking-[0.2em] text-[#AF69FF]">
+                  {theme.step}
+                </p>
+                <h4 className="mb-3 font-['Orbitron'] text-lg font-bold text-white">
+                  {theme.title}
+                </h4>
+                <p className="text-sm leading-7 text-[#C5C1CF]">
+                  {theme.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+        
 
         {/* Rules and guidelines */}
         <section className="mb-14">
