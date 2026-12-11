@@ -69,28 +69,32 @@ const ROUNDS = [
 
 const RULES = [
   {
-    label: "Individual Participation",
-    text: "Individual participation only (1 participant per entry) with no entry fee.",
+    label: "Participation",
+    text: "Individual participation only.",
   },
   {
     label: "Snapchat Account",
-    text: "An active Snapchat account is required to build, test, and submit your AR lenses.",
+    text: "An active Snapchat account is required.",
   },
   {
-    label: "Platform Restriction",
-    text: "Only Snapchat Easy Lens (easylens.snapchat.com) and text prompts may be used.",
+    label: "Platform",
+    text: "Only Snapchat Easy Lens and text prompts may be used.",
   },
   {
-    label: "On-The-Spot Themes",
-    text: "Themes for both rounds will be revealed on the spot at the start of each round.",
+    label: "Themes",
+    text: "Themes will be revealed on the spot.",
   },
   {
-    label: "Qualification & Timing",
-    text: "All creations must be submitted within the allotted time. The top 5 participants from Round 1 qualify for Round 2.",
+    label: "Submission Time",
+    text: "Submit creations within the given time.",
   },
   {
-    label: "Judging Criteria (100 Points)",
-    text: "Evaluated on Theme Relevance (30 pts), Creativity (25 pts), AR Quality (25 pts), Visual Polish (10 pts), and Live Demonstration (10 pts). Judges' decisions are final.",
+    label: "Qualification",
+    text: "The top 5 participants qualify for Round 2.",
+  },
+  {
+    label: "Judges' Decision",
+    text: "Judges' decisions will be final.",
   },
 ];
 
