@@ -62,7 +62,7 @@ const ROUNDS = [
     step: "STAGE 02 · ON-CAMPUS LAN",
     title: "Semi-Finals & Grand Finals",
     description:
-      "Top 16 teams compete on campus in a single LAN lobby across 4 to 6 matches (Erangel, Miramar, Rondo, Erangel). Highest cumulative points wins.",
+      "Top 16 teams compete on campus.Matches are conducted in a lAN setup. Highest cumulative points wins.",
   },
 ];
 

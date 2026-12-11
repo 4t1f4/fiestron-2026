@@ -68,7 +68,7 @@ import Carrom from "./pages/EventDetails/Carrom.tsx";
 import Chess from "./pages/EventDetails/Chess.tsx";
 import DesignDisaster from "./pages/EventDetails/DesignDisaster.tsx";
 import EscapeTheLogicTimeline from "./pages/EventDetails/EscapeTheLogicTimeline.tsx";
-import EraUnleashed from "./pages/EventDetails/Era Unleashed.tsx";
+import FashionShow from "./pages/EventDetails/FashionShow.tsx";
 import FiestronsGotLatent from "./pages/EventDetails/FiestronsGotLatent.tsx";
 import Fifa from "./pages/EventDetails/Fifa.tsx";
 import LensVerse from "./pages/EventDetails/LensVerse.tsx";
@@ -188,9 +188,10 @@ export default function App() {
           path="/events/escape-the-logic-timeline"
           element={<EscapeTheLogicTimeline />}
         />
-        <Route path="/events/fashion-show" element={<EraUnleashed />} />
+      <Route path="/events/fashion-show" element={<FashionShow />} />
         <Route
           path="/events/fiestrons-got-latent"
+
           element={<FiestronsGotLatent />}
         />
         <Route path="/events/fifa" element={<Fifa />} />
@@ -286,9 +287,10 @@ export default function App() {
           element={<RealityExeRegistration />}
         />
         <Route
-          path="/register/fashion-show"
-          element={<FashionShowRegistration />}
-        />
+  path="/register/fashion-show"
+  element={<FashionShowRegistration />}
+/>
+
       </Routes>
     </BrowserRouter>
   );

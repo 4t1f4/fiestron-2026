@@ -13,7 +13,7 @@ import {
 
 import { Link } from "react-router-dom";
 
-const REGISTER_LINK = "/register/era-unleashed";
+const REGISTER_LINK = "/register/fashion-show";
 
 const HERO_BG_IMAGE = "/images/events/fashion street/fashion1.jpg";
 
