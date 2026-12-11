@@ -25,7 +25,7 @@ const EVENT_SPECS = [
   {
     icon: Clock3,
     label: "TIME",
-    value: "10:00 AM To 1:00 PM Onwards",
+    value: "10:00 AM To 1:00 PM",
   },
   {
     icon: MapPin,
@@ -74,7 +74,7 @@ const ROUNDS = [
 const RULES = [
   {
     label: "Team Size & Weight",
-    text: "Each team must have 8 participants. The team's combined weight must not exceed 500 kg.",
+    text: "Each team must have 6 participants. The team's combined weight must not exceed 500 kg.",
   },
   {
     label: "Round Time",
