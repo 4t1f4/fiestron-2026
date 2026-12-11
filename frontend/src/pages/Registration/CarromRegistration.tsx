@@ -12,12 +12,13 @@ import {
   ArrowRight,
   Upload,
   CheckCircle2,
+  Users,
   QrCode,
   Maximize2,
   X,
 } from "lucide-react";
 
-type RegistrationData = {
+type MemberData = {
   name: string;
   email: string;
   contingentCollegeName: string;
@@ -29,18 +30,25 @@ type RegistrationData = {
 
 type FileField = "collegeId" | "govtId";
 
+const TEAM_SIZE = 2;
 const ENTRY_FEE = "₹50";
 const QR_IMAGE_SRC = "/payment.jpeg";
 
-const initialData: RegistrationData = {
-  name: "",
-  email: "",
-  contingentCollegeName: "",
-  prncName: "",
-  mobileNumber: "",
-  collegeId: null,
-  govtId: null,
-};
+function createEmptyMember(): MemberData {
+  return {
+    name: "",
+    email: "",
+    contingentCollegeName: "",
+    prncName: "",
+    mobileNumber: "",
+    collegeId: null,
+    govtId: null,
+  };
+}
+
+function createInitialMembers(): MemberData[] {
+  return Array.from({ length: TEAM_SIZE }, () => createEmptyMember());
+}
 
 const inputClass =
   "w-full rounded-xl border border-[#AF69FF]/25 bg-[#080510]/70 px-4 py-3 font-['Space_Grotesk',sans-serif] text-sm text-white outline-none transition-all placeholder:text-[#8A819B] focus:border-[#AF69FF] focus:ring-2 focus:ring-[#AF69FF]/15";
@@ -79,8 +87,8 @@ function convertFileToBase64(file: File | null) {
 }
 
 export default function CarromRegistration() {
-  const [formData, setFormData] =
-    useState<RegistrationData>(initialData);
+  const [teamName, setTeamName] = useState("");
+  const [members, setMembers] = useState<MemberData[]>(createInitialMembers);
   const [paymentProof, setPaymentProof] = useState<File | null>(null);
   const [transactionId, setTransactionId] = useState("");
   const [qrModalOpen, setQrModalOpen] = useState(false);
@@ -101,20 +109,21 @@ export default function CarromRegistration() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [qrModalOpen]);
 
-  function handleChange(
-    e: ChangeEvent<
-      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >
+  function handleMemberChange(
+    index: number,
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) {
     const { name, value } = e.target;
 
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    setMembers((prev) =>
+      prev.map((member, i) =>
+        i === index ? { ...member, [name]: value } : member
+      )
+    );
   }
 
   function handleFileChange(
+    index: number,
     e: ChangeEvent<HTMLInputElement>,
     field: FileField
   ) {
@@ -144,10 +153,11 @@ export default function CarromRegistration() {
       return;
     }
 
-    setFormData((prev) => ({
-      ...prev,
-      [field]: file,
-    }));
+    setMembers((prev) =>
+      prev.map((member, i) =>
+        i === index ? { ...member, [field]: file } : member
+      )
+    );
   }
 
   function handlePaymentProofChange(e: ChangeEvent<HTMLInputElement>) {
@@ -181,6 +191,7 @@ export default function CarromRegistration() {
   }
 
   function renderFileUpload(
+    index: number,
     label: string,
     field: FileField,
     accept: string,
@@ -203,7 +214,7 @@ export default function CarromRegistration() {
 
           <div className="min-w-0">
             <p className="truncate font-['Space_Grotesk',sans-serif] text-sm text-white">
-              {formData[field]?.name || "Choose a file"}
+              {members[index][field]?.name || "Choose a file"}
             </p>
 
             <p className="mt-1 font-['Space_Grotesk',sans-serif] text-xs text-white/40">
@@ -216,7 +227,7 @@ export default function CarromRegistration() {
             accept={accept}
             className="hidden"
             required
-            onChange={(e) => handleFileChange(e, field)}
+            onChange={(e) => handleFileChange(index, e, field)}
           />
         </label>
       </div>
@@ -224,14 +235,16 @@ export default function CarromRegistration() {
   }
 
   function renderTextField({
+    index,
     label,
     name,
     type = "text",
     placeholder,
     required = true,
   }: {
+    index: number;
     label: string;
-    name: keyof RegistrationData;
+    name: keyof Omit<MemberData, "collegeId" | "govtId">;
     type?: string;
     placeholder?: string;
     required?: boolean;
@@ -247,8 +260,8 @@ export default function CarromRegistration() {
         <input
           type={type}
           name={name}
-          value={(formData[name] as string) ?? ""}
-          onChange={handleChange}
+          value={members[index][name] ?? ""}
+          onChange={(e) => handleMemberChange(index, e)}
           placeholder={placeholder || `Enter ${label.toLowerCase()}`}
           className={inputClass}
           required={required}
@@ -270,19 +283,45 @@ export default function CarromRegistration() {
     try {
       setSubmitting(true);
 
+      const serializedMembers = await Promise.all(
+        members.map(async (member) => ({
+          name: member.name.trim(),
+          email: member.email.trim(),
+          contingentCollegeName: member.contingentCollegeName.trim(),
+          prncName: member.prncName.trim(),
+          mobileNumber: member.mobileNumber.trim(),
+          collegeId: await convertFileToBase64(member.collegeId),
+          govtId: await convertFileToBase64(member.govtId),
+        }))
+      );
+
+      const lead = serializedMembers[0] || {
+        name: "",
+        email: "",
+        contingentCollegeName: "",
+        prncName: "",
+        mobileNumber: "",
+        collegeId: null,
+        govtId: null,
+      };
+
       const payload = {
         eventName: "Carrom",
-        participationType: "1 Participant (Solo)",
+        participationMode: "Team",
+        participationType: "2 Participants (Duo)",
+        teamName: teamName.trim(),
+        teamSize: TEAM_SIZE,
         entryFee: ENTRY_FEE,
         transactionId: transactionId.trim(),
         paymentProof: await convertFileToBase64(paymentProof),
-        name: formData.name,
-        email: formData.email,
-        contingentCollegeName: formData.contingentCollegeName,
-        prncName: formData.prncName,
-        mobileNumber: formData.mobileNumber,
-        collegeId: await convertFileToBase64(formData.collegeId),
-        govtId: await convertFileToBase64(formData.govtId),
+        name: lead.name,
+        email: lead.email,
+        contingentCollegeName: lead.contingentCollegeName,
+        prncName: lead.prncName,
+        mobileNumber: lead.mobileNumber,
+        collegeId: lead.collegeId,
+        govtId: lead.govtId,
+        members: serializedMembers,
       };
 
       await fetch(API_URL, {
@@ -295,7 +334,8 @@ export default function CarromRegistration() {
       });
 
       setSubmitted(true);
-      setFormData(initialData);
+      setTeamName("");
+      setMembers(createInitialMembers());
       setTransactionId("");
       setPaymentProof(null);
     } catch (error) {
@@ -326,8 +366,8 @@ export default function CarromRegistration() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-sm text-sm leading-7 text-[#BCB3CB]">
-            Your Carrom registration and payment proof have been submitted.
-            Thank you for registering for FIESTRON 2026!
+            Your Carrom 2-participant registration and payment proof have been
+            submitted. Thank you for registering for FIESTRON 2026!
           </p>
 
           <div className="mt-6 rounded-xl border border-[#AF69FF]/25 bg-[#080510]/65 p-4">
@@ -376,7 +416,7 @@ export default function CarromRegistration() {
         <div className="mx-auto mb-11 max-w-2xl text-center">
           <span className="mb-4 inline-flex items-center justify-center gap-3 font-['IBM_Plex_Mono',monospace] text-[0.7rem] font-semibold tracking-[0.28em] text-[#C9A6FF]">
             <span className="h-px w-[26px] bg-gradient-to-r from-transparent to-[#AF69FF]" />
-            GAMING & SPORTS · 1 PARTICIPANT
+            GAMING & SPORTS · 2 PARTICIPANTS
             <span className="h-px w-[26px] bg-gradient-to-l from-transparent to-[#AF69FF]" />
           </span>
 
@@ -387,11 +427,11 @@ export default function CarromRegistration() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-xl text-[0.95rem] leading-[1.7] text-[#BCB3CB]">
-            Register as a single participant for Carrom at FIESTRON 2026.
+            Register as a 2-participant team for Carrom at FIESTRON 2026.
           </p>
 
           <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#AF69FF]/30 bg-[#AF69FF]/10 px-4 py-2 font-['IBM_Plex_Mono',monospace] text-xs font-medium tracking-[0.08em] text-[#D9B8FF] shadow-[0_0_20px_rgba(175,105,255,0.12)]">
-            1 PARTICIPANT · ENTRY FEE: ₹50
+            2 PARTICIPANTS · ENTRY FEE: ₹50
           </div>
         </div>
 
@@ -400,82 +440,120 @@ export default function CarromRegistration() {
           onSubmit={handleSubmit}
           className="overflow-hidden rounded-[20px] border border-[#D9B8FF]/25 bg-gradient-to-br from-[#2A1350]/78 via-[#180D2B]/82 to-[#0F0818]/88 shadow-[0_24px_70px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-[22px]"
         >
-          {/* PARTICIPANT INFORMATION */}
+          {/* TEAM DETAILS */}
           <section className="p-6 sm:p-9">
             <h2 className="mb-1.5 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
-              Participant Information
+              Team Details
             </h2>
 
             <p className="mb-6 text-xs text-[#BCB3CB]">
-              1 participant only · Entry Fee: <strong>₹50</strong>.
+              2 participants required · Entry Fee: <strong>₹50</strong>.
             </p>
 
-            <div className="space-y-5">
-              {renderTextField({
-                label: "Name",
-                name: "name",
-              })}
+            <div>
+              <label className={labelClass}>
+                Team Name (Optional)
+              </label>
 
-              {renderTextField({
-                label: "Email ID",
-                name: "email",
-                type: "email",
-                placeholder: "Enter email ID",
-              })}
-
-              {renderTextField({
-                label: "Contingent College Name (CC)",
-                name: "contingentCollegeName",
-                placeholder: "Enter contingent college name",
-                required: false,
-              })}
-
-              {renderTextField({
-                label: "Prnc Name (Optional)",
-                name: "prncName",
-                placeholder: "Enter prnc name",
-                required: false,
-              })}
-
-              {renderTextField({
-                label: "Mobile Number",
-                name: "mobileNumber",
-                type: "tel",
-                placeholder: "Enter mobile number",
-              })}
+              <input
+                type="text"
+                value={teamName}
+                onChange={(e) => setTeamName(e.target.value)}
+                placeholder="Enter team name"
+                className={inputClass}
+              />
             </div>
           </section>
 
-          {/* DIVIDER */}
-          <div className="mx-6 border-t border-[#D9B8FF]/15 sm:mx-9" />
+          {/* PARTICIPANTS 1 & 2 */}
+          {members.map((_, index) => (
+            <div key={index}>
+              <div className="mx-6 border-t border-[#D9B8FF]/15 sm:mx-9" />
 
-          {/* DOCUMENT UPLOADS */}
-          <section className="p-6 sm:p-9">
-            <h2 className="mb-2 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
-              Document Uploads
-            </h2>
+              <section className="p-6 sm:p-9">
+                <div className="mb-6 flex items-center gap-2.5">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#AF69FF]/30 bg-[#AF69FF]/15 text-[#D9B8FF]">
+                    <Users size={15} />
+                  </span>
 
-            <p className="mb-6 text-sm leading-7 text-[#BCB3CB]">
-              Upload your College ID Card and any valid Government ID. Both
-              documents are mandatory.
-            </p>
+                  <div>
+                    <h2 className="font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
+                      Participant {index + 1} Information
+                    </h2>
+                    <p className="text-xs text-[#BCB3CB]">
+                      {index === 0
+                        ? "Participant 1 · All uploaded documents are mandatory."
+                        : "Participant 2 · All uploaded documents are mandatory."}
+                    </p>
+                  </div>
+                </div>
 
-            <div className="grid gap-5 sm:grid-cols-2">
-              {renderFileUpload(
-                "College ID Card",
-                "collegeId",
-                ".jpg,.jpeg,.png,.webp",
-                "JPG, PNG or WEBP"
-              )}
+                <div className="space-y-5">
+                  {renderTextField({
+                    index,
+                    label: "Name",
+                    name: "name",
+                  })}
 
-              {renderFileUpload(
-                "Any Government ID",
-                "govtId",
-                ".pdf,.jpg,.jpeg,.png,.webp",
-                "PDF, JPG, PNG or WEBP"
-              )}
+                  {renderTextField({
+                    index,
+                    label: "Email ID",
+                    name: "email",
+                    type: "email",
+                    placeholder: "Enter email ID",
+                  })}
+
+                  {renderTextField({
+                    index,
+                    label: "Contingent College Name (CC)",
+                    name: "contingentCollegeName",
+                    placeholder: "Enter contingent college name",
+                    required: false,
+                  })}
+
+                  {renderTextField({
+                    index,
+                    label: "Prnc Name (Optional)",
+                    name: "prncName",
+                    placeholder: "Enter prnc name",
+                    required: false,
+                  })}
+
+                  {renderTextField({
+                    index,
+                    label: "Mobile Number",
+                    name: "mobileNumber",
+                    type: "tel",
+                    placeholder: "Enter mobile number",
+                  })}
+                </div>
+
+                <div className="mt-7">
+                  <h3 className="mb-4 font-['Orbitron',sans-serif] text-xs font-semibold tracking-wider text-[#D9B8FF]">
+                    PARTICIPANT {index + 1} DOCUMENT UPLOADS
+                  </h3>
+
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    {renderFileUpload(
+                      index,
+                      "College ID Card",
+                      "collegeId",
+                      ".jpg,.jpeg,.png,.webp",
+                      "JPG, PNG or WEBP"
+                    )}
+
+                    {renderFileUpload(
+                      index,
+                      "Any Government ID",
+                      "govtId",
+                      ".pdf,.jpg,.jpeg,.png,.webp",
+                      "PDF, JPG, PNG or WEBP"
+                    )}
+                  </div>
+                </div>
+              </section>
             </div>
-          </section>
+          ))}
 
           {/* DIVIDER */}
           <div className="mx-6 border-t border-[#D9B8FF]/15 sm:mx-9" />
@@ -582,7 +660,7 @@ export default function CarromRegistration() {
           {/* SUBMIT */}
           <div className="p-6 text-center sm:p-9">
             <p className="mb-5 text-xs text-white/40">
-              Entry Fee: ₹50 · 1 participant. Please review your details and
+              Entry Fee: ₹50 · 2 participants. Please review your details and
               payment proof before submitting.
             </p>
 
@@ -598,8 +676,8 @@ export default function CarromRegistration() {
 
             {submitting && (
               <p className="mt-4 animate-pulse font-['IBM_Plex_Mono',monospace] text-xs font-medium text-[#D9B8FF]">
-                Uploading your IDs and payment proof — hang on for a few
-                seconds and don&apos;t refresh this page.
+                Uploading both participants&apos; IDs and payment proof — hang
+                on for a few seconds and don&apos;t refresh this page.
               </p>
             )}
 
