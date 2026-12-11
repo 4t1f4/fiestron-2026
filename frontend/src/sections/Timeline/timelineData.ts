@@ -122,7 +122,8 @@ export const timelineEvents: TimelineEvent[] = [
       "Take cricket to the screen. Step into Real Cricket and chase the highest score in a digital showdown.",
     cardDesign: "default",
     rulesUrl: "/events/real-cricket",
-    registerUrl: "/register/real-cricket",
+    registerUrl:
+      "https://docs.google.com/forms/d/e/1FAIpQLScsTjt44Kqy07n41qrZLtf0-gB-1iIKa3TliZqcylG2uEcH4g/viewform?usp=publish-editor",
   },
   {
     id: "15-dec-memory-reboot",
@@ -294,7 +295,8 @@ export const timelineEvents: TimelineEvent[] = [
       "Drop in, squad up and survive. Fight for the final circle and the chicken dinner.",
     cardDesign: "default",
     rulesUrl: "/events/bgmi",
-    registerUrl: "/register/bgmi",
+    registerUrl:
+      "https://docs.google.com/forms/d/e/1FAIpQLSciYQy_vk8tOLB9JjrIZR3AM7JB0XGNcpFHWydrI6t_X7gRgg/viewform?usp=header",
   },
   {
     id: "16-dec-fashion-show",
