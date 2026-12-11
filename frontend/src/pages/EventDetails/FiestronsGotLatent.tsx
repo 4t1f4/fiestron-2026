@@ -13,7 +13,8 @@ import {
 
 import { Link } from "react-router-dom";
 
-const REGISTER_LINK = "/register/fiestrons-got-latent";
+
+const REGISTER_LINK = "/register/fiestron-got-latent";
 
 const HERO_BG_IMAGE = "/fiestronsgotlatent.jpg";
 

@@ -11,9 +11,8 @@ import {
   Users,
 } from "lucide-react";
 
-import { Link } from "react-router-dom";
-
-const REGISTER_LINK = "/register/real-cricket";
+const REGISTER_FORM_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLScsTjt44Kqy07n41qrZLtf0-gB-1iIKa3TliZqcylG2uEcH4g/viewform?usp=publish-editor";
 
 const HERO_BG_IMAGE = "/images/events/cricket/GAMING EVENT1.jpg";
 
@@ -26,7 +25,7 @@ const EVENT_SPECS = [
   {
     icon: Clock,
     label: "TIME",
-    value:"11:30 AM onwords" ,
+    value: "11:30 AM onwords",
   },
   {
     icon: MapPin,
@@ -257,59 +256,61 @@ export default function RealCricket() {
             ))}
           </div>
         </section>
+
         {/* Prize distribution */}
-<section className="mb-14">
-  <h3 className="mb-6 flex items-center gap-2.5 font-['Orbitron'] text-sm font-bold tracking-[0.2em] text-white">
-    <span className="inline-block h-4 w-[3px] rounded-full bg-[#AF69FF]" />
-    PRIZE DISTRIBUTION
-  </h3>
+        <section className="mb-14">
+          <h3 className="mb-6 flex items-center gap-2.5 font-['Orbitron'] text-sm font-bold tracking-[0.2em] text-white">
+            <span className="inline-block h-4 w-[3px] rounded-full bg-[#AF69FF]" />
+            PRIZE DISTRIBUTION
+          </h3>
 
-  <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0F0B17]">
-    <table className="w-full text-left">
-      <thead className="border-b border-white/10 bg-[#AF69FF]/10">
-        <tr>
-          <th className="px-5 py-4 font-mono text-xs tracking-[0.2em] text-[#D9B8FF]">
-            POSITION
-          </th>
-          <th className="px-5 py-4 text-right font-mono text-xs tracking-[0.2em] text-[#D9B8FF]">
-            PRIZE
-          </th>
-        </tr>
-      </thead>
+          <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0F0B17]">
+            <table className="w-full text-left">
+              <thead className="border-b border-white/10 bg-[#AF69FF]/10">
+                <tr>
+                  <th className="px-5 py-4 font-mono text-xs tracking-[0.2em] text-[#D9B8FF]">
+                    POSITION
+                  </th>
+                  <th className="px-5 py-4 text-right font-mono text-xs tracking-[0.2em] text-[#D9B8FF]">
+                    PRIZE
+                  </th>
+                </tr>
+              </thead>
 
-      <tbody className="divide-y divide-white/10">
-        {[
-          { position: "1st", prize: "₹2,000" },
-          { position: "2nd", prize: "₹1,200" },
-          { position: "3rd", prize: "₹700" },
-          { position: "4th", prize: "₹500" },
-          { position: "5th", prize: "₹300" },
-          { position: "6th", prize: "₹300" },
-        ].map((item) => (
-          <tr key={item.position}>
-            <td className="px-5 py-4 text-sm font-semibold text-white">
-              {item.position}
-            </td>
-            <td className="px-5 py-4 text-right font-['Orbitron'] text-sm font-bold text-[#D9B8FF]">
-              {item.prize}
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
-</section>
-
+              <tbody className="divide-y divide-white/10">
+                {[
+                  { position: "1st", prize: "₹2,000" },
+                  { position: "2nd", prize: "₹1,200" },
+                  { position: "3rd", prize: "₹700" },
+                  { position: "4th", prize: "₹500" },
+                  { position: "5th", prize: "₹300" },
+                  { position: "6th", prize: "₹300" },
+                ].map((item) => (
+                  <tr key={item.position}>
+                    <td className="px-5 py-4 text-sm font-semibold text-white">
+                      {item.position}
+                    </td>
+                    <td className="px-5 py-4 text-right font-['Orbitron'] text-sm font-bold text-[#D9B8FF]">
+                      {item.prize}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
 
         {/* Registration button */}
         <div id="register">
-          <Link
-            to={REGISTER_LINK}
+          <a
+            href={REGISTER_FORM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2.5 rounded-lg bg-[#AF69FF] px-7 py-3.5 font-mono text-sm font-bold tracking-[0.15em] text-black transition hover:bg-[#D9B8FF]"
           >
             REGISTER NOW
             <ArrowUpRight size={17} />
-          </Link>
+          </a>
 
           <p className="mt-5 font-['IBM_Plex_Mono'] text-xs leading-6 tracking-wide text-[#A99AA5] lg:whitespace-nowrap">
             <span className="mr-2 text-[#AF69FF]">✦</span>
