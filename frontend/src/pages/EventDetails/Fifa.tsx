@@ -47,7 +47,7 @@ const EVENT_SPECS = [
   {
     icon: Trophy,
     label: "PRIZE",
-    value: "Trophy & Certttificate",
+    value: "Certificate & Medal",
   },
 ];
 
@@ -74,24 +74,36 @@ const ROUNDS = [
 
 const RULES = [
   {
-    label: "Game Version & Team Pick",
-    text: "Played on the latest FIFA version (FIFA 23/24). Players are either randomly assigned teams or pick from a tier list.",
+    label: "Game Version",
+    text: "Latest FIFA version (FIFA 23/24).",
   },
   {
-    label: "Match & Difficulty Settings",
-    text: "6-minute halves (or as per console settings) at Professional/World Class difficulty with random weather and Handball/Offsides set to Auto.",
+    label: "Team Selection",
+    text: "Players are randomly assigned teams or may pick from a tier list.",
   },
   {
-    label: "No Pausing",
-    text: "Pausing during active gameplay is not permitted unless there is a verified technical issue.",
+    label: "Pausing",
+    text: "Pausing is not allowed unless there is a technical issue.",
   },
   {
-    label: "No Rage Quitting",
-    text: "Quitting or disconnecting intentionally during a match results in an automatic loss.",
+    label: "Handball & Offsides",
+    text: "Handball and offsides will be set to Auto.",
   },
   {
-    label: "Disputes & Decisions",
-    text: "Any in-game or match disputes will be resolved via organizer review, and their decision is final.",
+    label: "Difficulty",
+    text: "Professional or World Class.",
+  },
+  {
+    label: "Weather",
+    text: "Weather will be set to Random.",
+  },
+  {
+    label: "Disputes",
+    text: "Disputes will be resolved by organizer review.",
+  },
+  {
+    label: "Rage Quitting",
+    text: "Rage quitting results in an automatic loss.",
   },
 ];
 

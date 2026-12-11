@@ -42,7 +42,7 @@ const EVENT_SPECS = [
   {
     icon: Ticket,
     label: "ENTRY",
-    value: "₹50",
+    value: "₹50(per person registration fee)",
   },
   {
     icon: Trophy,
@@ -74,28 +74,44 @@ const ROUNDS = [
 
 const RULES = [
   {
-    label: "Team & Size ",
-    text: "Participants can compete individually or in teams of maximum 2 members.",
+    label: "Team & Size",
+    text: "Participants can compete individually or in teams of a maximum of 2 members.",
   },
   {
     label: "Topic Assignment",
     text: "Topics will be assigned randomly by the organisers.",
   },
   {
-    label: "Time Limits",
-    text: "Participants get 2 minutes for preparation and 2–3 minutes to present.",
+    label: "Preparation Time",
+    text: "Participants will get 2 minutes for preparation.",
+  },
+  {
+    label: "Presentation Time",
+    text: "Each participant or team will get 2–3 minutes to present.",
   },
   {
     label: "Judges' Interruptions",
-    text: "Judges may interrupt with unexpected questions or challenge your arguments during the performance.",
+    text: "Judges may interrupt with unexpected questions or challenge participants' arguments.",
   },
   {
-    label: "Humour & Conduct",
-    text: "Double-meaning jokes and humour are allowed, while abusive, vulgar, or offensive language is strictly prohibited. Participants must maintain respectful behaviour.",
+    label: "Humour",
+    text: "Double-meaning jokes and humour are allowed.",
   },
   {
-    label: "No External Help & Final Decision",
-    text: "Smartphones or external help are not allowed during the performance. Organisers' and judges' decisions will be final.",
+    label: "Language",
+    text: "Abusive, vulgar or offensive language is strictly prohibited.",
+  },
+  {
+    label: "External Help",
+    text: "Smartphones or external help are not allowed during the performance.",
+  },
+  {
+    label: "Conduct",
+    text: "Participants must maintain respectful behaviour.",
+  },
+  {
+    label: "Final Decision",
+    text: "Organisers' and judges' decisions will be final.",
   },
 ];
 
