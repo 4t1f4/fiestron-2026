@@ -45,7 +45,7 @@ function createEmptyMember(): MemberData {
 }
 
 const MAX_TEAM_SIZE = 4;
-const ENTRY_FEE = "₹50";
+const ENTRY_FEE = "₹100";
 const QR_IMAGE_SRC = "/payment.jpeg";
 
 const inputClass =
@@ -454,7 +454,7 @@ export default function RealityExeRegistration() {
           </p>
 
           <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#AF69FF]/30 bg-[#AF69FF]/10 px-4 py-2 font-['IBM_Plex_Mono',monospace] text-xs font-medium tracking-[0.08em] text-[#D9B8FF] shadow-[0_0_20px_rgba(175,105,255,0.12)]">
-            MAX 4 PARTICIPANTS PER TEAM · ENTRY FEE: ₹50
+            MAX 4 PARTICIPANTS PER TEAM · ENTRY FEE: ₹100
           </div>
         </div>
 
@@ -470,7 +470,7 @@ export default function RealityExeRegistration() {
 
             <p className="mb-6 text-xs text-[#BCB3CB]">
               Maximum <strong>4 participants</strong> per team · Entry Fee:{" "}
-              <strong>₹50</strong>. Enter the team size (1–4) or use{" "}
+              <strong>₹100</strong>. Enter the team size (1–4) or use{" "}
               <strong>+ ADD</strong>.
             </p>
 
@@ -651,12 +651,12 @@ export default function RealityExeRegistration() {
 
           <section className="p-6 sm:p-9">
             <h2 className="mb-1.5 font-['Orbitron',sans-serif] text-[1.05rem] font-bold text-white">
-              Entry Fee Payment (₹50)
+              Entry Fee Payment (₹100)
             </h2>
 
             <p className="mb-6 text-sm leading-7 text-[#BCB3CB]">
               Tap the QR code to view it large and scan to pay the{" "}
-              <strong>₹50</strong> entry fee, then upload your payment
+              <strong>₹100</strong> entry fee, then upload your payment
               screenshot/receipt.
             </p>
 
@@ -670,7 +670,7 @@ export default function RealityExeRegistration() {
                 >
                   <img
                     src={QR_IMAGE_SRC}
-                    alt="Reality.exe ₹50 Payment QR Code"
+                    alt="Reality.exe ₹100 Payment QR Code"
                     className="h-full w-full object-contain"
                     onError={(e) => {
                       e.currentTarget.style.display = "none";
@@ -688,7 +688,7 @@ export default function RealityExeRegistration() {
                 </button>
 
                 <span className="mt-3 font-['IBM_Plex_Mono',monospace] text-xs font-semibold tracking-wider text-[#D9B8FF]">
-                  TAP QR TO SCAN · ₹50
+                  TAP QR TO SCAN · ₹100
                 </span>
               </div>
 
@@ -748,7 +748,7 @@ export default function RealityExeRegistration() {
 
           <div className="p-6 text-center sm:p-9">
             <p className="mb-5 text-xs text-white/40">
-              Entry Fee: ₹50 · {members.length}{" "}
+              Entry Fee: ₹100 · {members.length}{" "}
               {members.length === 1 ? "participant" : "participants"} in
               team (Max {MAX_TEAM_SIZE}). Please review all details before
               submitting.
@@ -813,13 +813,13 @@ export default function RealityExeRegistration() {
               REALITY.EXE
             </p>
             <h3 className="mt-1 font-['Orbitron',sans-serif] text-lg font-bold text-white">
-              SCAN TO PAY ₹50
+              SCAN TO PAY ₹100
             </h3>
 
             <div className="mx-auto mt-5 flex aspect-square w-full max-w-[270px] items-center justify-center overflow-hidden rounded-xl border border-[#D9B8FF]/25 bg-white p-3">
               <img
                 src={QR_IMAGE_SRC}
-                alt="Reality.exe ₹50 Payment QR Code Large View"
+                alt="Reality.exe ₹100 Payment QR Code Large View"
                 className="h-full w-full object-contain"
               />
             </div>

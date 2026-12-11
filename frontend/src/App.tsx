@@ -188,10 +188,9 @@ export default function App() {
           path="/events/escape-the-logic-timeline"
           element={<EscapeTheLogicTimeline />}
         />
-      <Route path="/events/fashion-show" element={<FashionShow />} />
+        <Route path="/events/fashion-show" element={<FashionShow />} />
         <Route
           path="/events/fiestrons-got-latent"
-
           element={<FiestronsGotLatent />}
         />
         <Route path="/events/fifa" element={<Fifa />} />
@@ -287,10 +286,9 @@ export default function App() {
           element={<RealityExeRegistration />}
         />
         <Route
-  path="/register/fashion-show"
-  element={<FashionShowRegistration />}
-/>
-
+          path="/register/fashion-show"
+          element={<FashionShowRegistration />}
+        />
       </Routes>
     </BrowserRouter>
   );
