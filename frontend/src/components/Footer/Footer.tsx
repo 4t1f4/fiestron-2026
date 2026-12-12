@@ -210,7 +210,7 @@ export default function Footer() {
               ATIFA SAJIDA
             </a>{" "}
             &amp;{" "}
-            <a href="https://github.com/ASTHA_GITHUB_USERNAME" target="_blank" rel="noreferrer">
+            <a href="https://github.com/astha-20-p" target="_blank" rel="noreferrer">
               ASTHA
             </a>{" "}
             · WEB TEAM
