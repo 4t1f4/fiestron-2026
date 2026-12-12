@@ -16,7 +16,7 @@ import { Link } from "react-router-dom";
 
 const REGISTER_LINK = "/register/fiestron-got-latent";
 
-const HERO_BG_IMAGE = "/fiestronsgotlatent.jpg";
+const HERO_BG_IMAGE = "/fiestronsgotlatent2.jpg";
 
 
 const EVENT_SPECS = [
@@ -28,7 +28,7 @@ const EVENT_SPECS = [
   {
     icon: Clock,
     label: "TIME",
-    value: "3.00 PM To 5.00 PM",
+    value: "3:00 PM To 5:00 PM",
   },
   {
     icon: MapPin,
@@ -43,7 +43,7 @@ const EVENT_SPECS = [
   {
     icon: Ticket,
     label: "ENTRY",
-    value: "₹50(per person registration fee)",
+    value: "₹50 (per person)",
   },
   {
     icon: Trophy,
@@ -125,16 +125,16 @@ export default function FiestronsGotLatent() {
       <section className="relative isolate w-full pt-[76px]">
         {/* Background photo with gradient fallback */}
         <div
-          className="pointer-events-none absolute inset-0 -z-20 bg-cover bg-center opacity-35"
+          className="pointer-events-none absolute inset-0 -z-20 bg-cover bg-center opacity-55"
           style={{
             backgroundImage: `url('${HERO_BG_IMAGE}'), radial-gradient(circle at 30% 30%, rgba(175, 105, 255, 0.35), rgba(6, 4, 10, 0.95))`,
           }}
           aria-hidden="true"
         />
 
-        {/* Subtle dark + violet tint */}
+        {/* Light dark + violet tint */}
         <div
-          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#06040A]/75 via-[#0B0713]/65 to-[#160D26]/90"
+          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#06040A]/40 via-[#0B0713]/25 to-[#06040A]/70"
           aria-hidden="true"
         />
 
