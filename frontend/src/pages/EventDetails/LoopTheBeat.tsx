@@ -21,12 +21,12 @@ const EVENT_SPECS = [
   {
     icon: CalendarDays,
     label: "DATE",
-    value: "FIESTRON 2026",
+    value: "16 Dec 2026",
   },
   {
     icon: Clock3,
     label: "TIME",
-    value: "1:30PM To 3:30PM",
+    value: "1:30 PM To 3:30 PM",
   },
   {
     icon: MapPin,
@@ -36,12 +36,12 @@ const EVENT_SPECS = [
   {
     icon: Users,
     label: "PARTICIPATION",
-    value: "Solo or Crew (2–6)",
+    value: "Solo or 2–6 Members",
   },
   {
     icon: Ticket,
     label: "ENTRY",
-    value: "₹50(solo), ₹100(team)",
+    value: "₹50 (Solo), ₹100 (Team)",
   },
   {
     icon: Trophy,
@@ -111,16 +111,16 @@ export default function LoopTheBeat() {
       <section className="relative isolate w-full pt-[76px]">
         {/* Background photo with gradient fallback */}
         <div
-          className="pointer-events-none absolute inset-0 -z-20 bg-cover bg-center opacity-35"
+          className="pointer-events-none absolute inset-0 -z-20 bg-cover bg-center opacity-55"
           style={{
             backgroundImage: `url('${HERO_BG_IMAGE}'), radial-gradient(circle at 30% 30%, rgba(175, 105, 255, 0.35), rgba(6, 4, 10, 0.95))`,
           }}
           aria-hidden="true"
         />
 
-        {/* Subtle dark + violet tint */}
+        {/* Light dark + violet tint */}
         <div
-          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#06040A]/75 via-[#0B0713]/65 to-[#160D26]/90"
+          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#06040A]/40 via-[#0B0713]/25 to-[#06040A]/70"
           aria-hidden="true"
         />
 
@@ -246,6 +246,8 @@ export default function LoopTheBeat() {
           </div>
         </section>
 
+
+
         {/* Rules and guidelines */}
         <section id="rules" className="mb-14 scroll-mt-28">
           <h3 className="mb-6 flex items-center gap-2.5 font-['Orbitron'] text-sm font-bold tracking-[0.2em] text-white">
@@ -273,6 +275,45 @@ export default function LoopTheBeat() {
                 </div>
               </div>
             ))}
+          </div>
+        </section>
+
+
+                <section className="mb-14">
+          <h3 className="mb-6 flex items-center gap-2.5 font-['Orbitron'] text-sm font-bold tracking-[0.2em] text-white">
+            <span className="inline-block h-4 w-[3px] rounded-full bg-[#AF69FF]" />
+            WINNER SELECTION
+          </h3>
+
+          <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0F0B17]">
+            <table className="w-full text-left">
+              <thead className="border-b border-white/10 bg-[#AF69FF]/10">
+                <tr>
+                  <th className="px-5 py-4 font-mono text-xs tracking-[0.2em] text-[#D9B8FF]">
+                    CATEGORY
+                  </th>
+                  <th className="px-5 py-4 text-right font-mono text-xs tracking-[0.2em] text-[#D9B8FF]">
+                    PRIZE
+                  </th>
+                </tr>
+              </thead>
+
+              <tbody className="divide-y divide-white/10">
+                {[
+                  { position: "SOLO", prize: "TROPHY & CERTIFICATE" },
+                  { position: "GROUP", prize: "MEDAL & CERTIFICATE" },
+                ].map((item) => (
+                  <tr key={item.position}>
+                    <td className="px-5 py-4 text-sm font-semibold text-white">
+                      {item.position}
+                    </td>
+                    <td className="px-5 py-4 text-right font-['Orbitron'] text-sm font-bold text-[#D9B8FF]">
+                      {item.prize}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </section>
 
