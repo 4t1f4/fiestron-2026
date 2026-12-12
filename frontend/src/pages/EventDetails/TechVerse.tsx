@@ -9,7 +9,6 @@ import {
   Ticket,
   Trophy,
   Users,
-  Layers,
 } from "lucide-react";
 
 import { Link } from "react-router-dom";
@@ -33,7 +32,7 @@ const EVENT_SPECS = [
   {
     icon: MapPin,
     label: "VENUE",
-    value: "CS LAB(INNER)",
+    value: "CS LAB (INNER)",
   },
   {
     icon: Users,
@@ -48,7 +47,7 @@ const EVENT_SPECS = [
   {
     icon: Trophy,
     label: "PRIZE",
-    value: "Trophy , Medal & Certificate",
+    value: "₹500",
   },
 ];
 
@@ -123,18 +122,19 @@ export default function TechVerse() {
       <section className="relative isolate w-full pt-[76px]">
         {/* Background photo with gradient fallback */}
         <div
-          className="pointer-events-none absolute inset-0 -z-20 bg-cover bg-center opacity-35"
+          className="pointer-events-none absolute inset-0 -z-20 bg-cover bg-center opacity-55"
           style={{
             backgroundImage: `url('${HERO_BG_IMAGE}'), radial-gradient(circle at 30% 30%, rgba(175, 105, 255, 0.35), rgba(6, 4, 10, 0.95))`,
           }}
           aria-hidden="true"
         />
 
-        {/* Subtle dark + violet tint */}
+        {/* Light dark + violet tint */}
         <div
-          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#06040A]/75 via-[#0B0713]/65 to-[#160D26]/90"
+          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#06040A]/40 via-[#0B0713]/25 to-[#06040A]/70"
           aria-hidden="true"
         />
+
 
         <div className="mx-auto w-full max-w-6xl px-6 pt-12 pb-28 sm:px-10 sm:pt-16">
           <span className="mb-4 inline-block rounded-full border border-[#AF69FF]/40 bg-[#AF69FF]/15 px-3.5 py-1 font-mono text-[11px] font-medium tracking-[0.2em] text-[#D9B8FF]">
@@ -259,26 +259,8 @@ export default function TechVerse() {
             ))}
           </div>
 
-          {/* Format callout */}
-          <div className="mt-5 flex flex-col gap-3 rounded-2xl border border-white/10 bg-[#0F0B17] p-5 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-3.5">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#AF69FF]/35 bg-[#AF69FF]/10 text-[#D9B8FF]">
-                <Layers size={18} />
-              </span>
-              <div>
-                <p className="font-mono text-[11px] tracking-[0.2em] text-[#8E829E]">
-                  OPEN TO ALL DEPARTMENTS
-                </p>
-                <h4 className="font-['Orbitron'] text-sm font-bold text-white">
-                  6 Technical Tracks · Live Demos
-                </h4>
-              </div>
-            </div>
-            <p className="text-sm text-[#C5C1CF] sm:text-right">
-              No participant limit · ₹50 registration fee · Held in the Sports
-              Room.
-            </p>
-          </div>
+          
+          
         </section>
 
         {/* Rules and regulations */}
