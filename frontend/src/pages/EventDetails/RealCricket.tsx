@@ -25,7 +25,7 @@ const EVENT_SPECS = [
   {
     icon: Clock,
     label: "TIME",
-    value: "11:30 AM onwords",
+    value: "11:30 AM onwards",
   },
   {
     icon: MapPin,
@@ -96,16 +96,16 @@ export default function RealCricket() {
       <section className="relative isolate w-full pt-[76px]">
         {/* Background photo with gradient fallback */}
         <div
-          className="pointer-events-none absolute inset-0 -z-20 bg-cover bg-center opacity-35"
+          className="pointer-events-none absolute inset-0 -z-20 bg-cover bg-center opacity-55"
           style={{
             backgroundImage: `url('${HERO_BG_IMAGE}'), radial-gradient(circle at 30% 30%, rgba(175, 105, 255, 0.35), rgba(6, 4, 10, 0.95))`,
           }}
           aria-hidden="true"
         />
 
-        {/* Subtle dark + violet tint */}
+        {/* Light dark + violet tint */}
         <div
-          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#06040A]/75 via-[#0B0713]/65 to-[#160D26]/90"
+          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#06040A]/40 via-[#0B0713]/25 to-[#06040A]/70"
           aria-hidden="true"
         />
 
