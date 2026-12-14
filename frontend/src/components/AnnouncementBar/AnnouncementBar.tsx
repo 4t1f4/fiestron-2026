@@ -3,8 +3,8 @@ import { Link } from "react-router-dom";
 import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import {
   ArrowUpRight,
+  CalendarClock,
   FileText,
-  Ticket,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -22,6 +22,8 @@ interface AnnouncementAction {
 
 interface AnnouncementBarProps {
   onOpenRegister?: () => void;
+  eventsSectionId?: string;
+  eventsRoute?: string;
 }
 
 // Seconds before the bar leaves on its own (5 to 8 works well).
@@ -58,6 +60,8 @@ function shouldShowAnnouncement() {
 
 export default function AnnouncementBar({
   onOpenRegister,
+  eventsSectionId = "events",
+  eventsRoute = "/home#events",
 }: AnnouncementBarProps) {
   const [visible, setVisible] = useState(shouldShowAnnouncement);
 
@@ -71,25 +75,33 @@ export default function AnnouncementBar({
     setVisible(false);
   };
 
+  const handleEventsSectionClick = () => {
+    dismiss();
+    const target = document.getElementById(eventsSectionId);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    onOpenRegister?.();
+    window.dispatchEvent(new CustomEvent("fiestron:open-registration"));
+  };
+
   const announcementConfig: {
     badge: string;
     message: string;
     actions: AnnouncementAction[];
   } = {
-    badge: "REGISTRATIONS OPEN",
+    badge: "ONLINE REG CLOSED · ON-SPOT OPEN",
     message:
-      "Registrations for FIESTRON '26 are now live — click here to pick your event and register!",
+      "Online registration is closed and on-spot registration is open — please come on time to the venue for FIESTRON '26 on 15 December 2026 and 16 December 2026!",
     actions: [
       {
-        id: "event-registration",
-        label: "REGISTER",
-        icon: Ticket,
+        id: "events-section",
+        label: "EVENTS SECTION",
+        href: eventsRoute,
+        icon: CalendarClock,
         primary: true,
-        onClick: () => {
-          dismiss();
-          onOpenRegister?.();
-          window.dispatchEvent(new CustomEvent("fiestron:open-registration"));
-        },
+        onClick: handleEventsSectionClick,
       },
       {
         id: "brochure",
@@ -154,7 +166,7 @@ export default function AnnouncementBar({
                       : "flash-pill-secondary"
                   }`;
 
-                  if (action.onClick) {
+                  if (action.onClick && !action.href) {
                     return (
                       <button
                         key={action.id}
@@ -178,6 +190,7 @@ export default function AnnouncementBar({
                       <Link
                         key={action.id}
                         to={href}
+                        onClick={action.onClick}
                         className={pillClass}
                       >
                         <Icon size={14} />
@@ -194,6 +207,7 @@ export default function AnnouncementBar({
                       target={action.download ? undefined : "_blank"}
                       rel={action.download ? undefined : "noopener noreferrer"}
                       download={action.download}
+                      onClick={action.onClick}
                       className={pillClass}
                     >
                       <Icon size={14} />
