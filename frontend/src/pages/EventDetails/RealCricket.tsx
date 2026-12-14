@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import EventDetailsNavbar from "../../components/EventDetailsLayout/EventDetailsNavbar";
 import EventDetailsFooter from "../../components/EventDetailsLayout/EventDetailsFooter";
 
@@ -10,9 +11,6 @@ import {
   Trophy,
   Users,
 } from "lucide-react";
-
-const REGISTER_FORM_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLScsTjt44Kqy07n41qrZLtf0-gB-1iIKa3TliZqcylG2uEcH4g/viewform?usp=publish-editor";
 
 const HERO_BG_IMAGE = "/images/events/cricket/GAMING EVENT1.jpg";
 
@@ -302,15 +300,13 @@ export default function RealCricket() {
 
         {/* Registration button */}
         <div id="register">
-          <a
-            href={REGISTER_FORM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            to="/register/real-cricket"
             className="inline-flex items-center gap-2.5 rounded-lg bg-[#AF69FF] px-7 py-3.5 font-mono text-sm font-bold tracking-[0.15em] text-black transition hover:bg-[#D9B8FF]"
           >
             REGISTER NOW
             <ArrowUpRight size={17} />
-          </a>
+          </Link>
 
           <p className="mt-5 font-['IBM_Plex_Mono'] text-xs leading-6 tracking-wide text-[#A99AA5] lg:whitespace-nowrap">
             <span className="mr-2 text-[#AF69FF]">✦</span>
