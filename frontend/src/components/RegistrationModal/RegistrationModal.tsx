@@ -357,23 +357,37 @@ export default function RegistrationModal({
     const normalizedName = event.name.toLowerCase();
 
     // Gaming & Sports Events
+    // if (normalizedName.includes("real cricket")) {
+    //   handleModalClose();
+    //   window.open(
+    //     "https://docs.google.com/forms/d/e/1FAIpQLScsTjt44Kqy07n41qrZLtf0-gB-1iIKa3TliZqcylG2uEcH4g/viewform?usp=publish-editor",
+    //     "_blank",
+    //     "noopener,noreferrer"
+    //   );
+    //   return;
+    // }
+
+    // if (normalizedName.includes("bgmi")) {
+    //   handleModalClose();
+    //   window.open(
+    //     "https://docs.google.com/forms/d/e/1FAIpQLSciYQy_vk8tOLB9JjrIZR3AM7JB0XGNcpFHWydrI6t_X7gRgg/viewform?usp=header",
+    //     "_blank",
+    //     "noopener,noreferrer"
+    //   );
+    //   return;
+    // }
+
+
+    // Gaming & Sports Events
     if (normalizedName.includes("real cricket")) {
       handleModalClose();
-      window.open(
-        "https://docs.google.com/forms/d/e/1FAIpQLScsTjt44Kqy07n41qrZLtf0-gB-1iIKa3TliZqcylG2uEcH4g/viewform?usp=publish-editor",
-        "_blank",
-        "noopener,noreferrer"
-      );
+      navigate("/register/real-cricket");
       return;
     }
 
     if (normalizedName.includes("bgmi")) {
       handleModalClose();
-      window.open(
-        "https://docs.google.com/forms/d/e/1FAIpQLSciYQy_vk8tOLB9JjrIZR3AM7JB0XGNcpFHWydrI6t_X7gRgg/viewform?usp=header",
-        "_blank",
-        "noopener,noreferrer"
-      );
+      navigate("/register/bgmi");
       return;
     }
 
