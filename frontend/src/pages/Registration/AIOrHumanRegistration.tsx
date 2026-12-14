@@ -535,7 +535,7 @@ export default function AIOrHumanRegistration() {
                 <span>SPOT ENTRY</span>
               </div>
               <p className="text-xs leading-6 text-[#D4CEDE]">
-                Arrive early at the venue with your ID for on-the-spot registration.
+                Arrive early at the venue with your College ID Card and any valid Government ID for on-the-spot registration.
               </p>
             </div>
           </div>
