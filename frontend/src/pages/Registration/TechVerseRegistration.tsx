@@ -949,8 +949,9 @@
 //   );
 // }
 
+
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, CalendarClock, MapPin } from "lucide-react";
+import { ArrowLeft, ArrowRight, Lock } from "lucide-react";
 
 export default function TechVerseRegistration() {
   return (
@@ -969,7 +970,7 @@ export default function TechVerseRegistration() {
         <div className="mb-8 text-center">
           <span className="mb-4 inline-flex items-center justify-center gap-3 font-['IBM_Plex_Mono',monospace] text-[0.7rem] font-semibold tracking-[0.28em] text-[#C9A6FF]">
             <span className="h-px w-[26px] bg-gradient-to-r from-transparent to-[#AF69FF]" />
-            TECHNICAL EVENT · SPOT REGISTRATION
+            TECHNICAL EVENT · REGISTRATIONS CLOSED
             <span className="h-px w-[26px] bg-gradient-to-l from-transparent to-[#AF69FF]" />
           </span>
 
@@ -982,47 +983,28 @@ export default function TechVerseRegistration() {
         </div>
 
         <div className="overflow-hidden rounded-[20px] border border-[#D9B8FF]/25 bg-gradient-to-br from-[#2A1350]/78 via-[#180D2B]/82 to-[#0F0818]/88 p-7 text-center shadow-[0_24px_70px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-[22px] sm:p-10">
-          <div className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-[#AF69FF]/35 bg-[#AF69FF]/12 px-4 py-1.5 font-mono text-xs font-semibold tracking-[0.16em] text-[#D9B8FF]">
-            ONLINE REGISTRATION CLOSED
+          <div className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-red-400/35 bg-red-500/12 px-4 py-1.5 font-mono text-xs font-semibold tracking-[0.16em] text-red-300">
+            <Lock size={13} />
+            <span>REGISTRATION CLOSED</span>
           </div>
 
           <h2 className="font-['Orbitron',sans-serif] text-xl font-bold text-white sm:text-2xl">
-            Spot Registration Open at Venue
+            Registrations Are Now Closed
           </h2>
 
           <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-[#BCB3CB] sm:text-base">
-            Online registrations for <strong className="text-white">TechVerse</strong> are now closed. You can still participate via{" "}
-            <strong className="text-white">spot registration</strong> at the event venue—please check the event details page for exact timings and venue info.
+            Registrations for <strong className="text-white">TechVerse</strong> at
+            FIESTRON 2026 are officially closed. Thank you to everyone who
+            signed up—you can still check the track details, rules, and
+            schedule on the event details page.
           </p>
-
-          <div className="mt-6 grid gap-3 text-left sm:grid-cols-2">
-            <div className="rounded-xl border border-[#AF69FF]/20 bg-[#080510]/65 p-4">
-              <div className="mb-1 flex items-center gap-2 font-mono text-[11px] tracking-[0.18em] text-[#C9A6FF]">
-                <CalendarClock size={14} className="text-[#AF69FF]" />
-                <span>TIMINGS</span>
-              </div>
-              <p className="text-xs leading-6 text-[#D4CEDE]">
-                Check the official event schedule for exact reporting &amp; round timings.
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-[#AF69FF]/20 bg-[#080510]/65 p-4">
-              <div className="mb-1 flex items-center gap-2 font-mono text-[11px] tracking-[0.18em] text-[#C9A6FF]">
-                <MapPin size={14} className="text-[#AF69FF]" />
-                <span>SPOT ENTRY</span>
-              </div>
-              <p className="text-xs leading-6 text-[#D4CEDE]">
-                Arrive early at the venue with your College ID Card and any valid Government ID for on-the-spot registration.
-              </p>
-            </div>
-          </div>
 
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               to="/events/techverse"
               className="inline-flex w-full items-center justify-center gap-2.5 rounded-[10px] border border-[#D9B8FF]/32 bg-gradient-to-r from-[#7A2FD6] to-[#AF69FF] px-7 py-3.5 font-['Orbitron',sans-serif] text-xs font-bold tracking-[0.08em] text-white shadow-[0_8px_30px_rgba(145,71,255,0.25)] transition hover:-translate-y-0.5 hover:brightness-110 sm:w-auto"
             >
-              VIEW EVENT TIMINGS &amp; DETAILS
+              VIEW EVENT DETAILS &amp; RULES
               <ArrowRight size={16} />
             </Link>
 
